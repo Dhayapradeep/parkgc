@@ -55,6 +55,7 @@ const playersList = $("playersList");
 
 const startGameBtn = $("startGameBtn");
 const leaveRoomBtn = $("leaveRoomBtn");
+const backButton = $("backButton");
 
 
 /* =====================================
@@ -816,6 +817,33 @@ async function startGame() {
 
 
 /* =====================================
+   DASHBOARD BACK BUTTON
+===================================== */
+
+if (backButton) {
+
+    backButton.addEventListener("click", () => {
+
+        if (currentRoom && currentRoom.status === "waiting") {
+
+            const confirmed = confirm(
+                "Leave the lobby and return to Dashboard?"
+            );
+
+            if (!confirmed) return;
+
+        }
+
+        stopRoomListener();
+
+        window.location.href = "dashboard.html";
+
+    });
+
+}
+
+
+/* =====================================
    COPY ROOM CODE
 ===================================== */
 
@@ -823,21 +851,59 @@ copyRoomCodeBtn.addEventListener("click", async () => {
 
     if (!currentRoomCode) return;
 
+    const showCopied = () => {
+
+        copyRoomCodeBtn.textContent = "✓ COPIED";
+
+        setTimeout(() => {
+
+            copyRoomCodeBtn.textContent = "📋 COPY";
+
+        }, 1500);
+
+    };
+
     try {
 
         await navigator.clipboard.writeText(currentRoomCode);
 
-        copyRoomCodeBtn.textContent = "COPIED!";
+        showCopied();
 
-        setTimeout(() => {
+    } catch {
 
-            copyRoomCodeBtn.textContent = "COPY CODE";
+        try {
 
-        }, 1500);
+            const temp = document.createElement("textarea");
 
-    } catch (error) {
+            temp.value = currentRoomCode;
 
-        console.error("COPY ERROR:", error);
+            temp.setAttribute("readonly", "");
+
+            temp.style.position = "fixed";
+
+            temp.style.opacity = "0";
+
+            document.body.appendChild(temp);
+
+            temp.select();
+
+            const copied = document.execCommand("copy");
+
+            document.body.removeChild(temp);
+
+            if (copied) {
+
+                showCopied();
+
+                return;
+
+            }
+
+        } catch (fallbackError) {
+
+            console.error("COPY FALLBACK ERROR:", fallbackError);
+
+        }
 
         showMessage(
             "Copy failed. Please select and copy the room code manually."
@@ -854,7 +920,15 @@ copyRoomCodeBtn.addEventListener("click", async () => {
 
 leaveRoomBtn.addEventListener("click", async () => {
 
-    if (!currentUser || !currentRoomCode || busy) return;
+    if (busy) return;
+
+    if (!currentUser || !currentRoomCode) {
+
+        window.location.href = "dashboard.html";
+
+        return;
+
+    }
 
     const confirmed = confirm(
         "Are you sure you want to leave this Chess room?"
@@ -906,9 +980,24 @@ leaveRoomBtn.addEventListener("click", async () => {
 
         if (!result.committed) {
 
-            throw new Error(
-                "Unable to leave. An active game may already be running."
-            );
+            const latest = await get(roomRef);
+
+            if (latest.exists() && latest.val()?.status === "active") {
+
+                window.location.href =
+                    `chess.html?room=${encodeURIComponent(currentRoomCode)}`;
+
+                return;
+
+            }
+
+            if (latest.exists()) {
+
+                throw new Error(
+                    "Unable to leave. Please try again."
+                );
+
+            }
 
         }
 

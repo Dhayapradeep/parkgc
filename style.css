@@ -361,6 +361,8 @@ button:active {
         height: 650px;
 
         opacity: 0.014;
+
+        filter: none;
     }
 
 

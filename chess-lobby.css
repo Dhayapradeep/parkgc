@@ -1,26 +1,30 @@
+/* =========================================================
+   CHESS LOBBY
+   Abusement Park Studio
+   Advanced Gold & Obsidian Theme Edition
+========================================================= */
+
+@import "./advanced-theme.css";
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-:root {
-    --bg: #101116;
-    --card: #191b24;
-    --card-light: #222530;
-    --text: #f5f5f5;
-    --muted: #a5a7b2;
-    --accent: #d6a84f;
-    --accent-hover: #e9bd65;
-    --border: #30333f;
-    --danger: #ef6262;
-}
-
 body {
     min-height: 100vh;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(216, 173, 75, 0.10),
+            transparent 32%
+        ),
+        var(--bg-void);
+    color: #e5e5e7;
+    font-family: var(--font-body);
+    padding-bottom: 60px;
+    overflow-x: hidden;
 }
 
 button,
@@ -34,300 +38,427 @@ button {
 
 button:disabled {
     cursor: not-allowed;
-    opacity: 0.45;
+    opacity: 0.4;
+    transform: none !important;
+    box-shadow: none !important;
 }
 
-/* HEADER */
+/* =========================================================
+   HEADER
+========================================================= */
 
-.topbar {
+header {
     width: 100%;
-    min-height: 68px;
-    padding: 16px 6%;
+    padding: 18px 5%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-}
-
-.back-link {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 14px;
-}
-
-.back-link:hover {
-    color: var(--accent);
+    align-items: center;
+    background: rgba(8, 8, 12, 0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border-gold-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .brand {
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 2px;
+    color: var(--gold-400);
+    font-family: var(--font-heading);
+    font-size: 18px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-shadow: 0 0 12px rgba(216, 173, 75, 0.3);
 }
 
-.brand span {
-    color: var(--accent);
+.back-button {
+    padding: 8px 13px;
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--border-gold-subtle);
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background var(--trans-smooth), border-color var(--trans-smooth), color var(--trans-smooth), transform var(--trans-smooth);
 }
 
-/* MAIN */
-
-.container {
-    width: min(100% - 32px, 520px);
-    margin: 45px auto 60px;
+.back-button:hover {
+    color: var(--gold-300);
+    border-color: var(--gold-400);
+    background: rgba(216, 173, 75, 0.08);
+    transform: translateY(-1px);
+    box-shadow: 0 0 12px rgba(216, 173, 75, 0.2);
 }
 
-/* HERO */
+/* =========================================================
+   MAIN
+========================================================= */
+
+main {
+    width: min(650px, 92%);
+    margin: auto;
+    padding-bottom: 20px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
 
 .hero {
     text-align: center;
-    margin-bottom: 30px;
+    padding: 45px 0 25px;
 }
 
-.chess-icon {
-    font-size: 58px;
-    color: var(--accent);
-    margin-bottom: 12px;
+.game-icon {
+    font-size: 52px;
+    margin-bottom: 14px;
+    filter: drop-shadow(0 0 16px rgba(216, 173, 75, 0.35));
+    animation: iconFloat 2.5s ease-in-out infinite alternate;
 }
 
-.eyebrow {
-    color: var(--accent);
-    font-size: 11px;
+@keyframes iconFloat {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-5px);
+    }
+}
+
+.small-title {
+    color: var(--gold-400);
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
 }
 
 .hero h1 {
-    font-size: clamp(38px, 8vw, 54px);
+    color: var(--gold-300);
+    font-family: var(--font-heading);
+    font-size: clamp(34px, 8vw, 44px);
+    font-weight: 700;
     letter-spacing: 5px;
     margin-bottom: 10px;
+    text-shadow: 0 0 24px rgba(216, 173, 75, 0.35);
 }
 
 .subtitle {
-    color: var(--muted);
-    font-size: 14px;
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 12px;
     line-height: 1.6;
 }
 
-/* CARDS */
-
-.card,
-.rules-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 25px;
-    margin-bottom: 20px;
-}
-
-.card h2 {
-    font-size: 22px;
-    margin-bottom: 8px;
-}
-
-.card-description {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 24px;
-}
-
-/* BUTTONS */
-
-.primary-btn,
-.secondary-btn {
-    width: 100%;
-    min-height: 49px;
-    border: none;
-    border-radius: 8px;
-    font-weight: 800;
-    font-size: 13px;
-    letter-spacing: 1px;
-    transition: background 0.15s ease;
-}
-
-.primary-btn {
-    background: var(--accent);
-    color: #171717;
-}
-
-.primary-btn:hover:not(:disabled) {
-    background: var(--accent-hover);
-}
-
-.secondary-btn {
-    background: var(--card-light);
-    border: 1px solid var(--border);
-    color: var(--text);
-}
-
-.secondary-btn:hover:not(:disabled) {
-    border-color: var(--accent);
-}
-
-/* SEPARATOR */
-
-.separator {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 23px 0;
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 1.5px;
-}
-
-.separator::before,
-.separator::after {
-    content: "";
-    height: 1px;
-    background: var(--border);
-    flex: 1;
-}
-
-/* JOIN */
-
-.join-section {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.join-section input {
-    width: 100%;
-    min-height: 49px;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    outline: none;
-    background: var(--bg);
-    color: var(--text);
-    text-align: center;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 5px;
-}
-
-.join-section input:focus {
-    border-color: var(--accent);
-}
-
-.join-section input::placeholder {
-    color: #777987;
-    font-size: 11px;
-    letter-spacing: 1px;
-}
-
-/* MESSAGE */
+/* =========================================================
+   MESSAGE
+========================================================= */
 
 .message {
     padding: 13px 15px;
     margin-bottom: 18px;
-    background: #292a32;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    font-size: 13px;
+    background: rgba(24, 24, 34, 0.92);
+    border: 1px solid var(--border-gold-subtle);
+    border-radius: 10px;
+    color: #f0f0f2;
+    font-size: 12px;
     line-height: 1.5;
+    text-align: center;
     overflow-wrap: anywhere;
 }
 
 .message.error {
-    border-color: #9c4141;
-    color: #ffaaaa;
+    border-color: rgba(255, 82, 82, 0.45);
+    color: #ff9c9c;
+    background: rgba(45, 16, 18, 0.85);
 }
 
 .message.success {
-    border-color: #467b54;
-    color: #a7e6b5;
+    border-color: rgba(0, 230, 118, 0.4);
+    color: #9ff5c7;
+    background: rgba(10, 38, 24, 0.85);
 }
 
-/* ROOM */
+/* =========================================================
+   CARDS
+========================================================= */
 
-.room-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 23px;
+.setup-card,
+.room-card,
+.rules-card {
+    position: relative;
+    padding: 25px;
+    background: var(--bg-card);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--border-gold-subtle);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: border-color var(--trans-smooth), box-shadow var(--trans-smooth);
 }
 
-.room-heading h2 {
-    font-size: 32px;
-    letter-spacing: 5px;
-    margin: 0;
+.setup-card::before,
+.room-card::before,
+.rules-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
 }
 
-.copy-btn {
-    padding: 11px 13px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    background: var(--card-light);
-    color: var(--text);
+.setup-card:hover,
+.room-card:hover,
+.rules-card:hover {
+    border-color: var(--border-gold-medium);
+}
+
+.setup-card h2,
+.rules-card h2 {
+    color: var(--gold-300);
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.setup-card > p {
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.primary-button,
+.secondary-button {
+    width: 100%;
+    min-height: 46px;
+    padding: 14px;
+    border-radius: 8px;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: transform var(--trans-smooth), background var(--trans-smooth), border-color var(--trans-smooth), box-shadow var(--trans-smooth);
 }
 
-.copy-btn:hover {
-    border-color: var(--accent);
+.primary-button {
+    background: var(--gold-gradient);
+    border: none;
+    color: #08080c;
+    box-shadow: 0 4px 18px rgba(216, 173, 75, 0.3);
 }
 
-/* ROOM STATUS */
+.primary-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(216, 173, 75, 0.5);
+    filter: brightness(1.05);
+}
 
-.room-status-box {
+.secondary-button {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-gold-subtle);
+    color: var(--gold-300);
+}
+
+.secondary-button:hover:not(:disabled) {
+    background: rgba(216, 173, 75, 0.10);
+    border-color: var(--gold-400);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(216, 173, 75, 0.2);
+}
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.divider {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 13px;
-    background: var(--card-light);
-    border-radius: 8px;
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 24px;
+    gap: 12px;
+    margin: 20px 0;
+    color: rgba(255, 255, 255, 0.28);
+    font-size: 9px;
+    letter-spacing: 2px;
 }
 
-.status-dot {
-    width: 9px;
-    height: 9px;
-    background: var(--accent);
-    border-radius: 50%;
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================================
+   JOIN AREA
+========================================================= */
+
+.join-area {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.join-area input {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding: 13px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-gold-subtle);
+    border-radius: 8px;
+    color: #fff;
+    outline: none;
+    text-align: center;
+    letter-spacing: 3px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: border-color var(--trans-smooth), background var(--trans-smooth), box-shadow var(--trans-smooth);
+}
+
+.join-area input::placeholder {
+    color: rgba(255, 255, 255, 0.28);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.join-area input:focus {
+    border-color: var(--gold-400);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 14px rgba(216, 173, 75, 0.25);
+}
+
+.join-area .secondary-button {
+    width: 135px;
     flex-shrink: 0;
 }
 
-/* PLAYERS */
+/* =========================================================
+   ROOM HEADER
+========================================================= */
 
-.players-heading {
+.room-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 13px;
+    gap: 12px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-.players-heading h3 {
-    font-size: 15px;
+.room-label {
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
 }
 
-.players-heading span {
-    color: var(--muted);
+.room-code {
+    color: var(--gold-300);
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-shadow: 0 0 15px rgba(216, 173, 75, 0.35);
+}
+
+.copy-button {
+    padding: 9px 12px;
+    background: rgba(216, 173, 75, 0.06);
+    border: 1px solid var(--border-gold-subtle);
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: background var(--trans-smooth), border-color var(--trans-smooth), color var(--trans-smooth);
+}
+
+.copy-button:hover {
+    background: rgba(216, 173, 75, 0.12);
+    border-color: var(--gold-400);
+    color: var(--gold-300);
+}
+
+/* =========================================================
+   ROOM STATUS
+========================================================= */
+
+.room-status {
+    padding: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    background: rgba(216, 173, 75, 0.06);
+    border: 1px solid var(--border-gold-subtle);
+    border-radius: 8px;
+    color: var(--gold-300);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   PLAYERS
+========================================================= */
+
+.players-section {
+    margin-bottom: 20px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    color: rgba(255, 255, 255, 0.78);
     font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.section-heading span {
+    color: var(--gold-300);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .players-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 22px;
+    gap: 8px;
 }
 
 .player {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 55px;
-    padding: 12px;
-    border: 1px solid var(--border);
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
     border-radius: 8px;
-    background: var(--card-light);
+    background: rgba(255, 255, 255, 0.03);
     gap: 8px;
 }
 
@@ -336,7 +467,8 @@ button:disabled {
     align-items: center;
     gap: 11px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
     min-width: 0;
 }
 
@@ -345,63 +477,75 @@ button:disabled {
 }
 
 .player-disc {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     flex-shrink: 0;
 }
 
 .player-disc.white {
     background: #f5f5f5;
-    border: 2px solid #999;
+    border: 2px solid #b5b5b5;
 }
 
 .player-disc.black {
     background: #171717;
-    border: 2px solid #888;
+    border: 2px solid var(--gold-500);
 }
 
 .host-badge {
-    color: var(--accent);
+    color: var(--gold-300);
     font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(216, 173, 75, 0.12);
+    border: 1px solid var(--border-gold-subtle);
     flex-shrink: 0;
 }
 
-/* LEAVE */
+/* =========================================================
+   HOST CONTROLS & LEAVE
+========================================================= */
 
-.leave-btn {
+.host-controls {
+    margin-bottom: 10px;
+}
+
+.leave-button {
     width: 100%;
-    margin-top: 12px;
-    padding: 13px;
-    border: 1px solid #713c3c;
+    min-height: 44px;
+    padding: 12px;
+    border: 1px solid rgba(255, 82, 82, 0.25);
     border-radius: 8px;
-    background: transparent;
-    color: var(--danger);
-    font-size: 11px;
+    background: rgba(255, 82, 82, 0.05);
+    color: #ff8a8a;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: background var(--trans-smooth), border-color var(--trans-smooth), color var(--trans-smooth);
 }
 
-.leave-btn:hover {
-    background: #352020;
+.leave-button:hover:not(:disabled) {
+    background: rgba(255, 82, 82, 0.16);
+    border-color: #ff5252;
+    color: #fff;
 }
 
-/* RULES */
-
-.rules-card h3 {
-    font-size: 15px;
-    margin-bottom: 18px;
-}
+/* =========================================================
+   RULES
+========================================================= */
 
 .rule {
     display: flex;
-    align-items: center;
-    gap: 13px;
+    align-items: flex-start;
+    gap: 12px;
     margin-bottom: 13px;
-    color: var(--muted);
-    font-size: 13px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+    line-height: 1.5;
 }
 
 .rule:last-child {
@@ -410,36 +554,65 @@ button:disabled {
 
 .rule span {
     width: 22px;
-    text-align: center;
-    color: var(--accent);
-    font-size: 19px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(216, 173, 75, 0.12);
+    border: 1px solid var(--border-gold-subtle);
+    color: var(--gold-300);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
 }
 
-/* UTILITIES */
+.rule strong {
+    color: var(--gold-300);
+}
+
+/* =========================================================
+   UTILITIES
+========================================================= */
 
 .hidden {
     display: none !important;
 }
 
-/* MOBILE */
+/* =========================================================
+   MOBILE
+========================================================= */
 
-@media (max-width: 480px) {
-
-    .topbar {
-        padding: 15px 18px;
+@media (max-width: 520px) {
+    header {
+        padding: 15px 4%;
     }
 
-    .container {
-        margin-top: 30px;
+    .brand {
+        font-size: 15px;
+        letter-spacing: 2px;
     }
 
-    .card,
+    .hero {
+        padding: 32px 0 20px;
+    }
+
+    .setup-card,
+    .room-card,
     .rules-card {
         padding: 19px;
     }
 
-    .room-heading h2 {
-        font-size: 26px;
+    .join-area {
+        flex-direction: column;
     }
 
+    .join-area .secondary-button {
+        width: 100%;
+    }
+
+    .room-code {
+        font-size: 24px;
+        letter-spacing: 4px;
+    }
 }

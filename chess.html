@@ -9,10 +9,14 @@
 
 <body>
 
-    <header class="topbar">
-        <a href="dashboard.html" class="back-link">← Dashboard</a>
-        <div class="brand">ABUSEMENT <span>PARK</span></div>
-        <button id="leaveButton" class="header-leave">LEAVE</button>
+    <header>
+        <div class="brand">
+            ABUSEMENT PARK
+        </div>
+
+        <button id="headerDashboardButton" class="back-button" type="button">
+            ← DASHBOARD
+        </button>
     </header>
 
     <main class="game-container">
@@ -21,13 +25,16 @@
             <div class="loader"></div>
             <h2>Loading Chess...</h2>
             <p id="loadingText">Connecting to the room.</p>
+            <button id="errorDashboardButton" class="back-button hidden" type="button">
+                ← RETURN TO DASHBOARD
+            </button>
         </section>
 
         <section id="gameContent" class="hidden">
 
             <div class="game-heading">
                 <div>
-                    <p class="eyebrow">MULTIPLAYER MATCH</p>
+                    <p class="eyebrow">STRATEGY MODE</p>
                     <h1>CHESS</h1>
                 </div>
 
@@ -68,7 +75,9 @@
 
                     <!-- CHESSBOARD -->
 
-                    <div id="board" class="chessboard"></div>
+                    <div class="board-wrapper">
+                        <div id="board" class="chessboard"></div>
+                    </div>
 
                     <!-- WHITE PLAYER -->
 
@@ -117,6 +126,11 @@
                             <strong id="moveCount">0</strong>
                         </div>
 
+                        <div class="stat-row">
+                            <span>Stakes</span>
+                            <strong class="stakes-label">+5,000 / -500 CP</strong>
+                        </div>
+
                     </section>
 
                     <section class="sidebar-card">
@@ -133,16 +147,20 @@
 
                         <h2>Game Actions</h2>
 
-                        <button id="offerDrawButton" class="action-btn">
+                        <button id="offerDrawButton" class="action-btn" type="button">
                             OFFER DRAW
                         </button>
 
-                        <button id="resignButton" class="action-btn danger-btn">
+                        <button id="resignButton" class="action-btn danger-btn-outline" type="button">
                             RESIGN
                         </button>
 
-                        <button id="dashboardButton" class="action-btn">
-                            DASHBOARD
+                        <button id="leaveButton" class="action-btn danger-btn-outline" type="button">
+                            LEAVE GAME
+                        </button>
+
+                        <button id="dashboardButton" class="action-btn secondary-action-btn" type="button">
+                            ← DASHBOARD
                         </button>
 
                     </section>
@@ -157,7 +175,7 @@
 
         <section id="resultCard" class="result-card hidden">
 
-            <div class="result-icon">♔</div>
+            <div id="resultIcon" class="result-icon">♔</div>
 
             <p class="eyebrow">MATCH COMPLETED</p>
 
@@ -167,14 +185,41 @@
                 The match has ended.
             </p>
 
+            <div id="resultCpBadge" class="result-cp-badge">
+                0 CP
+            </div>
+
+            <p id="resultCpNote" class="result-cp-note">
+                Updating Hall of Shame leaderboard...
+            </p>
+
             <div id="resultDetails" class="result-details"></div>
 
-            <button
-                id="resultDashboardButton"
-                class="primary-btn"
-            >
-                RETURN TO DASHBOARD
-            </button>
+            <div class="result-actions">
+                <button
+                    id="viewLeaderboardButton"
+                    class="primary-button"
+                    type="button"
+                >
+                    🏆 VIEW HALL OF SHAME
+                </button>
+
+                <button
+                    id="playAgainButton"
+                    class="secondary-button"
+                    type="button"
+                >
+                    ♟️ BACK TO CHESS LOBBY
+                </button>
+
+                <button
+                    id="resultDashboardButton"
+                    class="secondary-button"
+                    type="button"
+                >
+                    ← RETURN TO DASHBOARD
+                </button>
+            </div>
 
         </section>
 

@@ -28,6 +28,9 @@ const ROOM_PATH = "chessRooms";
 
 const MATCH_TIME = 10 * 60 * 1000;
 
+const WINNER_CP_REWARD = 5000;
+const LOSER_CP_PENALTY = 500;
+
 const INITIAL_FEN =
     "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
@@ -61,6 +64,9 @@ const loadingCard = $("loadingCard");
 const loadingText = $("loadingText");
 const gameContent = $("gameContent");
 
+const headerDashboardButton = $("headerDashboardButton");
+const errorDashboardButton = $("errorDashboardButton");
+
 const roomCodeDisplay = $("roomCodeDisplay");
 const leaveButton = $("leaveButton");
 
@@ -88,9 +94,14 @@ const resignButton = $("resignButton");
 const dashboardButton = $("dashboardButton");
 
 const resultCard = $("resultCard");
+const resultIcon = $("resultIcon");
 const resultTitle = $("resultTitle");
 const resultMessage = $("resultMessage");
+const resultCpBadge = $("resultCpBadge");
+const resultCpNote = $("resultCpNote");
 const resultDetails = $("resultDetails");
+const viewLeaderboardButton = $("viewLeaderboardButton");
+const playAgainButton = $("playAgainButton");
 const resultDashboardButton = $("resultDashboardButton");
 
 
@@ -119,6 +130,8 @@ let clockInterval = null;
 
 let gameFinished = false;
 let actionBusy = false;
+let cpSettlementPromise = null;
+let cpSettledResultShown = false;
 
 
 /* =====================================
@@ -136,7 +149,7 @@ roomCode = params.get("room");
    HELPERS
 ===================================== */
 
-function showLoading(message) {
+function showLoading(message, isError = false) {
 
     loadingCard.classList.remove("hidden");
 
@@ -146,6 +159,20 @@ function showLoading(message) {
 
     loadingText.textContent = message;
 
+    const loaderEl = loadingCard.querySelector(".loader");
+
+    if (loaderEl) {
+
+        loaderEl.classList.toggle("hidden", isError);
+
+    }
+
+    if (errorDashboardButton) {
+
+        errorDashboardButton.classList.toggle("hidden", !isError);
+
+    }
+
 }
 
 function hideLoading() {
@@ -154,11 +181,17 @@ function hideLoading() {
 
     gameContent.classList.remove("hidden");
 
+    if (roomData?.status === "active" && !clockInterval && !gameFinished) {
+
+        startClock();
+
+    }
+
 }
 
 function showError(message) {
 
-    showLoading(message);
+    showLoading(message, true);
 
 }
 
@@ -808,11 +841,14 @@ function renderGameInformation() {
         ? `${turn.toUpperCase()} IS IN CHECK!`
         : `${turn.toUpperCase()} TO MOVE`;
 
-    if (roomData.game.drawOffer) {
+    whitePlayerPanel.classList.toggle("active-turn", turn === "white");
+    blackPlayerPanel.classList.toggle("active-turn", turn === "black");
 
-        const offer = roomData.game.drawOffer;
+    const drawOffer = roomData.game.drawOffer;
 
-        if (offer.from !== currentUser.uid) {
+    if (drawOffer) {
+
+        if (drawOffer.from !== currentUser.uid) {
 
             gameStatus.textContent =
                 "Your opponent has offered a draw.";
@@ -820,20 +856,25 @@ function renderGameInformation() {
         } else {
 
             gameStatus.textContent =
-                "Draw offer sent. Waiting for response.";
+                "Draw offer sent. Click below to withdraw it.";
 
         }
 
     }
 
-    offerDrawButton.disabled =
-        gameFinished ||
-        roomData.status !== "active" ||
-        !!roomData.game.drawOffer;
+    const inactive = gameFinished || roomData.status !== "active";
 
-    resignButton.disabled =
-        gameFinished ||
-        roomData.status !== "active";
+    offerDrawButton.disabled = inactive;
+
+    offerDrawButton.textContent =
+        drawOffer && drawOffer.from !== currentUser.uid
+            ? "ACCEPT DRAW"
+            : drawOffer
+                ? "WITHDRAW DRAW OFFER"
+                : "OFFER DRAW";
+
+    resignButton.disabled = inactive;
+    leaveButton.disabled = actionBusy;
 
 }
 
@@ -1252,20 +1293,6 @@ function refreshGameDisplay() {
 
 }
 
-const drawOffer = roomData.game.drawOffer;
-
-offerDrawButton.disabled =
-    gameFinished ||
-    roomData.status !== "active" ||
-    (drawOffer && drawOffer.from === currentUser.uid);
-
-offerDrawButton.textContent =
-    drawOffer && drawOffer.from !== currentUser.uid
-        ? "ACCEPT DRAW"
-        : drawOffer
-            ? "DRAW OFFER SENT"
-            : "OFFER DRAW";
-
 
 
 /* =====================================
@@ -1532,8 +1559,19 @@ offerDrawButton.addEventListener("click", async () => {
 
                 }
 
-                // Do not send another offer while one is pending.
-                if (existingOffer) return;
+                // Withdraw my own pending draw offer.
+                if (
+                    existingOffer &&
+                    existingOffer.from === currentUser.uid
+                ) {
+
+                    gameData.drawOffer = null;
+
+                    room.game = gameData;
+
+                    return room;
+
+                }
 
                 gameData.drawOffer = {
 
@@ -1584,9 +1622,17 @@ offerDrawButton.addEventListener("click", async () => {
    RESIGNATION
 ===================================== */
 
-resignButton.addEventListener("click", resignGame);
+resignButton.addEventListener("click", () => {
 
-async function resignGame() {
+    resignGame();
+
+});
+
+async function resignGame({
+    skipConfirm = false,
+    reason = "resignation",
+    messageSuffix = "resigned."
+} = {}) {
 
     if (
         !currentUser ||
@@ -1596,21 +1642,39 @@ async function resignGame() {
         gameFinished
     ) {
 
-        return;
+        return null;
 
     }
 
-    const confirmed = confirm(
-        "Are you sure you want to resign? Your opponent will win."
-    );
+    if (!skipConfirm) {
 
-    if (!confirmed) return;
+        const confirmed = confirm(
+            `Are you sure you want to resign? Your opponent will win (+${WINNER_CP_REWARD.toLocaleString()} CP) and you will lose ${LOSER_CP_PENALTY.toLocaleString()} CP.`
+        );
+
+        if (!confirmed) return null;
+
+    }
 
     actionBusy = true;
 
     resignButton.disabled = true;
+    leaveButton.disabled = true;
+    offerDrawButton.disabled = true;
 
     try {
+
+        const resultPayload = {
+
+            winner: opponentColor(),
+
+            reason,
+
+            message: `${myColor.toUpperCase()} ${messageSuffix}`,
+
+            finishedAt: Date.now()
+
+        };
 
         const result = await runTransaction(
             roomRef(),
@@ -1626,18 +1690,7 @@ async function resignGame() {
 
                 room.status = "finished";
 
-                room.game.result = {
-
-                    winner: opponentColor(),
-
-                    reason: "resignation",
-
-                    message:
-                        `${myColor.toUpperCase()} resigned.`,
-
-                    finishedAt: Date.now()
-
-                };
+                room.game.result = resultPayload;
 
                 room.game.drawOffer = null;
 
@@ -1655,23 +1708,138 @@ async function resignGame() {
 
         }
 
+        return result.snapshot.val()?.game?.result || resultPayload;
+
     } catch (error) {
 
         console.error(
             "RESIGN ERROR:",
             error.code,
-            error.message
+            error.message,
+            error
         );
 
         alert(error.message || "Unable to resign.");
 
         resignButton.disabled = false;
+        leaveButton.disabled = false;
+        offerDrawButton.disabled = false;
+
+        return null;
 
     } finally {
 
         actionBusy = false;
 
     }
+
+}
+
+
+/* =====================================
+   CHAOS POINTS & LEADERBOARD SETTLEMENT
+===================================== */
+
+async function settleChaosPoints(result) {
+
+    if (!currentUser || !roomCode || !result) {
+
+        return { delta: 0, status: "skipped" };
+
+    }
+
+    if (!result.winner) {
+
+        return { delta: 0, status: "draw" };
+
+    }
+
+    const isWinner = result.winner === myColor;
+    const delta = isWinner ? WINNER_CP_REWARD : -LOSER_CP_PENALTY;
+
+    if (cpSettlementPromise) {
+
+        return cpSettlementPromise;
+
+    }
+
+    cpSettlementPromise = (async () => {
+
+        try {
+
+            const rewardFlagRef = ref(
+                database,
+                `${ROOM_PATH}/${roomCode}/game/rewards/${currentUser.uid}`
+            );
+
+            const claimResult = await runTransaction(
+                rewardFlagRef,
+                (existing) => {
+
+                    if (existing && existing.applied === true) {
+
+                        return;
+
+                    }
+
+                    return {
+
+                        applied: true,
+
+                        delta,
+
+                        role: isWinner ? "winner" : "loser",
+
+                        at: Date.now()
+
+                    };
+
+                },
+                { applyLocally: false }
+            );
+
+            if (!claimResult.committed) {
+
+                return { delta, status: "already-applied" };
+
+            }
+
+            const userPointsRef = ref(
+                database,
+                `users/${currentUser.uid}/chaosPoints`
+            );
+
+            await runTransaction(
+                userPointsRef,
+                (currentPoints) => {
+
+                    const current = Number(currentPoints) || 0;
+
+                    return Math.max(0, current + delta);
+
+                }
+            );
+
+            return { delta, status: "applied" };
+
+        } catch (error) {
+
+            console.error(
+                "CHESS CHAOS POINTS ERROR:",
+                error.code,
+                error.message,
+                error
+            );
+
+            cpSettlementPromise = null;
+
+            return { delta, status: "error" };
+
+        }
+
+    })();
+
+    return cpSettlementPromise;
 
 }
 
@@ -1712,17 +1880,48 @@ function showGameResult(result) {
 
     resultCard.classList.remove("hidden");
 
+    resultCpBadge.classList.remove("win", "lose", "draw");
+
     if (result.winner === myColor) {
+
+        resultIcon.textContent = "🏆";
 
         resultTitle.textContent = "YOU WIN!";
 
+        resultCpBadge.textContent =
+            `+${WINNER_CP_REWARD.toLocaleString()} CP`;
+
+        resultCpBadge.classList.add("win");
+
+        resultCpNote.textContent =
+            "Updating your Hall of Shame leaderboard balance...";
+
     } else if (result.winner) {
+
+        resultIcon.textContent = "♚";
 
         resultTitle.textContent = "YOU LOSE";
 
+        resultCpBadge.textContent =
+            `-${LOSER_CP_PENALTY.toLocaleString()} CP`;
+
+        resultCpBadge.classList.add("lose");
+
+        resultCpNote.textContent =
+            "Updating your Hall of Shame leaderboard balance...";
+
     } else {
 
+        resultIcon.textContent = "🤝";
+
         resultTitle.textContent = "DRAW";
+
+        resultCpBadge.textContent = "0 CP";
+
+        resultCpBadge.classList.add("draw");
+
+        resultCpNote.textContent =
+            "No Chaos Points gained or lost.";
 
     }
 
@@ -1734,30 +1933,125 @@ function showGameResult(result) {
             ? `Result: ${result.reason.replaceAll("-", " ")}`
             : "";
 
+    if (!cpSettledResultShown && result.winner) {
+
+        cpSettledResultShown = true;
+
+        settleChaosPoints(result).then((outcome) => {
+
+            if (outcome.status === "applied") {
+
+                resultCpNote.textContent =
+                    result.winner === myColor
+                        ? `+${WINNER_CP_REWARD.toLocaleString()} Chaos Points added to your leaderboard score!`
+                        : `${LOSER_CP_PENALTY.toLocaleString()} Chaos Points deducted from your leaderboard score.`;
+
+            } else if (outcome.status === "already-applied") {
+
+                resultCpNote.textContent =
+                    "Chaos Points already updated for this match.";
+
+            } else if (outcome.status === "error") {
+
+                cpSettledResultShown = false;
+
+                resultCpNote.textContent =
+                    "Could not sync Chaos Points right now. Refresh to retry.";
+
+            }
+
+        });
+
+    }
+
 }
 
 
 /* =====================================
-   DASHBOARD NAVIGATION
+   DASHBOARD & RESULT NAVIGATION
 ===================================== */
 
 function goToDashboard() {
+
+    if (roomUnsubscribe) {
+
+        roomUnsubscribe();
+
+        roomUnsubscribe = null;
+
+    }
+
+    if (clockInterval) {
+
+        clearInterval(clockInterval);
+
+        clockInterval = null;
+
+    }
 
     window.location.href = "dashboard.html";
 
 }
 
-dashboardButton.addEventListener("click", () => {
+function handleDashboardClick() {
+
+    if (roomData?.status === "active" && !gameFinished) {
+
+        const confirmed = confirm(
+            "Return to Dashboard? Your match stays active until you resign, leave, or time runs out."
+        );
+
+        if (!confirmed) return;
+
+    }
 
     goToDashboard();
 
-});
+}
 
-resultDashboardButton.addEventListener("click", () => {
+if (headerDashboardButton) {
 
-    goToDashboard();
+    headerDashboardButton.addEventListener("click", handleDashboardClick);
 
-});
+}
+
+if (errorDashboardButton) {
+
+    errorDashboardButton.addEventListener("click", goToDashboard);
+
+}
+
+if (dashboardButton) {
+
+    dashboardButton.addEventListener("click", handleDashboardClick);
+
+}
+
+if (resultDashboardButton) {
+
+    resultDashboardButton.addEventListener("click", goToDashboard);
+
+}
+
+if (viewLeaderboardButton) {
+
+    viewLeaderboardButton.addEventListener("click", () => {
+
+        window.location.href = "hos.html";
+
+    });
+
+}
+
+if (playAgainButton) {
+
+    playAgainButton.addEventListener("click", () => {
+
+        window.location.href = "chess-lobby.html";
+
+    });
+
+}
 
 
 /* =====================================
@@ -1777,12 +2071,24 @@ leaveButton.addEventListener("click", async () => {
     if (roomData.status === "active" && !gameFinished) {
 
         const confirmed = confirm(
-            "Leaving an active match will count as resignation. Continue?"
+            `Leaving an active match counts as a resignation (-${LOSER_CP_PENALTY.toLocaleString()} CP). Leave and return to Dashboard?`
         );
 
         if (!confirmed) return;
 
-        await resignGame();
+        const matchResult = await resignGame({
+            skipConfirm: true,
+            reason: "forfeit",
+            messageSuffix: "left the match and forfeited."
+        });
+
+        if (matchResult) {
+
+            await settleChaosPoints(matchResult);
+
+            goToDashboard();
+
+        }
 
         return;
 
@@ -1791,25 +2097,6 @@ leaveButton.addEventListener("click", async () => {
     goToDashboard();
 
 });
-
-
-/* =====================================
-   START CLOCK AFTER GAME LOAD
-===================================== */
-
-const originalHideLoading = hideLoading;
-
-hideLoading = function () {
-
-    originalHideLoading();
-
-    if (roomData?.status === "active") {
-
-        startClock();
-
-    }
-
-};
 
 
 /* =====================================
