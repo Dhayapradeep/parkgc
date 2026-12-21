@@ -284,21 +284,20 @@ createRoomBtn.addEventListener("click", async () => {
 
 joinRoomBtn.addEventListener("click", async () => {
 
-    if (!currentUser) return;
+    if (!currentUser) {
+        showMessage("Please wait. Authentication is loading.");
+        return;
+    }
 
     const code = roomCodeInput.value.trim().toUpperCase();
 
     if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) {
-
         showMessage("Enter a valid 6-character room code.");
-
         return;
-
     }
 
     joinRoomBtn.disabled = true;
-
-    showMessage("Joining room...");
+    showMessage("Checking room...");
 
     try {
 
@@ -311,19 +310,39 @@ joinRoomBtn.addEventListener("click", async () => {
             roomRef,
             (room) => {
 
-                if (!room || room.status !== "waiting") {
+                // Room does not exist.
+                if (room === null) {
+                    return;
+                }
+
+                // Game has already started.
+                if (room.status !== "waiting") {
                     return;
                 }
 
                 const players = room.players || {};
 
-                // Already a member of this room.
+                // Player is already in this room.
+                // Allow them to reconnect.
                 if (players[currentUser.uid]) {
+
+                    players[currentUser.uid].connected = true;
+
+                    room.players = players;
+
                     return room;
                 }
 
-                // Room is already full.
+                // Do not allow more than two players.
                 if (Object.keys(players).length >= 2) {
+                    return;
+                }
+
+                // Only allow Black to join an existing White player.
+                const whitePlayerExists = Object.values(players)
+                    .some(player => player.color === "white");
+
+                if (!whitePlayerExists) {
                     return;
                 }
 
@@ -349,15 +368,33 @@ joinRoomBtn.addEventListener("click", async () => {
 
         if (!result.committed) {
 
-            showMessage("Room unavailable, full, or already started.");
+            // Read the latest room data to identify the reason.
+            const latestSnapshot = await get(roomRef);
+
+            if (!latestSnapshot.exists()) {
+                showMessage("Room not found. Check the room code.");
+            } else {
+
+                const latestRoom = latestSnapshot.val();
+                const players = latestRoom.players || {};
+
+                if (latestRoom.status !== "waiting") {
+                    showMessage("This game has already started.");
+                } else if (players[currentUser.uid]) {
+                    // This should normally have committed.
+                    showMessage("Unable to reconnect. Please try again.");
+                } else if (Object.keys(players).length >= 2) {
+                    showMessage("This room is full.");
+                } else {
+                    showMessage("Unable to join this room. Please try again.");
+                }
+            }
 
             return;
-
         }
 
         currentRoomCode = code;
-
-        isHost = false;
+        isHost = result.snapshot.val().host === currentUser.uid;
 
         listenToRoom();
 
@@ -365,7 +402,7 @@ joinRoomBtn.addEventListener("click", async () => {
 
         console.error("Join room error:", error);
 
-        showMessage("Unable to join room. Please try again.");
+        showMessage("Unable to join room. Check your connection and try again.");
 
     } finally {
 
@@ -374,6 +411,7 @@ joinRoomBtn.addEventListener("click", async () => {
     }
 
 });
+
 
 
 /* =========================
