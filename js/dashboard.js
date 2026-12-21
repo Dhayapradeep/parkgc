@@ -73,6 +73,10 @@ const chaosCodeButton =
 const scribbleButton =
     document.getElementById("scribbleButton");
 
+document.getElementById("chessButton").addEventListener("click", () => {
+    window.location.href = "chess-lobby.html";
+});
+
 const chaosGamblingButton =
     document.getElementById("chaosGamblingButton");
 
