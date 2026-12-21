@@ -1,177 +1,153 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chess | Abusement Park</title>
-
-    <!-- Reuse the exact Othello lobby theme -->
     <link rel="stylesheet" href="chess-lobby.css">
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <div class="brand">ABUSEMENT PARK</div>
-        <button class="back-button" onclick="location.href='dashboard.html'">
-            DASHBOARD
-        </button>
+    <header class="topbar">
+        <a href="dashboard.html" class="back-link">← Dashboard</a>
+        <div class="brand">ABUSEMENT <span>PARK</span></div>
     </header>
 
-    <main>
+    <main class="container">
 
-        <!-- HERO -->
         <section class="hero">
-            <div class="game-icon">♟️</div>
-
-            <div class="small-title">STRATEGY MODE</div>
-
+            <div class="chess-icon">♟</div>
+            <p class="eyebrow">MULTIPLAYER GAME</p>
             <h1>CHESS</h1>
-
             <p class="subtitle">
-                Think ahead. Make your move. Checkmate.
+                Challenge a friend. Make your moves. Checkmate.
             </p>
         </section>
 
-        <!-- SETUP CARD -->
-        <section class="setup-card" id="setupCard">
+        <div id="lobbyMessage" class="message hidden"></div>
 
-            <h2>ENTER THE GAME</h2>
+        <!-- ROOM SETUP -->
 
-            <p>
-                Create a room and invite a friend, or join an existing room
-                using its room code.
+        <section id="setupCard" class="card">
+
+            <h2>Play Chess</h2>
+            <p class="card-description">
+                Create a room or join an existing game.
             </p>
 
-            <button class="primary-button" id="createRoomBtn">
+            <button id="createRoomBtn" class="primary-btn">
                 CREATE ROOM
             </button>
 
-            <div class="divider">OR JOIN A ROOM</div>
+            <div class="separator">
+                <span>OR JOIN A ROOM</span>
+            </div>
 
-            <div class="join-area">
+            <div class="join-section">
                 <input
                     type="text"
                     id="roomCodeInput"
-                    placeholder="ROOM CODE"
+                    placeholder="ENTER 6-CHARACTER CODE"
                     maxlength="6"
                     autocomplete="off"
                 >
 
-                <button class="secondary-button" id="joinRoomBtn">
-                    JOIN
+                <button id="joinRoomBtn" class="secondary-btn">
+                    JOIN ROOM
                 </button>
             </div>
 
-            <p id="lobbyMessage" class="room-status hidden"></p>
-
         </section>
 
-        <!-- ROOM CARD -->
-        <section class="room-card hidden" id="roomCard">
+        <!-- ROOM WAITING AREA -->
 
-            <div class="room-header">
+        <section id="roomCard" class="card hidden">
+
+            <div class="room-heading">
                 <div>
-                    <div class="room-label">ROOM CODE</div>
-                    <div class="room-code" id="roomCodeDisplay">------</div>
+                    <p class="eyebrow">YOUR ROOM CODE</p>
+                    <h2 id="roomCodeDisplay">------</h2>
                 </div>
 
-                <button class="copy-button" id="copyRoomCodeBtn">
+                <button id="copyRoomCodeBtn" class="copy-btn">
                     COPY CODE
                 </button>
             </div>
 
-            <div class="room-status" id="roomStatus">
-                Waiting for opponent...
+            <div class="room-status-box">
+                <span class="status-dot"></span>
+                <span id="roomStatus">Waiting for players...</span>
             </div>
 
-            <div class="section-heading">
-                <h2>PLAYERS</h2>
-                <span id="playerCount">1 / 2</span>
+            <div class="players-heading">
+                <h3>Players</h3>
+                <span id="playerCount">0 / 2</span>
             </div>
 
-            <div class="players-list" id="playersList">
+            <div id="playersList" class="players-list">
 
                 <div class="player">
                     <div class="player-left">
                         <div class="player-disc white"></div>
-                        <span>White — You</span>
+                        <span>WHITE — Waiting...</span>
                     </div>
-                    <span class="host-badge">HOST</span>
                 </div>
 
-                <div class="empty-player">
-                    Waiting for Black player...
+                <div class="player">
+                    <div class="player-left">
+                        <div class="player-disc black"></div>
+                        <span>BLACK — Waiting...</span>
+                    </div>
                 </div>
 
             </div>
 
-            <div class="host-controls">
-                <button
-                    class="primary-button"
-                    id="startGameBtn"
-                    disabled
-                >
-                    START GAME
-                </button>
-            </div>
+            <button id="startGameBtn" class="primary-btn" disabled>
+                START GAME
+            </button>
 
-            <button
-                class="secondary-button"
-                id="leaveRoomBtn"
-                style="margin-top: 10px;"
-            >
+            <button id="leaveRoomBtn" class="leave-btn">
                 LEAVE ROOM
             </button>
 
         </section>
 
-        <!-- RULES CARD -->
+        <!-- RULES -->
+
         <section class="rules-card">
 
-            <h2>HOW TO PLAY</h2>
+            <h3>How to Play</h3>
 
-            <div class="rules-list">
+            <div class="rule">
+                <span>♔</span>
+                <p>Two players per room.</p>
+            </div>
 
-                <div class="rule-item">
-                    <strong>01 — TWO PLAYERS</strong>
-                    <p>Each match supports two players: White and Black.</p>
-                </div>
+            <div class="rule">
+                <span>♙</span>
+                <p>Room creator plays White.</p>
+            </div>
 
-                <div class="rule-item">
-                    <strong>02 — WHITE MOVES FIRST</strong>
-                    <p>The room creator plays as White. The joining player plays as Black.</p>
-                </div>
+            <div class="rule">
+                <span>♟</span>
+                <p>Joining player plays Black.</p>
+            </div>
 
-                <div class="rule-item">
-                    <strong>03 — 10 MINUTES EACH</strong>
-                    <p>Both players get an individual 10-minute chess clock.</p>
-                </div>
+            <div class="rule">
+                <span>⏱</span>
+                <p>Each player gets 10 minutes.</p>
+            </div>
 
-                <div class="rule-item">
-                    <strong>04 — TAKE YOUR TURN</strong>
-                    <p>Players take turns making legal chess moves.</p>
-                </div>
-
-                <div class="rule-item">
-                    <strong>05 — CHECKMATE</strong>
-                    <p>Win by checkmating your opponent's king.</p>
-                </div>
-
-                <div class="rule-item">
-                    <strong>06 — PLAY FAIR</strong>
-                    <p>Standard chess rules apply, including castling, promotion and en passant.</p>
-                </div>
-
+            <div class="rule">
+                <span>♕</span>
+                <p>Standard chess rules apply.</p>
             </div>
 
         </section>
 
     </main>
 
-    <!-- CHESS LOBBY LOGIC -->
     <script type="module" src="js/chess-lobby.js"></script>
 
 </body>

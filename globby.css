@@ -332,13 +332,12 @@ main {
 /* PRIMARY */
 
 .primary-button {
-    background:
-        rgba(216, 173, 75, 0.12);
+   background: var(--gold-gradient);
 
     border: 1px solid
         var(--gold-400);
 
-    color: var(--gold-300);
+     color: #08080c !important;
 
     box-shadow:
         0 0 0
@@ -347,16 +346,10 @@ main {
 
 
 .primary-button:hover {
-    background:
-        rgba(216, 173, 75, 0.2);
-
-    box-shadow:
-        0 0 18px
-        rgba(216, 173, 75, 0.15);
-
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(216, 173, 75, 0.55);
+    filter: brightness(1.05);
 }
-
 
 .primary-button:disabled {
     opacity: 0.35;

@@ -12,28 +12,24 @@ import {
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
 
-import {
-    app,
-    database
-} from "../firebase.js";
+import { app, database } from "../firebase.js";
 
-import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
+import { Chess } from
+    "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
 
 
-/* =========================
-   FIREBASE
-========================= */
+/* =====================================
+   FIREBASE AND CONSTANTS
+===================================== */
 
 const auth = getAuth(app);
 
-
-/* =========================
-   GAME SETTINGS
-========================= */
-
 const ROOM_PATH = "chessRooms";
 
-const MATCH_TIME = 10 * 60 * 1000; // 10 minutes
+const MATCH_TIME = 10 * 60 * 1000;
+
+const INITIAL_FEN =
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
 const PIECES = {
     w: {
@@ -44,7 +40,6 @@ const PIECES = {
         n: "♘",
         p: "♙"
     },
-
     b: {
         k: "♚",
         q: "♛",
@@ -56,1454 +51,166 @@ const PIECES = {
 };
 
 
-/* =========================
-   ELEMENTS
-========================= */
+/* =====================================
+   DOM ELEMENTS
+===================================== */
 
-const loadingCard =
-    document.getElementById("loadingCard");
+const $ = (id) => document.getElementById(id);
 
-const loadingText =
-    document.getElementById("loadingText");
+const loadingCard = $("loadingCard");
+const loadingText = $("loadingText");
+const gameContent = $("gameContent");
 
-const gameContent =
-    document.getElementById("gameContent");
+const roomCodeDisplay = $("roomCodeDisplay");
+const leaveButton = $("leaveButton");
 
-const roomCodeDisplay =
-    document.getElementById("roomCodeDisplay");
+const blackPlayerPanel = $("blackPlayerPanel");
+const blackPlayerName = $("blackPlayerName");
+const blackTimer = $("blackTimer");
 
-const leaveButton =
-    document.getElementById("leaveButton");
+const whitePlayerPanel = $("whitePlayerPanel");
+const whitePlayerName = $("whitePlayerName");
+const whiteTimer = $("whiteTimer");
 
-const blackPlayerName =
-    document.getElementById("blackPlayerName");
+const turnText = $("turnText");
+const gameStatus = $("gameStatus");
 
-const whitePlayerName =
-    document.getElementById("whitePlayerName");
+const boardElement = $("board");
 
-const blackTimer =
-    document.getElementById("blackTimer");
+const playerColorLabel = $("playerColorLabel");
+const yourColor = $("yourColor");
 
-const whiteTimer =
-    document.getElementById("whiteTimer");
+const moveCount = $("moveCount");
+const moveHistory = $("moveHistory");
 
-const blackPlayerPanel =
-    document.getElementById("blackPlayerPanel");
+const offerDrawButton = $("offerDrawButton");
+const resignButton = $("resignButton");
+const dashboardButton = $("dashboardButton");
 
-const whitePlayerPanel =
-    document.getElementById("whitePlayerPanel");
-
-const turnText =
-    document.getElementById("turnText");
-
-const gameStatus =
-    document.getElementById("gameStatus");
-
-const boardElement =
-    document.getElementById("board");
-
-const playerColorLabel =
-    document.getElementById("playerColorLabel");
-
-const yourColor =
-    document.getElementById("yourColor");
-
-const moveCount =
-    document.getElementById("moveCount");
-
-const moveHistory =
-    document.getElementById("moveHistory");
-
-const offerDrawButton =
-    document.getElementById("offerDrawButton");
-
-const resignButton =
-    document.getElementById("resignButton");
-
-const dashboardButton =
-    document.getElementById("dashboardButton");
-
-const resultCard =
-    document.getElementById("resultCard");
-
-const resultTitle =
-    document.getElementById("resultTitle");
-
-const resultMessage =
-    document.getElementById("resultMessage");
-
-const resultDetails =
-    document.getElementById("resultDetails");
-
-const resultDashboardButton =
-    document.getElementById("resultDashboardButton");
+const resultCard = $("resultCard");
+const resultTitle = $("resultTitle");
+const resultMessage = $("resultMessage");
+const resultDetails = $("resultDetails");
+const resultDashboardButton = $("resultDashboardButton");
 
 
-/* =========================
-   VARIABLES
-========================= */
+/* =====================================
+   GAME STATE
+===================================== */
 
 let currentUser = null;
-
 let currentUsername = "Player";
 
-let currentRoomCode = null;
+let roomCode = null;
+let roomData = null;
 
-let currentRoom = null;
+let myColor = null;
 
-let currentPlayerColor = null;
+let game = null;
+
+let roomUnsubscribe = null;
 
 let selectedSquare = null;
-
 let legalMoves = [];
 
-let roomListenerStarted = false;
-
-let connectionSetup = false;
+let lastMove = null;
 
 let clockInterval = null;
 
-let timeoutCheckRunning = false;
-
-let resultDisplayed = false;
-
-
-/* =========================
-   ROOM CODE
-========================= */
-
-const urlParams =
-    new URLSearchParams(window.location.search);
-
-currentRoomCode =
-    urlParams.get("room");
+let gameFinished = false;
+let actionBusy = false;
 
 
-/* =========================
-   AUTHENTICATION
-========================= */
+/* =====================================
+   URL PARAMETERS
+===================================== */
 
-onAuthStateChanged(
-    auth,
-    async function (user) {
-
-        if (!user) {
-
-            window.location.href =
-                "login.html";
-
-            return;
-
-        }
-
-        currentUser = user;
-
-        await loadUserProfile();
-
-        if (!currentRoomCode) {
-
-            showError(
-                "NO ROOM CODE PROVIDED."
-            );
-
-            return;
-
-        }
-
-        roomCodeDisplay.textContent =
-            currentRoomCode;
-
-        listenToGame();
-
-    }
+const params = new URLSearchParams(
+    window.location.search
 );
 
+roomCode = params.get("room");
 
-/* =========================
-   LOAD USER PROFILE
-========================= */
 
-async function loadUserProfile() {
+/* =====================================
+   HELPERS
+===================================== */
 
-    try {
+function showLoading(message) {
 
-        const userRef = ref(
-            database,
-            `users/${currentUser.uid}`
-        );
+    loadingCard.classList.remove("hidden");
 
-        const snapshot =
-            await get(userRef);
+    gameContent.classList.add("hidden");
 
-        if (snapshot.exists()) {
+    resultCard.classList.add("hidden");
 
-            const data =
-                snapshot.val();
-
-            currentUsername =
-                data.username ||
-                data.name ||
-                "Player";
-
-        }
-
-    }
-    catch (error) {
-
-        console.error(
-            "Unable to load profile:",
-            error
-        );
-
-    }
+    loadingText.textContent = message;
 
 }
 
+function hideLoading() {
 
-/* =========================
-   SHOW ERROR
-========================= */
+    loadingCard.classList.add("hidden");
+
+    gameContent.classList.remove("hidden");
+
+}
 
 function showError(message) {
 
-    if (loadingText) {
-        loadingText.textContent = message;
-    }
-
-    if (gameContent) {
-        gameContent.classList.add("hidden");
-    }
+    showLoading(message);
 
 }
 
+function roomRef() {
 
-/* =========================
-   GAME LISTENER
-========================= */
-
-function listenToGame() {
-
-    if (roomListenerStarted) {
-        return;
-    }
-
-    roomListenerStarted = true;
-
-    const roomRef = ref(
+    return ref(
         database,
-        `${ROOM_PATH}/${currentRoomCode}`
-    );
-
-    onValue(
-        roomRef,
-        async function (snapshot) {
-
-            if (!snapshot.exists()) {
-
-                showError(
-                    "ROOM NO LONGER EXISTS."
-                );
-
-                return;
-
-            }
-
-            currentRoom =
-                snapshot.val();
-
-            determinePlayerColor();
-
-            if (!currentPlayerColor) {
-
-                showError(
-                    "YOU ARE NOT PART OF THIS GAME."
-                );
-
-                return;
-
-            }
-
-            if (currentRoom.status === "waiting") {
-
-                showError(
-                    "WAITING FOR THE HOST TO START THE GAME."
-                );
-
-                return;
-
-            }
-
-            await setupConnection();
-
-            if (loadingCard) {
-                loadingCard.classList.add("hidden");
-            }
-
-            if (gameContent) {
-                gameContent.classList.remove("hidden");
-            }
-
-            renderGame();
-
-            checkOpponentConnection();
-
-            checkTimeout();
-
-        }
+        `${ROOM_PATH}/${roomCode}`
     );
 
 }
 
+function playerName(color) {
 
-/* =========================
-   DETERMINE PLAYER COLOR
-========================= */
+    const player = Object.values(
+        roomData?.players || {}
+    ).find(p => p.color === color);
 
-function determinePlayerColor() {
-
-    if (
-        !currentRoom ||
-        !currentRoom.players ||
-        !currentUser
-    ) {
-
-        currentPlayerColor = null;
-
-        return;
-
-    }
-
-    const player =
-        currentRoom.players[currentUser.uid];
-
-    if (!player) {
-
-        currentPlayerColor = null;
-
-        return;
-
-    }
-
-    currentPlayerColor =
-        player.color || null;
+    return player?.username || "Player";
 
 }
 
+function opponentColor() {
 
-/* =========================
-   CONNECTION SETUP
-========================= */
-
-async function setupConnection() {
-
-    if (
-        connectionSetup ||
-        !currentUser ||
-        !currentRoom
-    ) {
-
-        return;
-
-    }
-
-    const player =
-        currentRoom.players?.[currentUser.uid];
-
-    if (!player) {
-        return;
-    }
-
-    connectionSetup = true;
-
-    const playerRef = ref(
-        database,
-        `${ROOM_PATH}/${currentRoomCode}/players/${currentUser.uid}`
-    );
-
-    try {
-
-        await update(
-            playerRef,
-            {
-                connected: true
-            }
-        );
-
-        await onDisconnect(playerRef).update({
-            connected: false
-        });
-
-    }
-    catch (error) {
-
-        console.error(
-            "Connection setup error:",
-            error
-        );
-
-        connectionSetup = false;
-
-    }
+    return myColor === "white" ? "black" : "white";
 
 }
 
-/* =========================
-   RENDER GAME
-========================= */
+function getTurnColor() {
 
-function renderGame() {
+    if (!game) return null;
 
-    if (!currentRoom || !currentRoom.game) {
-        return;
-    }
-
-    renderPlayers();
-
-    renderBoard();
-
-    renderMoveHistory();
-
-    updateTurnUI();
-
-    updateGameStatus();
-
-    updateDrawButton();
-
-    renderClocks();
-
-    if (
-        currentRoom.game.result ||
-        currentRoom.status === "finished"
-    ) {
-
-        showResult();
-
-    }
+    return game.turn() === "w" ? "white" : "black";
 
 }
 
+function colorToChess(color) {
 
-/* =========================
-   RENDER PLAYERS
-========================= */
-
-function renderPlayers() {
-
-    const players =
-        currentRoom.players || {};
-
-    let blackPlayer = null;
-
-    let whitePlayer = null;
-
-    Object.values(players).forEach(
-        function (player) {
-
-            if (player.color === "black") {
-                blackPlayer = player;
-            }
-
-            if (player.color === "white") {
-                whitePlayer = player;
-            }
-
-        }
-    );
-
-    blackPlayerName.textContent =
-        blackPlayer?.username ||
-        blackPlayer?.name ||
-        "Black Player";
-
-    whitePlayerName.textContent =
-        whitePlayer?.username ||
-        whitePlayer?.name ||
-        "White Player";
-
-    if (playerColorLabel) {
-
-        playerColorLabel.textContent =
-            currentPlayerColor.toUpperCase();
-
-    }
-
-    if (yourColor) {
-
-        yourColor.textContent =
-            currentPlayerColor.toUpperCase();
-
-    }
+    return color === "white" ? "w" : "b";
 
 }
-
-
-/* =========================
-   GET CHESS INSTANCE
-========================= */
-
-function getChessInstance() {
-
-    try {
-
-        const fen =
-            currentRoom?.game?.fen;
-
-        if (!fen) {
-            return new Chess();
-        }
-
-        return new Chess(fen);
-
-    }
-    catch (error) {
-
-        console.error(
-            "Invalid chess position:",
-            error
-        );
-
-        return new Chess();
-
-    }
-
-}
-
-
-/* =========================
-   RENDER BOARD
-========================= */
-
-function renderBoard() {
-
-    if (!boardElement || !currentRoom?.game) {
-        return;
-    }
-
-    const chess =
-        getChessInstance();
-
-    const board =
-        chess.board();
-
-    const gameTurn =
-        chess.turn();
-
-    const isMyTurn =
-        (
-            currentPlayerColor === "white" &&
-            gameTurn === "w"
-        ) ||
-        (
-            currentPlayerColor === "black" &&
-            gameTurn === "b"
-        );
-
-    boardElement.innerHTML = "";
-
-    legalMoves = [];
-
-    if (selectedSquare && isMyTurn) {
-
-        legalMoves =
-            chess.moves({
-                square: selectedSquare,
-                verbose: true
-            });
-
-    }
-
-    /*
-     * White sees rank 8 at the top.
-     * Black sees rank 1 at the top.
-     */
-
-    const reverseBoard =
-        currentPlayerColor === "black";
-
-    for (let displayRow = 0; displayRow < 8; displayRow++) {
-
-        for (let displayCol = 0; displayCol < 8; displayCol++) {
-
-            const row =
-                reverseBoard
-                    ? 7 - displayRow
-                    : displayRow;
-
-            const col =
-                reverseBoard
-                    ? 7 - displayCol
-                    : displayCol;
-
-            const file =
-                "abcdefgh"[col];
-
-            const rank =
-                8 - row;
-
-            const squareName =
-                file + rank;
-
-            const piece =
-                board[row][col];
-
-            const square =
-                document.createElement("div");
-
-            square.className =
-                "square " +
-                (
-                    (row + col) % 2 === 0
-                        ? "light"
-                        : "dark"
-                );
-
-            square.dataset.square =
-                squareName;
-
-            if (piece) {
-
-                const pieceElement =
-                    document.createElement("span");
-
-                pieceElement.className =
-                    "chess-piece " +
-                    (
-                        piece.color === "w"
-                            ? "white-piece"
-                            : "black-piece"
-                    );
-
-                pieceElement.textContent =
-                    PIECES[piece.color][piece.type];
-
-                square.appendChild(
-                    pieceElement
-                );
-
-            }
-
-            if (selectedSquare === squareName) {
-
-                square.classList.add(
-                    "selected"
-                );
-
-            }
-
-            const isLastMove =
-                currentRoom.game.moves?.[
-                    currentRoom.game.moves.length - 1
-                ];
-
-            if (
-                isLastMove &&
-                (
-                    isLastMove.from === squareName ||
-                    isLastMove.to === squareName
-                )
-            ) {
-
-                square.classList.add(
-                    "last-move"
-                );
-
-            }
-
-            const legalMove =
-                legalMoves.find(
-                    move => move.to === squareName
-                );
-
-            if (legalMove) {
-
-                square.classList.add(
-                    legalMove.captured
-                        ? "legal-capture"
-                        : "legal-target"
-                );
-
-            }
-
-            /*
-             * Show board coordinates.
-             */
-
-            if (
-                displayCol === 0 ||
-                displayRow === 7
-            ) {
-
-                const coordinate =
-                    document.createElement("span");
-
-                coordinate.className =
-                    "coordinate";
-
-                if (displayCol === 0) {
-
-                    coordinate.textContent =
-                        rank;
-
-                }
-                else {
-
-                    coordinate.textContent =
-                        file;
-
-                }
-
-                square.appendChild(
-                    coordinate
-                );
-
-            }
-
-            square.addEventListener(
-                "click",
-                function () {
-
-                    handleSquareClick(
-                        squareName
-                    );
-
-                }
-            );
-
-            boardElement.appendChild(square);
-
-        }
-
-    }
-
-}
-
-
-/* =========================
-   HANDLE SQUARE CLICK
-========================= */
-
-function handleSquareClick(squareName) {
-
-    if (
-        !currentRoom ||
-        currentRoom.status !== "active" ||
-        currentRoom.game?.result
-    ) {
-
-        return;
-
-    }
-
-    const chess =
-        getChessInstance();
-
-    const turn =
-        chess.turn();
-
-    const isMyTurn =
-        (
-            currentPlayerColor === "white" &&
-            turn === "w"
-        ) ||
-        (
-            currentPlayerColor === "black" &&
-            turn === "b"
-        );
-
-    if (!isMyTurn) {
-        return;
-    }
-
-    const clickedPiece =
-        chess.get(squareName);
-
-    /*
-     * If a piece is already selected,
-     * check whether this is a legal destination.
-     */
-
-    if (selectedSquare) {
-
-        const selectedMove =
-            legalMoves.find(
-                move => move.to === squareName
-            );
-
-        if (selectedMove) {
-
-            makeMove(
-                selectedSquare,
-                squareName
-            );
-
-            return;
-
-        }
-
-    }
-
-    /*
-     * Select your own piece.
-     */
-
-    if (
-        clickedPiece &&
-        (
-            (
-                currentPlayerColor === "white" &&
-                clickedPiece.color === "w"
-            ) ||
-            (
-                currentPlayerColor === "black" &&
-                clickedPiece.color === "b"
-            )
-        )
-    ) {
-
-        selectedSquare =
-            squareName;
-
-        renderBoard();
-
-        return;
-
-    }
-
-    selectedSquare = null;
-
-    legalMoves = [];
-
-    renderBoard();
-
-}
-
-
-/* =========================
-   PROMOTION CHOICE
-========================= */
-
-function getPromotionChoice(
-    from,
-    to
-) {
-
-    const chess =
-        getChessInstance();
-
-    const piece =
-        chess.get(from);
-
-    if (
-        !piece ||
-        piece.type !== "p"
-    ) {
-
-        return "q";
-
-    }
-
-    const promotionRank =
-        piece.color === "w"
-            ? "8"
-            : "1";
-
-    if (to[1] !== promotionRank) {
-        return "q";
-    }
-
-    const answer =
-        prompt(
-            "Promote your pawn to:\n\nQ = Queen\nR = Rook\nB = Bishop\nN = Knight",
-            "q"
-        );
-
-    const choice =
-        (answer || "q").toLowerCase();
-
-    if (
-        ["q", "r", "b", "n"].includes(choice)
-    ) {
-
-        return choice;
-
-    }
-
-    return "q";
-
-}
-
-
-/* =========================
-   RENDER MOVE HISTORY
-========================= */
-
-function renderMoveHistory() {
-
-    if (!moveHistory || !currentRoom?.game) {
-        return;
-    }
-
-    const moves =
-        currentRoom.game.moves || [];
-
-    moveCount.textContent =
-        moves.length;
-
-    moveHistory.innerHTML = "";
-
-    if (moves.length === 0) {
-
-        moveHistory.innerHTML =
-            '<div class="empty-history">No moves yet.</div>';
-
-        return;
-
-    }
-
-    /*
-     * Group White and Black moves
-     * into numbered rows.
-     */
-
-    for (
-        let i = 0;
-        i < moves.length;
-        i += 2
-    ) {
-
-        const row =
-            document.createElement("div");
-
-        row.className =
-            "move-row";
-
-        const number =
-            document.createElement("span");
-
-        number.className =
-            "move-number";
-
-        number.textContent =
-            `${Math.floor(i / 2) + 1}.`;
-
-        const whiteMove =
-            document.createElement("span");
-
-        whiteMove.textContent =
-            moves[i].san || "";
-
-        const blackMove =
-            document.createElement("span");
-
-        blackMove.textContent =
-            moves[i + 1]?.san || "";
-
-        row.appendChild(number);
-        row.appendChild(whiteMove);
-        row.appendChild(blackMove);
-
-        moveHistory.appendChild(row);
-
-    }
-
-}
-
-
-/* =========================
-   TURN UI
-========================= */
-
-function updateTurnUI() {
-
-    if (!currentRoom?.game) {
-        return;
-    }
-
-    const chess =
-        getChessInstance();
-
-    const turn =
-        chess.turn();
-
-    const turnColor =
-        turn === "w"
-            ? "white"
-            : "black";
-
-    if (turnText) {
-
-        turnText.textContent =
-            turnColor.toUpperCase();
-
-    }
-
-    blackPlayerPanel?.classList.toggle(
-        "active",
-        turnColor === "black" &&
-        !currentRoom.game.result
-    );
-
-    whitePlayerPanel?.classList.toggle(
-        "active",
-        turnColor === "white" &&
-        !currentRoom.game.result
-    );
-
-}
-
-
-/* =========================
-   GAME STATUS
-========================= */
-
-function updateGameStatus() {
-
-    if (!currentRoom?.game) {
-        return;
-    }
-
-    const chess =
-        getChessInstance();
-
-    if (currentRoom.game.result) {
-        return;
-    }
-
-    const turnColor =
-        chess.turn() === "w"
-            ? "white"
-            : "black";
-
-    if (chess.isCheck()) {
-
-        gameStatus.textContent =
-            turnColor === currentPlayerColor
-                ? "CHECK! YOUR KING IS UNDER ATTACK."
-                : `${turnColor.toUpperCase()} IS IN CHECK.`;
-
-        return;
-
-    }
-
-    if (turnColor === currentPlayerColor) {
-
-        gameStatus.textContent =
-            "YOUR TURN — MAKE YOUR MOVE.";
-
-    }
-    else {
-
-        gameStatus.textContent =
-            `${turnColor.toUpperCase()} PLAYER'S TURN.`;
-
-    }
-
-}
-
-/* =========================
-   MAKE MOVE
-========================= */
-
-async function makeMove(from, to) {
-
-    if (
-        !currentRoom ||
-        !currentUser ||
-        !currentPlayerColor
-    ) {
-
-        return;
-
-    }
-
-    if (
-        currentRoom.status !== "active" ||
-        currentRoom.game?.result
-    ) {
-
-        return;
-
-    }
-
-    const promotion =
-        getPromotionChoice(from, to);
-
-    const roomRef = ref(
-        database,
-        `${ROOM_PATH}/${currentRoomCode}`
-    );
-
-    try {
-
-        await runTransaction(
-            roomRef,
-            function (room) {
-
-                if (!room || !room.game) {
-                    return;
-                }
-
-                if (
-                    room.status !== "active" ||
-                    room.game.result
-                ) {
-
-                    return;
-
-                }
-
-                const player =
-                    room.players?.[currentUser.uid];
-
-                if (
-                    !player ||
-                    player.color !== currentPlayerColor
-                ) {
-
-                    return;
-
-                }
-
-                const chess =
-                    new Chess(room.game.fen);
-
-                const turnColor =
-                    chess.turn() === "w"
-                        ? "white"
-                        : "black";
-
-                if (turnColor !== player.color) {
-                    return;
-                }
-
-                const now =
-                    Date.now();
-
-                const clocks =
-                    room.game.clocks || {
-                        white: MATCH_TIME,
-                        black: MATCH_TIME
-                    };
-
-                const elapsed =
-                    Math.max(
-                        0,
-                        now - (room.game.lastMoveAt || now)
-                    );
-
-                const remaining =
-                    Math.max(
-                        0,
-                        clocks[turnColor] - elapsed
-                    );
-
-                /*
-                 * Check whether the player
-                 * ran out of time.
-                 */
-
-                if (remaining <= 0) {
-
-                    room.game.clocks[turnColor] = 0;
-
-                    room.game.result = {
-                        type: "timeout",
-                        winner: turnColor === "white"
-                            ? "black"
-                            : "white",
-                        reason: "Time ran out."
-                    };
-
-                    room.status = "finished";
-
-                    room.game.turn = null;
-
-                    return room;
-
-                }
-
-                /*
-                 * Revalidate the move using
-                 * the latest Firebase position.
-                 */
-
-                let move;
-
-                try {
-
-                    move = chess.move({
-                        from,
-                        to,
-                        promotion
-                    });
-
-                }
-                catch (error) {
-
-                    return;
-
-                }
-
-                if (!move) {
-                    return;
-                }
-
-                /*
-                 * Save the updated clock.
-                 */
-
-                clocks[turnColor] =
-                    remaining;
-
-                /*
-                 * Save the move.
-                 */
-
-                const moves =
-                    room.game.moves || [];
-
-                moves.push({
-
-                    color: turnColor,
-
-                    from: move.from,
-
-                    to: move.to,
-
-                    san: move.san,
-
-                    promotion: move.promotion || null,
-
-                    at: now
-
-                });
-
-                room.game.moves =
-                    moves;
-
-                room.game.fen =
-                    chess.fen();
-
-                room.game.clocks =
-                    clocks;
-
-                room.game.lastMoveAt =
-                    now;
-
-                room.game.drawOffer =
-                    null;
-
-                /*
-                 * Check for game-ending conditions.
-                 */
-
-                const result =
-                    getGameResult(chess, turnColor);
-
-                if (result) {
-
-                    room.game.result =
-                        result;
-
-                    room.game.turn =
-                        null;
-
-                    room.status =
-                        "finished";
-
-                }
-                else {
-
-                    room.game.turn =
-                        chess.turn() === "w"
-                            ? "white"
-                            : "black";
-
-                }
-
-                return room;
-
-            },
-            {
-                applyLocally: false
-            }
-        );
-
-    }
-    catch (error) {
-
-        console.error(
-            "Move error:",
-            error
-        );
-
-        gameStatus.textContent =
-            "UNABLE TO MAKE MOVE. PLEASE TRY AGAIN.";
-
-    }
-
-    selectedSquare = null;
-
-    legalMoves = [];
-
-}
-
-
-/* =========================
-   GAME RESULT CHECK
-========================= */
-
-function getGameResult(chess, lastMover) {
-
-    /*
-     * Checkmate.
-     */
-
-    if (chess.isCheckmate()) {
-
-        return {
-
-            type: "checkmate",
-
-            winner: lastMover,
-
-            reason: "Checkmate!"
-
-        };
-
-    }
-
-    /*
-     * Stalemate.
-     */
-
-    if (chess.isStalemate()) {
-
-        return {
-
-            type: "draw",
-
-            winner: null,
-
-            reason: "Stalemate."
-
-        };
-
-    }
-
-    /*
-     * Insufficient material.
-     */
-
-    if (chess.isInsufficientMaterial()) {
-
-        return {
-
-            type: "draw",
-
-            winner: null,
-
-            reason: "Insufficient material."
-
-        };
-
-    }
-
-    /*
-     * Threefold repetition.
-     */
-
-    if (chess.isThreefoldRepetition()) {
-
-        return {
-
-            type: "draw",
-
-            winner: null,
-
-            reason: "Threefold repetition."
-
-        };
-
-    }
-
-    /*
-     * Fifty-move rule.
-     */
-
-    if (chess.isDraw()) {
-
-        return {
-
-            type: "draw",
-
-            winner: null,
-
-            reason: "Draw by chess rules."
-
-        };
-
-    }
-
-    return null;
-
-}
-
-
-/* =========================
-   CLOCK CALCULATION
-========================= */
-
-function getRemainingTime(color) {
-
-    if (!currentRoom?.game) {
-        return MATCH_TIME;
-    }
-
-    const clocks =
-        currentRoom.game.clocks || {};
-
-    let remaining =
-        clocks[color] ?? MATCH_TIME;
-
-    if (
-        !currentRoom.game.result &&
-        currentRoom.status === "active" &&
-        currentRoom.game.turn === color
-    ) {
-
-        const lastMoveAt =
-            currentRoom.game.lastMoveAt || Date.now();
-
-        const elapsed =
-            Math.max(
-                0,
-                Date.now() - lastMoveAt
-            );
-
-        remaining -= elapsed;
-
-    }
-
-    return Math.max(0, remaining);
-
-}
-
-
-/* =========================
-   FORMAT CLOCK
-========================= */
 
 function formatTime(milliseconds) {
 
-    const totalSeconds =
-        Math.ceil(milliseconds / 1000);
+    const totalSeconds = Math.max(
+        0,
+        Math.ceil(milliseconds / 1000)
+    );
 
-    const minutes =
-        Math.floor(totalSeconds / 60);
+    const minutes = Math.floor(totalSeconds / 60);
 
-    const seconds =
-        totalSeconds % 60;
+    const seconds = totalSeconds % 60;
 
     return (
         String(minutes).padStart(2, "0") +
@@ -1514,840 +221,1601 @@ function formatTime(milliseconds) {
 }
 
 
-/* =========================
-   RENDER CLOCKS
-========================= */
+/* =====================================
+   AUTHENTICATION
+===================================== */
 
-function renderClocks() {
+onAuthStateChanged(auth, async (user) => {
 
-    if (!currentRoom?.game) {
+    if (!user) {
+
+        window.location.href = "login.html";
+
+        return;
+
+    }
+
+    currentUser = user;
+
+    try {
+
+        await loadProfile();
+
+        await loadRoom();
+
+    } catch (error) {
+
+        console.error(
+            "CHESS INITIALIZATION ERROR:",
+            error.code,
+            error.message,
+            error
+        );
+
+        showError(
+            error.message || "Unable to load the Chess game."
+        );
+
+    }
+
+});
+
+
+/* =====================================
+   LOAD USER PROFILE
+===================================== */
+
+async function loadProfile() {
+
+    const profileRef = ref(
+        database,
+        `users/${currentUser.uid}`
+    );
+
+    const snapshot = await get(profileRef);
+
+    if (snapshot.exists()) {
+
+        const profile = snapshot.val();
+
+        currentUsername =
+            profile.username ||
+            profile.displayName ||
+            currentUser.displayName ||
+            "Player";
+
+    } else {
+
+        currentUsername =
+            currentUser.displayName || "Player";
+
+    }
+
+}
+
+
+/* =====================================
+   LOAD ROOM
+===================================== */
+
+async function loadRoom() {
+
+    if (!roomCode || !/^[A-HJ-NP-Z2-9]{6}$/.test(roomCode)) {
+
+        throw new Error("Invalid Chess room code.");
+
+    }
+
+    showLoading("Connecting to Chess room...");
+
+    const snapshot = await get(roomRef());
+
+    if (!snapshot.exists()) {
+
+        throw new Error("This Chess room does not exist.");
+
+    }
+
+    const room = snapshot.val();
+
+    const myPlayer = room.players?.[currentUser.uid];
+
+    if (!myPlayer) {
+
+        throw new Error(
+            "You are not a player in this Chess room."
+        );
+
+    }
+
+    myColor = myPlayer.color;
+
+    if (myColor !== "white" && myColor !== "black") {
+
+        throw new Error("Your player color is invalid.");
+
+    }
+
+    if (
+        room.status !== "active" &&
+        room.status !== "finished"
+    ) {
+
+        throw new Error(
+            "The game has not started. Return to the lobby."
+        );
+
+    }
+
+    roomCodeDisplay.textContent = roomCode;
+
+    playerColorLabel.textContent = myColor.toUpperCase();
+
+    yourColor.textContent = myColor.toUpperCase();
+
+    setupConnection();
+
+    listenToGame();
+
+}
+
+
+/* =====================================
+   CONNECTION STATUS
+===================================== */
+
+async function setupConnection() {
+
+    const connectedRef = ref(
+        database,
+        ".info/connected"
+    );
+
+    onValue(connectedRef, async (snapshot) => {
+
+        if (snapshot.val() !== true) return;
+
+        const playerConnectionRef = ref(
+            database,
+            `${ROOM_PATH}/${roomCode}/players/${currentUser.uid}/connected`
+        );
+
+        try {
+
+            await onDisconnect(playerConnectionRef).set(false);
+
+            await update(
+                ref(
+                    database,
+                    `${ROOM_PATH}/${roomCode}/players/${currentUser.uid}`
+                ),
+                {
+                    connected: true,
+                    lastSeen: Date.now()
+                }
+            );
+
+        } catch (error) {
+
+            console.error(
+                "CONNECTION SETUP ERROR:",
+                error
+            );
+
+        }
+
+    });
+
+}
+
+
+/* =====================================
+   LISTEN TO GAME
+===================================== */
+
+function listenToGame() {
+
+    if (roomUnsubscribe) {
+
+        roomUnsubscribe();
+
+    }
+
+    roomUnsubscribe = onValue(
+        roomRef(),
+
+        (snapshot) => {
+
+            if (!snapshot.exists()) {
+
+                showError("This room has been deleted.");
+
+                return;
+
+            }
+
+            roomData = snapshot.val();
+
+            if (roomData.status === "waiting") {
+
+                showLoading(
+                    "Waiting for the host to start the game..."
+                );
+
+                return;
+
+            }
+
+            if (roomData.status === "finished") {
+
+                if (roomData.game?.moves) {
+
+                    rebuildGame(roomData.game);
+
+                }
+
+                showGameResult(roomData.game?.result);
+
+                return;
+
+            }
+
+            if (roomData.status !== "active") {
+
+                showError("Invalid game status.");
+
+                return;
+
+            }
+
+            if (!roomData.game) {
+
+                showError("Game data is missing.");
+
+                return;
+
+            }
+
+            if (!rebuildGame(roomData.game)) {
+
+                showError("Unable to reconstruct the Chess position.");
+
+                return;
+
+            }
+
+            renderPlayers();
+
+            renderBoard();
+
+            renderHistory();
+
+            renderGameInformation();
+
+            updateClocks();
+
+            hideLoading();
+
+        },
+
+        (error) => {
+
+            console.error(
+                "GAME LISTENER ERROR:",
+                error.code,
+                error.message
+            );
+
+            showError(
+                "Unable to receive game updates: " + error.message
+            );
+
+        }
+
+    );
+
+}
+
+
+/* =====================================
+   REBUILD GAME FROM FIREBASE
+===================================== */
+
+function rebuildGame(gameData) {
+
+    try {
+
+        const rebuilt = new Chess(INITIAL_FEN);
+
+        const moves = gameData.moves || [];
+
+        for (const savedMove of moves) {
+
+            const move = rebuilt.move({
+
+                from: savedMove.from,
+
+                to: savedMove.to,
+
+                promotion: savedMove.promotion || "q"
+
+            });
+
+            if (!move) {
+
+                throw new Error(
+                    "Invalid saved move: " +
+                    savedMove.from +
+                    savedMove.to
+                );
+
+            }
+
+        }
+
+        game = rebuilt;
+
+        lastMove = moves.length
+            ? moves[moves.length - 1]
+            : null;
+
+        return true;
+
+    } catch (error) {
+
+        console.error(
+            "GAME REBUILD ERROR:",
+            error
+        );
+
+        return false;
+
+    }
+
+}
+
+
+/* =====================================
+   RENDER PLAYERS
+===================================== */
+
+function renderPlayers() {
+
+    whitePlayerName.textContent =
+        playerName("white");
+
+    blackPlayerName.textContent =
+        playerName("black");
+
+}
+
+
+/* =====================================
+   RENDER BOARD
+===================================== */
+
+function renderBoard() {
+
+    if (!game) return;
+
+    boardElement.innerHTML = "";
+
+    const position = game.board();
+
+    const isWhite = myColor === "white";
+
+    const ranks = isWhite
+        ? [7, 6, 5, 4, 3, 2, 1, 0]
+        : [0, 1, 2, 3, 4, 5, 6, 7];
+
+    const files = isWhite
+        ? [0, 1, 2, 3, 4, 5, 6, 7]
+        : [7, 6, 5, 4, 3, 2, 1, 0];
+
+    const filesText = "abcdefgh";
+
+    for (const rank of ranks) {
+
+        for (const file of files) {
+
+            const squareName =
+                filesText[file] + (rank + 1);
+
+            const piece = position[7 - rank][file];
+
+            const square = document.createElement("div");
+
+            square.className =
+                (rank + file) % 2 === 0
+                    ? "square light"
+                    : "square dark";
+
+            square.dataset.square = squareName;
+
+            if (selectedSquare === squareName) {
+
+                square.classList.add("selected");
+
+            }
+
+            if (
+                lastMove &&
+                (
+                    lastMove.from === squareName ||
+                    lastMove.to === squareName
+                )
+            ) {
+
+                square.classList.add("last-move");
+
+            }
+
+            const destinationMoves = legalMoves.filter(
+                move => move.to === squareName
+            );
+
+            if (destinationMoves.length) {
+
+                const hasCapture = destinationMoves.some(
+                    move => move.captured
+                );
+
+                square.classList.add(
+                    hasCapture
+                        ? "legal-capture"
+                        : "legal-target"
+                );
+
+            }
+
+            if (piece) {
+
+                const pieceElement = document.createElement("span");
+
+                pieceElement.className =
+                    `chess-piece ${
+                        piece.color === "w"
+                            ? "white-piece"
+                            : "black-piece"
+                    }`;
+
+                pieceElement.textContent =
+                    PIECES[piece.color][piece.type];
+
+                square.appendChild(pieceElement);
+
+            }
+
+            if (file === files[0]) {
+
+                const rankLabel = document.createElement("span");
+
+                rankLabel.className = "coordinate rank";
+
+                rankLabel.textContent = rank + 1;
+
+                square.appendChild(rankLabel);
+
+            }
+
+            if (rank === ranks[7]) {
+
+                const fileLabel = document.createElement("span");
+
+                fileLabel.className = "coordinate file";
+
+                fileLabel.textContent = filesText[file];
+
+                square.appendChild(fileLabel);
+
+            }
+
+            square.addEventListener("click", () => {
+
+                handleSquareClick(squareName);
+
+            });
+
+            boardElement.appendChild(square);
+
+        }
+
+    }
+
+}
+
+
+/* =====================================
+   RENDER MOVE HISTORY
+===================================== */
+
+function renderHistory() {
+
+    const moves = roomData?.game?.moves || [];
+
+    moveHistory.innerHTML = "";
+
+    moveCount.textContent = moves.length;
+
+    if (!moves.length) {
+
+        const empty = document.createElement("p");
+
+        empty.className = "empty-history";
+
+        empty.textContent = "No moves yet.";
+
+        moveHistory.appendChild(empty);
+
+        return;
+
+    }
+
+    for (let i = 0; i < moves.length; i += 2) {
+
+        const row = document.createElement("div");
+
+        row.className = "move-row";
+
+        const number = document.createElement("span");
+
+        number.className = "move-number";
+
+        number.textContent = `${Math.floor(i / 2) + 1}.`;
+
+        const white = document.createElement("span");
+
+        white.className = "move-white";
+
+        white.textContent = moves[i]?.san || "";
+
+        const black = document.createElement("span");
+
+        black.className = "move-black";
+
+        black.textContent = moves[i + 1]?.san || "";
+
+        row.append(number, white, black);
+
+        moveHistory.appendChild(row);
+
+    }
+
+    moveHistory.scrollTop = moveHistory.scrollHeight;
+
+}
+
+
+/* =====================================
+   RENDER GAME INFORMATION
+===================================== */
+
+function renderGameInformation() {
+
+    if (!game || !roomData?.game) return;
+
+    const turn = getTurnColor();
+
+    const myTurn = turn === myColor;
+
+    const check = game.isCheck();
+
+    turnText.textContent = myTurn
+        ? "YOUR TURN"
+        : `${turn.toUpperCase()} TO MOVE`;
+
+    gameStatus.textContent = check
+        ? `${turn.toUpperCase()} IS IN CHECK!`
+        : `${turn.toUpperCase()} TO MOVE`;
+
+    if (roomData.game.drawOffer) {
+
+        const offer = roomData.game.drawOffer;
+
+        if (offer.from !== currentUser.uid) {
+
+            gameStatus.textContent =
+                "Your opponent has offered a draw.";
+
+        } else {
+
+            gameStatus.textContent =
+                "Draw offer sent. Waiting for response.";
+
+        }
+
+    }
+
+    offerDrawButton.disabled =
+        gameFinished ||
+        roomData.status !== "active" ||
+        !!roomData.game.drawOffer;
+
+    resignButton.disabled =
+        gameFinished ||
+        roomData.status !== "active";
+
+}
+
+
+/* =====================================
+   SQUARE SELECTION
+===================================== */
+
+function handleSquareClick(square) {
+
+    if (!game || gameFinished || roomData?.status !== "active") {
         return;
     }
 
-    const blackRemaining =
-        getRemainingTime("black");
+    if (game.turn() !== colorToChess(myColor)) {
+        return;
+    }
 
-    const whiteRemaining =
-        getRemainingTime("white");
+    const piece = game.get(square);
 
-    if (blackTimer) {
+    // Select a piece belonging to the current player.
+    if (piece && piece.color === colorToChess(myColor)) {
 
-        blackTimer.textContent =
-            formatTime(blackRemaining);
+        selectedSquare =
+            selectedSquare === square ? null : square;
+
+        legalMoves = selectedSquare
+            ? game.moves({
+                square: selectedSquare,
+                verbose: true
+            })
+            : [];
+
+        renderBoard();
+
+        return;
 
     }
 
-    if (whiteTimer) {
+    // A destination must belong to the selected piece.
+    if (!selectedSquare) return;
 
-        whiteTimer.textContent =
-            formatTime(whiteRemaining);
-
-    }
-
-    blackTimer?.classList.toggle(
-        "low-time",
-        blackRemaining <= 60000
+    const possibleMove = legalMoves.find(
+        move => move.to === square
     );
 
-    whiteTimer?.classList.toggle(
-        "low-time",
-        whiteRemaining <= 60000
-    );
+    if (!possibleMove) return;
+
+    handleMove(selectedSquare, square);
 
 }
 
 
-/* =========================
-   CLOCK INTERVAL
-========================= */
 
-if (clockInterval) {
-    clearInterval(clockInterval);
-}
+/* =====================================
+   HANDLE MOVE
+===================================== */
 
-clockInterval = setInterval(
-    function () {
+async function handleMove(from, to) {
 
-        if (
-            !currentRoom ||
-            !currentRoom.game
-        ) {
+    if (actionBusy || gameFinished) return;
+
+    const movingPiece = game.get(from);
+
+    if (!movingPiece) return;
+
+    let promotion = "q";
+
+    if (
+        movingPiece.type === "p" &&
+        (
+            (movingPiece.color === "w" && to.endsWith("8")) ||
+            (movingPiece.color === "b" && to.endsWith("1"))
+        )
+    ) {
+
+        const choice = prompt(
+            "Promote your pawn to:\nQ = Queen\nR = Rook\nB = Bishop\nN = Knight",
+            "Q"
+        );
+
+        if (choice === null) return;
+
+        promotion = choice.toLowerCase();
+
+        if (!["q", "r", "b", "n"].includes(promotion)) {
+
+            alert("Invalid promotion choice. Please use Q, R, B or N.");
 
             return;
 
         }
 
-        renderClocks();
-
-        checkTimeout();
-
-    },
-    500
-);
-
-
-/* =========================
-   CHECK TIMEOUT
-========================= */
-
-async function checkTimeout() {
-
-    if (
-        timeoutCheckRunning ||
-        !currentRoom?.game ||
-        currentRoom.status !== "active" ||
-        currentRoom.game.result
-    ) {
-
-        return;
-
     }
 
-    const turnColor =
-        currentRoom.game.turn;
-
-    if (
-        turnColor !== "white" &&
-        turnColor !== "black"
-    ) {
-
-        return;
-
-    }
-
-    if (getRemainingTime(turnColor) > 0) {
-        return;
-    }
-
-    timeoutCheckRunning = true;
-
-    const roomRef = ref(
-        database,
-        `${ROOM_PATH}/${currentRoomCode}`
-    );
+    actionBusy = true;
 
     try {
 
-        await runTransaction(
-            roomRef,
-            function (room) {
+        const roomReference = roomRef();
 
-                if (
-                    !room ||
-                    !room.game ||
-                    room.status !== "active" ||
-                    room.game.result
-                ) {
+        const result = await runTransaction(
+            roomReference,
+            (room) => {
 
-                    return;
+                if (!room || room.status !== "active") return;
+
+                const player = room.players?.[currentUser.uid];
+
+                if (!player || player.color !== myColor) return;
+
+                const gameData = room.game;
+
+                if (!gameData || gameData.result) return;
+
+                const moves = gameData.moves || [];
+
+                const rebuilt = new Chess(INITIAL_FEN);
+
+                // Rebuild the authoritative position.
+                for (const savedMove of moves) {
+
+                    const applied = rebuilt.move({
+
+                        from: savedMove.from,
+
+                        to: savedMove.to,
+
+                        promotion: savedMove.promotion || "q"
+
+                    });
+
+                    if (!applied) return;
 
                 }
 
-                const chess =
-                    new Chess(room.game.fen);
+                const expectedTurn =
+                    rebuilt.turn() === "w" ? "white" : "black";
 
-                const activeColor =
-                    chess.turn() === "w"
-                        ? "white"
-                        : "black";
+                if (expectedTurn !== myColor) return;
 
-                const now =
-                    Date.now();
+                const now = Date.now();
 
-                const clocks =
-                    room.game.clocks || {
-                        white: MATCH_TIME,
-                        black: MATCH_TIME
-                    };
-
-                const elapsed =
-                    Math.max(
-                        0,
-                        now - (room.game.lastMoveAt || now)
-                    );
-
-                const remaining =
-                    clocks[activeColor] - elapsed;
-
-                if (remaining > 0) {
-                    return;
-                }
-
-                clocks[activeColor] = 0;
-
-                room.game.clocks =
-                    clocks;
-
-                room.game.result = {
-
-                    type: "timeout",
-
-                    winner: activeColor === "white"
-                        ? "black"
-                        : "white",
-
-                    reason: "Time ran out."
-
+                const clocks = {
+                    white: Number(gameData.clocks?.white ?? MATCH_TIME),
+                    black: Number(gameData.clocks?.black ?? MATCH_TIME)
                 };
 
-                room.game.turn = null;
+                const elapsed = Math.max(
+                    0,
+                    now - Number(gameData.lastMoveAt || now)
+                );
 
-                room.status = "finished";
+                clocks[myColor] -= elapsed;
 
-                return room;
+                // Time expired before the move could be made.
+                if (clocks[myColor] <= 0) {
 
-            },
-            {
-                applyLocally: false
-            }
-        );
-
-    }
-    catch (error) {
-
-        console.error(
-            "Timeout error:",
-            error
-        );
-
-    }
-    finally {
-
-        timeoutCheckRunning = false;
-
-    }
-
-}
-
-
-/* =========================
-   SHOW RESULT
-========================= */
-
-function showResult() {
-
-    if (
-        resultDisplayed ||
-        !currentRoom?.game?.result
-    ) {
-
-        return;
-
-    }
-
-    resultDisplayed = true;
-
-    const result =
-        currentRoom.game.result;
-
-    const winner =
-        result.winner;
-
-    if (winner === currentPlayerColor) {
-
-        resultTitle.textContent =
-            "YOU WIN!";
-
-    }
-    else if (winner) {
-
-        resultTitle.textContent =
-            "YOU LOSE";
-
-    }
-    else {
-
-        resultTitle.textContent =
-            "DRAW";
-
-    }
-
-    resultMessage.textContent =
-        result.reason || "Game finished.";
-
-    if (resultDetails) {
-
-        const players =
-            currentRoom.players || {};
-
-        const winnerEntry =
-            Object.values(players).find(
-                player => player.color === winner
-            );
-
-        if (winner) {
-
-            resultDetails.textContent =
-                `${winnerEntry?.username || winnerEntry?.name || winner} wins.`;
-
-        }
-        else {
-
-            resultDetails.textContent =
-                "The match ended without a winner.";
-
-        }
-
-    }
-
-    resultCard?.classList.remove("hidden");
-
-    gameStatus.textContent =
-        "GAME FINISHED.";
-
-    offerDrawButton?.classList.add("hidden");
-
-    resignButton?.classList.add("hidden");
-
-    blackPlayerPanel?.classList.remove("active");
-
-    whitePlayerPanel?.classList.remove("active");
-
-}
-
-/* =========================
-   DRAW BUTTON UI
-========================= */
-
-function updateDrawButton() {
-
-    if (
-        !offerDrawButton ||
-        !currentRoom?.game
-    ) {
-
-        return;
-
-    }
-
-    if (
-        currentRoom.game.result ||
-        currentRoom.status !== "active"
-    ) {
-
-        offerDrawButton.disabled = true;
-
-        return;
-
-    }
-
-    const drawOffer =
-        currentRoom.game.drawOffer;
-
-    if (!drawOffer) {
-
-        offerDrawButton.textContent =
-            "Offer Draw";
-
-        offerDrawButton.disabled =
-            false;
-
-    }
-
-    else if (
-        drawOffer === currentUser?.uid
-    ) {
-
-        offerDrawButton.textContent =
-            "Cancel Draw Offer";
-
-        offerDrawButton.disabled =
-            false;
-
-    }
-
-    else {
-
-        offerDrawButton.textContent =
-            "Accept Draw";
-
-        offerDrawButton.disabled =
-            false;
-
-    }
-
-}
-
-
-/* =========================
-   OFFER / ACCEPT DRAW
-========================= */
-
-if (offerDrawButton) {
-
-    offerDrawButton.addEventListener(
-        "click",
-        handleDrawOffer
-    );
-
-}
-
-
-async function handleDrawOffer() {
-
-    if (
-        !currentRoom ||
-        !currentUser ||
-        currentRoom.status !== "active"
-    ) {
-
-        return;
-
-    }
-
-    const roomRef = ref(
-        database,
-        `${ROOM_PATH}/${currentRoomCode}`
-    );
-
-    try {
-
-        await runTransaction(
-            roomRef,
-            function (room) {
-
-                if (
-                    !room ||
-                    !room.game ||
-                    room.status !== "active" ||
-                    room.game.result
-                ) {
-
-                    return;
-
-                }
-
-                const player =
-                    room.players?.[currentUser.uid];
-
-                if (!player) {
-                    return;
-                }
-
-                const existingOffer =
-                    room.game.drawOffer;
-
-                /*
-                 * Accept the opponent's offer.
-                 */
-
-                if (
-                    existingOffer &&
-                    existingOffer !== currentUser.uid
-                ) {
-
-                    room.game.result = {
-
-                        type: "draw",
-
-                        winner: null,
-
-                        reason: "Draw agreed by both players."
-
-                    };
-
-                    room.game.turn = null;
+                    clocks[myColor] = 0;
 
                     room.status = "finished";
 
-                    room.game.drawOffer = null;
+                    gameData.clocks = clocks;
+
+                    gameData.result = {
+
+                        winner: opponentColor(),
+
+                        reason: "timeout",
+
+                        message: `${myColor} ran out of time.`,
+
+                        finishedAt: now
+
+                    };
+
+                    room.game = gameData;
 
                     return room;
 
                 }
 
-                /*
-                 * Cancel your own offer.
-                 */
+                let playedMove;
 
-                if (
-                    existingOffer === currentUser.uid
-                ) {
+                try {
 
-                    room.game.drawOffer = null;
+                    playedMove = rebuilt.move({
 
-                    return room;
+                        from,
+
+                        to,
+
+                        promotion
+
+                    });
+
+                } catch {
+
+                    return;
 
                 }
 
-                /*
-                 * Create a new draw offer.
-                 */
+                if (!playedMove) return;
 
-                room.game.drawOffer =
-                    currentUser.uid;
+                moves.push({
+
+                    from: playedMove.from,
+
+                    to: playedMove.to,
+
+                    promotion: playedMove.promotion || null,
+
+                    san: playedMove.san,
+
+                    color: myColor,
+
+                    at: now
+
+                });
+
+                gameData.moves = moves;
+
+                gameData.clocks = clocks;
+
+                gameData.lastMoveAt = now;
+
+                gameData.turn =
+                    rebuilt.turn() === "w" ? "white" : "black";
+
+                gameData.drawOffer = null;
+
+                const resultInfo = getPositionResult(rebuilt);
+
+                if (resultInfo) {
+
+                    room.status = "finished";
+
+                    gameData.result = {
+
+                        ...resultInfo,
+
+                        finishedAt: now
+
+                    };
+
+                }
+
+                room.game = gameData;
 
                 return room;
 
             },
-            {
-                applyLocally: false
-            }
+            { applyLocally: false }
         );
 
-    }
-    catch (error) {
+        if (!result.committed) {
+
+            // Refresh the latest room data to show the actual position.
+            const snapshot = await get(roomReference);
+
+            if (snapshot.exists()) {
+
+                roomData = snapshot.val();
+
+                if (roomData.game) {
+
+                    rebuildGame(roomData.game);
+
+                    renderBoard();
+
+                    renderHistory();
+
+                    renderGameInformation();
+
+                }
+
+            }
+
+            return;
+
+        }
+
+        // Firebase listener will render the committed position.
+
+    } catch (error) {
 
         console.error(
-            "Draw offer error:",
+            "CHESS MOVE ERROR:",
+            error.code,
+            error.message,
             error
         );
 
+        alert("Unable to make your move. Please try again.");
+
+    } finally {
+
+        actionBusy = false;
+
+        selectedSquare = null;
+
+        legalMoves = [];
+
+        if (game && !gameFinished) {
+
+            renderBoard();
+
+        }
+
     }
 
 }
 
 
-/* =========================
-   RESIGN BUTTON
-========================= */
+/* =====================================
+   POSITION RESULT
+===================================== */
 
-if (resignButton) {
+function getPositionResult(chessGame) {
 
-    resignButton.addEventListener(
-        "click",
-        resignGame
-    );
+    if (chessGame.isCheckmate()) {
+
+        const winner =
+            chessGame.turn() === "w" ? "black" : "white";
+
+        return {
+
+            winner,
+
+            reason: "checkmate",
+
+            message: `Checkmate! ${winner.toUpperCase()} wins.`
+
+        };
+
+    }
+
+    if (chessGame.isStalemate()) {
+
+        return {
+
+            winner: null,
+
+            reason: "stalemate",
+
+            message: "Draw by stalemate."
+
+        };
+
+    }
+
+    if (chessGame.isInsufficientMaterial()) {
+
+        return {
+
+            winner: null,
+
+            reason: "insufficient-material",
+
+            message: "Draw by insufficient material."
+
+        };
+
+    }
+
+    if (chessGame.isThreefoldRepetition()) {
+
+        return {
+
+            winner: null,
+
+            reason: "threefold-repetition",
+
+            message: "Draw by threefold repetition."
+
+        };
+
+    }
+
+    if (chessGame.isDraw()) {
+
+        return {
+
+            winner: null,
+
+            reason: "draw",
+
+            message: "The game ended in a draw."
+
+        };
+
+    }
+
+    return null;
 
 }
 
+
+/* =====================================
+   UPDATE BOARD AFTER ROOM REFRESH
+===================================== */
+
+function refreshGameDisplay() {
+
+    if (!game || !roomData) return;
+
+    renderPlayers();
+
+    renderBoard();
+
+    renderHistory();
+
+    renderGameInformation();
+
+    updateClocks();
+
+}
+
+const drawOffer = roomData.game.drawOffer;
+
+offerDrawButton.disabled =
+    gameFinished ||
+    roomData.status !== "active" ||
+    (drawOffer && drawOffer.from === currentUser.uid);
+
+offerDrawButton.textContent =
+    drawOffer && drawOffer.from !== currentUser.uid
+        ? "ACCEPT DRAW"
+        : drawOffer
+            ? "DRAW OFFER SENT"
+            : "OFFER DRAW";
+
+
+
+/* =====================================
+   CLOCK SYSTEM
+===================================== */
+
+function startClock() {
+
+    if (clockInterval) {
+
+        clearInterval(clockInterval);
+
+    }
+
+    clockInterval = setInterval(() => {
+
+        updateClocks();
+
+    }, 250);
+
+}
+
+
+function updateClocks() {
+
+    if (
+        !roomData?.game ||
+        roomData.status !== "active" ||
+        gameFinished
+    ) {
+
+        return;
+
+    }
+
+    const gameData = roomData.game;
+
+    const clocks = gameData.clocks || {};
+
+    let whiteRemaining = Number(
+        clocks.white ?? MATCH_TIME
+    );
+
+    let blackRemaining = Number(
+        clocks.black ?? MATCH_TIME
+    );
+
+    const turn = gameData.turn;
+
+    const elapsed = Math.max(
+        0,
+        Date.now() - Number(gameData.lastMoveAt || Date.now())
+    );
+
+    if (turn === "white") {
+
+        whiteRemaining -= elapsed;
+
+    } else {
+
+        blackRemaining -= elapsed;
+
+    }
+
+    whiteTimer.textContent =
+        formatTime(whiteRemaining);
+
+    blackTimer.textContent =
+        formatTime(blackRemaining);
+
+    whiteTimer.classList.toggle(
+        "active",
+        turn === "white"
+    );
+
+    blackTimer.classList.toggle(
+        "active",
+        turn === "black"
+    );
+
+    whiteTimer.classList.toggle(
+        "low-time",
+        whiteRemaining <= 30000
+    );
+
+    blackTimer.classList.toggle(
+        "low-time",
+        blackRemaining <= 30000
+    );
+
+    if (whiteRemaining <= 0 || blackRemaining <= 0) {
+
+        finishTimeout();
+
+    }
+
+}
+
+
+/* =====================================
+   HANDLE TIMEOUT
+===================================== */
+
+let timeoutChecking = false;
+
+async function finishTimeout() {
+
+    if (timeoutChecking || gameFinished) return;
+
+    timeoutChecking = true;
+
+    try {
+
+        const result = await runTransaction(
+            roomRef(),
+            (room) => {
+
+                if (!room || room.status !== "active") return;
+
+                const gameData = room.game;
+
+                if (!gameData || gameData.result) return;
+
+                const turn = gameData.turn;
+
+                const clocks = {
+
+                    white: Number(
+                        gameData.clocks?.white ?? MATCH_TIME
+                    ),
+
+                    black: Number(
+                        gameData.clocks?.black ?? MATCH_TIME
+                    )
+
+                };
+
+                const elapsed = Math.max(
+                    0,
+                    Date.now() -
+                    Number(gameData.lastMoveAt || Date.now())
+                );
+
+                clocks[turn] -= elapsed;
+
+                if (clocks[turn] > 0) return;
+
+                clocks[turn] = 0;
+
+                const losingColor = turn;
+
+                const winningColor =
+                    losingColor === "white" ? "black" : "white";
+
+                room.status = "finished";
+
+                gameData.clocks = clocks;
+
+                gameData.result = {
+
+                    winner: winningColor,
+
+                    reason: "timeout",
+
+                    message:
+                        `${losingColor.toUpperCase()} ran out of time.`,
+
+                    finishedAt: Date.now()
+
+                };
+
+                room.game = gameData;
+
+                return room;
+
+            },
+            { applyLocally: false }
+        );
+
+        if (result.committed) {
+
+            console.log("Chess timeout recorded.");
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "TIMEOUT ERROR:",
+            error.code,
+            error.message
+        );
+
+    } finally {
+
+        timeoutChecking = false;
+
+    }
+
+}
+
+
+/* =====================================
+   OFFER OR ACCEPT DRAW
+===================================== */
+
+offerDrawButton.addEventListener("click", async () => {
+
+    if (
+        !currentUser ||
+        !roomData ||
+        roomData.status !== "active" ||
+        actionBusy ||
+        gameFinished
+    ) {
+
+        return;
+
+    }
+
+    actionBusy = true;
+
+    offerDrawButton.disabled = true;
+
+    try {
+
+        const result = await runTransaction(
+            roomRef(),
+            (room) => {
+
+                if (!room || room.status !== "active") return;
+
+                const gameData = room.game;
+
+                if (!gameData || gameData.result) return;
+
+                const existingOffer = gameData.drawOffer;
+
+                // Accept the opponent's draw offer.
+                if (
+                    existingOffer &&
+                    existingOffer.from !== currentUser.uid
+                ) {
+
+                    room.status = "finished";
+
+                    gameData.result = {
+
+                        winner: null,
+
+                        reason: "agreement",
+
+                        message: "The players agreed to a draw.",
+
+                        finishedAt: Date.now()
+
+                    };
+
+                    gameData.drawOffer = null;
+
+                    room.game = gameData;
+
+                    return room;
+
+                }
+
+                // Do not send another offer while one is pending.
+                if (existingOffer) return;
+
+                gameData.drawOffer = {
+
+                    from: currentUser.uid,
+
+                    username: currentUsername,
+
+                    createdAt: Date.now()
+
+                };
+
+                room.game = gameData;
+
+                return room;
+
+            },
+            { applyLocally: false }
+        );
+
+        if (!result.committed) {
+
+            console.log("Draw offer transaction was not committed.");
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "DRAW OFFER ERROR:",
+            error.code,
+            error.message
+        );
+
+        alert("Unable to process the draw offer.");
+
+    } finally {
+
+        actionBusy = false;
+
+        renderGameInformation();
+
+    }
+
+});
+
+
+/* =====================================
+   RESIGNATION
+===================================== */
+
+resignButton.addEventListener("click", resignGame);
 
 async function resignGame() {
 
     if (
-        !currentRoom ||
         !currentUser ||
-        currentRoom.status !== "active"
+        !roomData ||
+        roomData.status !== "active" ||
+        actionBusy ||
+        gameFinished
     ) {
 
         return;
 
     }
 
-    const confirmed =
-        confirm(
-            "Are you sure you want to resign? Your opponent will win."
-        );
-
-    if (!confirmed) {
-        return;
-    }
-
-    const roomRef = ref(
-        database,
-        `${ROOM_PATH}/${currentRoomCode}`
+    const confirmed = confirm(
+        "Are you sure you want to resign? Your opponent will win."
     );
+
+    if (!confirmed) return;
+
+    actionBusy = true;
+
+    resignButton.disabled = true;
 
     try {
 
-        await runTransaction(
-            roomRef,
-            function (room) {
+        const result = await runTransaction(
+            roomRef(),
+            (room) => {
 
-                if (
-                    !room ||
-                    !room.game ||
-                    room.status !== "active" ||
-                    room.game.result
-                ) {
+                if (!room || room.status !== "active") return;
 
-                    return;
+                if (room.game?.result) return;
 
-                }
+                const player = room.players?.[currentUser.uid];
 
-                const player =
-                    room.players?.[currentUser.uid];
+                if (!player || player.color !== myColor) return;
 
-                if (!player) {
-                    return;
-                }
-
-                const winner =
-                    player.color === "white"
-                        ? "black"
-                        : "white";
+                room.status = "finished";
 
                 room.game.result = {
 
-                    type: "resignation",
+                    winner: opponentColor(),
 
-                    winner: winner,
+                    reason: "resignation",
 
-                    reason: `${player.username || player.name || player.color} resigned.`
+                    message:
+                        `${myColor.toUpperCase()} resigned.`,
+
+                    finishedAt: Date.now()
 
                 };
 
-                room.game.turn = null;
-
                 room.game.drawOffer = null;
-
-                room.status = "finished";
 
                 return room;
 
             },
-            {
-                applyLocally: false
-            }
+            { applyLocally: false }
         );
 
-    }
-    catch (error) {
+        if (!result.committed) {
+
+            throw new Error(
+                "Unable to resign. The game may already have ended."
+            );
+
+        }
+
+    } catch (error) {
 
         console.error(
-            "Resignation error:",
-            error
+            "RESIGN ERROR:",
+            error.code,
+            error.message
         );
+
+        alert(error.message || "Unable to resign.");
+
+        resignButton.disabled = false;
+
+    } finally {
+
+        actionBusy = false;
 
     }
 
 }
 
 
-/* =========================
-   OPPONENT CONNECTION
-========================= */
+/* =====================================
+   SHOW GAME RESULT
+===================================== */
 
-async function checkOpponentConnection() {
+function showGameResult(result) {
 
-    if (
-        !currentRoom ||
-        !currentRoom.players ||
-        !currentUser ||
-        currentRoom.status !== "active"
-    ) {
+    if (!result) {
 
-        return;
+        result = {
 
-    }
+            winner: null,
 
-    const players =
-        Object.entries(currentRoom.players);
+            reason: "unknown",
 
-    const opponent =
-        players.find(
-            function ([uid]) {
+            message: "The match has ended."
 
-                return uid !== currentUser.uid;
-
-            }
-        );
-
-    if (!opponent) {
-        return;
-    }
-
-    const opponentUid =
-        opponent[0];
-
-    const opponentData =
-        opponent[1];
-
-    if (
-        opponentData.connected !== false
-    ) {
-
-        return;
+        };
 
     }
 
-    const roomRef = ref(
-        database,
-        `${ROOM_PATH}/${currentRoomCode}`
-    );
+    gameFinished = true;
 
-    try {
+    if (clockInterval) {
 
-        await runTransaction(
-            roomRef,
-            function (room) {
+        clearInterval(clockInterval);
 
-                if (
-                    !room ||
-                    !room.game ||
-                    room.status !== "active" ||
-                    room.game.result
-                ) {
-
-                    return;
-
-                }
-
-                const stillDisconnected =
-                    room.players?.[opponentUid];
-
-                if (
-                    !stillDisconnected ||
-                    stillDisconnected.connected !== false
-                ) {
-
-                    return;
-
-                }
-
-                const currentPlayer =
-                    room.players?.[currentUser.uid];
-
-                if (!currentPlayer) {
-                    return;
-                }
-
-                room.game.result = {
-
-                    type: "disconnect",
-
-                    winner: currentPlayer.color,
-
-                    reason: "Your opponent disconnected."
-
-                };
-
-                room.game.turn = null;
-
-                room.game.drawOffer = null;
-
-                room.status = "finished";
-
-                room.finishedByDisconnect = true;
-
-                room.winnerUid =
-                    currentUser.uid;
-
-                return room;
-
-            },
-            {
-                applyLocally: false
-            }
-        );
+        clockInterval = null;
 
     }
-    catch (error) {
 
-        console.error(
-            "Opponent connection error:",
-            error
-        );
+    loadingCard.classList.add("hidden");
+
+    gameContent.classList.add("hidden");
+
+    resultCard.classList.remove("hidden");
+
+    if (result.winner === myColor) {
+
+        resultTitle.textContent = "YOU WIN!";
+
+    } else if (result.winner) {
+
+        resultTitle.textContent = "YOU LOSE";
+
+    } else {
+
+        resultTitle.textContent = "DRAW";
 
     }
+
+    resultMessage.textContent =
+        result.message || "The match has ended.";
+
+    resultDetails.textContent =
+        result.reason
+            ? `Result: ${result.reason.replaceAll("-", " ")}`
+            : "";
 
 }
 
 
-/* =========================
-   DASHBOARD BUTTONS
-========================= */
+/* =====================================
+   DASHBOARD NAVIGATION
+===================================== */
 
 function goToDashboard() {
 
-    window.location.href =
-        "dashboard.html";
+    window.location.href = "dashboard.html";
 
 }
 
-if (dashboardButton) {
+dashboardButton.addEventListener("click", () => {
 
-    dashboardButton.addEventListener(
-        "click",
-        goToDashboard
-    );
+    goToDashboard();
 
-}
+});
 
-if (resultDashboardButton) {
+resultDashboardButton.addEventListener("click", () => {
 
-    resultDashboardButton.addEventListener(
-        "click",
-        goToDashboard
-    );
+    goToDashboard();
 
-}
+});
 
 
-/* =========================
-   LEAVE GAME
-========================= */
+/* =====================================
+   LEAVE BUTTON
+===================================== */
 
-if (leaveButton) {
+leaveButton.addEventListener("click", async () => {
 
-    leaveButton.addEventListener(
-        "click",
-        async function () {
+    if (!roomData) {
 
-            const confirmed =
-                confirm(
-                    "Leave this Chess game?"
-                );
+        goToDashboard();
 
-            if (!confirmed) {
-                return;
-            }
-
-            if (
-                !currentUser ||
-                !currentRoomCode
-            ) {
-
-                goToDashboard();
-
-                return;
-
-            }
-
-            try {
-
-                /*
-                 * Keep the player in the room
-                 * so they can still be identified.
-                 *
-                 * Mark them disconnected instead.
-                 */
-
-                const playerRef = ref(
-                    database,
-                    `${ROOM_PATH}/${currentRoomCode}/players/${currentUser.uid}`
-                );
-
-                await update(
-                    playerRef,
-                    {
-                        connected: false
-                    }
-                );
-
-                goToDashboard();
-
-            }
-            catch (error) {
-
-                console.error(
-                    "Leave game error:",
-                    error
-                );
-
-                goToDashboard();
-
-            }
-
-        }
-    );
-
-}
-
-
-/* =========================
-   CLEANUP
-========================= */
-
-window.addEventListener(
-    "beforeunload",
-    function () {
-
-        if (clockInterval) {
-
-            clearInterval(clockInterval);
-
-        }
+        return;
 
     }
-);
+
+    if (roomData.status === "active" && !gameFinished) {
+
+        const confirmed = confirm(
+            "Leaving an active match will count as resignation. Continue?"
+        );
+
+        if (!confirmed) return;
+
+        await resignGame();
+
+        return;
+
+    }
+
+    goToDashboard();
+
+});
+
+
+/* =====================================
+   START CLOCK AFTER GAME LOAD
+===================================== */
+
+const originalHideLoading = hideLoading;
+
+hideLoading = function () {
+
+    originalHideLoading();
+
+    if (roomData?.status === "active") {
+
+        startClock();
+
+    }
+
+};
+
+
+/* =====================================
+   INITIAL BUTTON STATE
+===================================== */
+
+offerDrawButton.disabled = true;
+
+resignButton.disabled = true;

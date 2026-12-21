@@ -1,10 +1,10 @@
-
 import {
     ref,
     get,
     runTransaction,
     onValue,
-    remove
+    remove,
+    update
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js";
 
 import {
@@ -18,159 +18,99 @@ import {
 } from "../firebase.js";
 
 
-/* =========================
+/* =====================================
    FIREBASE
-========================= */
+===================================== */
 
 const auth = getAuth(app);
-
-
-/* =========================
-   ELEMENTS
-========================= */
-
-const createRoomBtn =
-    document.getElementById("createRoomBtn");
-
-const joinRoomBtn =
-    document.getElementById("joinRoomBtn");
-
-const roomCodeInput =
-    document.getElementById("roomCodeInput");
-
-const lobbyMessage =
-    document.getElementById("lobbyMessage");
-
-const setupCard =
-    document.getElementById("setupCard");
-
-const roomCard =
-    document.getElementById("roomCard");
-
-const roomCodeDisplay =
-    document.getElementById("roomCodeDisplay");
-
-const copyRoomCodeBtn =
-    document.getElementById("copyRoomCodeBtn");
-
-const roomStatus =
-    document.getElementById("roomStatus");
-
-const playerCount =
-    document.getElementById("playerCount");
-
-const playersList =
-    document.getElementById("playersList");
-
-const startGameBtn =
-    document.getElementById("startGameBtn");
-
-const leaveRoomBtn =
-    document.getElementById("leaveRoomBtn");
-
-
-/* =========================
-   VARIABLES
-========================= */
-
-let currentUser = null;
-let currentUsername = "Player";
-let currentRoomCode = null;
-let currentRoom = null;
-let isHost = false;
-let roomListener = null;
-
-
-/* =========================
-   CONSTANTS
-========================= */
 
 const ROOM_PATH = "chessRooms";
 
 const INITIAL_FEN =
     "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
-const MATCH_TIME = 600000;
+const MATCH_TIME = 10 * 60 * 1000;
 
 
-/* =========================
-   AUTHENTICATION
-========================= */
+/* =====================================
+   DOM ELEMENTS
+===================================== */
 
-onAuthStateChanged(auth, async (user) => {
+const $ = (id) => document.getElementById(id);
 
-    if (!user) {
-        window.location.href = "login.html";
-        return;
-    }
+const createRoomBtn = $("createRoomBtn");
+const joinRoomBtn = $("joinRoomBtn");
+const roomCodeInput = $("roomCodeInput");
+const lobbyMessage = $("lobbyMessage");
 
-    currentUser = user;
+const setupCard = $("setupCard");
+const roomCard = $("roomCard");
 
-    await loadUserProfile();
+const roomCodeDisplay = $("roomCodeDisplay");
+const copyRoomCodeBtn = $("copyRoomCodeBtn");
 
-});
+const roomStatus = $("roomStatus");
+const playerCount = $("playerCount");
+const playersList = $("playersList");
 
-
-/* =========================
-   LOAD USER PROFILE
-========================= */
-
-async function loadUserProfile() {
-
-    try {
-
-        const userRef = ref(
-            database,
-            `users/${currentUser.uid}`
-        );
-
-        const snapshot = await get(userRef);
-
-        if (snapshot.exists()) {
-
-            currentUsername =
-                snapshot.val().username || "Player";
-
-        }
-
-    } catch (error) {
-
-        console.error("Profile loading error:", error);
-
-        showMessage("Unable to load your profile.");
-
-    }
-
-}
+const startGameBtn = $("startGameBtn");
+const leaveRoomBtn = $("leaveRoomBtn");
 
 
-/* =========================
-   MESSAGE
-========================= */
+/* =====================================
+   STATE
+===================================== */
 
-function showMessage(message) {
+let currentUser = null;
+let currentUsername = "Player";
+
+let currentRoomCode = null;
+let currentRoom = null;
+
+let roomUnsubscribe = null;
+
+let busy = false;
+
+
+/* =====================================
+   HELPERS
+===================================== */
+
+function showMessage(message, type = "error") {
 
     lobbyMessage.textContent = message;
 
-    lobbyMessage.classList.remove("hidden");
+    lobbyMessage.className = `message ${type}`;
 
 }
 
+function hideMessage() {
 
-/* =========================
-   GENERATE ROOM CODE
-========================= */
+    lobbyMessage.className = "message hidden";
+
+}
+
+function setBusy(value) {
+
+    busy = value;
+
+    createRoomBtn.disabled = value;
+    joinRoomBtn.disabled = value;
+
+    roomCodeInput.disabled = value;
+
+}
 
 function generateRoomCode() {
 
-    const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
     let code = "";
 
     for (let i = 0; i < 6; i++) {
 
-        code += characters[
-            Math.floor(Math.random() * characters.length)
+        code += chars[
+            Math.floor(Math.random() * chars.length)
         ];
 
     }
@@ -179,38 +119,135 @@ function generateRoomCode() {
 
 }
 
+function roomReference(code) {
 
-/* =========================
-   CREATE ROOM
-========================= */
+    return ref(database, `${ROOM_PATH}/${code}`);
 
-createRoomBtn.addEventListener("click", async () => {
+}
 
-    if (!currentUser) return;
+function getPlayerCount(room) {
 
-    createRoomBtn.disabled = true;
+    return Object.keys(room?.players || {}).length;
 
-    showMessage("Creating your room...");
+}
+
+function isValidRoomCode(code) {
+
+    return /^[A-HJ-NP-Z2-9]{6}$/.test(code);
+
+}
+
+function stopRoomListener() {
+
+    if (roomUnsubscribe) {
+
+        roomUnsubscribe();
+
+        roomUnsubscribe = null;
+
+    }
+
+}
+
+
+/* =====================================
+   AUTHENTICATION
+===================================== */
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+
+        window.location.href = "login.html";
+
+        return;
+
+    }
+
+    currentUser = user;
 
     try {
 
-        let created = false;
+        await loadUserProfile();
 
-        for (let attempt = 0; attempt < 5; attempt++) {
+    } catch (error) {
+
+        console.error("Profile loading error:", error);
+
+        currentUsername = "Player";
+
+    }
+
+    hideMessage();
+
+});
+
+
+/* =====================================
+   USER PROFILE
+===================================== */
+
+async function loadUserProfile() {
+
+    const userRef = ref(
+        database,
+        `users/${currentUser.uid}`
+    );
+
+    const snapshot = await get(userRef);
+
+    if (snapshot.exists()) {
+
+        const profile = snapshot.val();
+
+        currentUsername =
+            profile.username ||
+            profile.displayName ||
+            currentUser.displayName ||
+            "Player";
+
+    } else {
+
+        currentUsername =
+            currentUser.displayName || "Player";
+
+    }
+
+}
+
+
+/* =====================================
+   CREATE ROOM
+===================================== */
+
+createRoomBtn.addEventListener("click", async () => {
+
+    if (!currentUser || busy) return;
+
+    setBusy(true);
+
+    hideMessage();
+
+    showMessage("Creating your Chess room...", "success");
+
+    try {
+
+        let createdCode = null;
+
+        for (let attempt = 0; attempt < 10; attempt++) {
 
             const code = generateRoomCode();
 
-            const roomRef = ref(
-                database,
-                `${ROOM_PATH}/${code}`
-            );
+            const roomRef = roomReference(code);
 
             const result = await runTransaction(
                 roomRef,
                 (room) => {
 
                     if (room !== null) {
+
                         return;
+
                     }
 
                     return {
@@ -231,7 +268,9 @@ createRoomBtn.addEventListener("click", async () => {
 
                                 color: "white",
 
-                                connected: true
+                                connected: true,
+
+                                joinedAt: Date.now()
 
                             }
 
@@ -245,13 +284,7 @@ createRoomBtn.addEventListener("click", async () => {
 
             if (result.committed) {
 
-                currentRoomCode = code;
-
-                isHost = true;
-
-                created = true;
-
-                listenToRoom();
+                createdCode = code;
 
                 break;
 
@@ -259,71 +292,128 @@ createRoomBtn.addEventListener("click", async () => {
 
         }
 
-        if (!created) {
-            throw new Error("Could not generate a unique room code.");
+        if (!createdCode) {
+
+            throw new Error(
+                "Unable to create a unique room after multiple attempts."
+            );
+
         }
+
+        currentRoomCode = createdCode;
+
+        showMessage(
+            `Room ${createdCode} created successfully.`,
+            "success"
+        );
+
+        listenToRoom(createdCode);
 
     } catch (error) {
 
-        console.error("Room creation error:", error);
+        console.error(
+            "CREATE ROOM ERROR:",
+            error.code,
+            error.message,
+            error
+        );
 
-        showMessage("Unable to create room. Please try again.");
+        showMessage(
+            `Room creation failed: ${error.message || "Unknown error"}`
+        );
 
     } finally {
 
-        createRoomBtn.disabled = false;
+        setBusy(false);
 
     }
 
 });
 
 
-/* =========================
+/* =====================================
    JOIN ROOM
-========================= */
+===================================== */
 
-joinRoomBtn.addEventListener("click", async () => {
+joinRoomBtn.addEventListener("click", joinRoom);
+
+roomCodeInput.addEventListener("keydown", (event) => {
+
+    if (event.key === "Enter") {
+
+        joinRoom();
+
+    }
+
+});
+
+async function joinRoom() {
 
     if (!currentUser) {
-        showMessage("Please wait. Authentication is loading.");
+
+        showMessage("Authentication is still loading. Please wait.");
+
         return;
+
     }
+
+    if (busy) return;
 
     const code = roomCodeInput.value.trim().toUpperCase();
 
-    if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) {
-        showMessage("Enter a valid 6-character room code.");
+    if (!isValidRoomCode(code)) {
+
+        showMessage("Enter a valid six-character room code.");
+
         return;
+
     }
 
-    joinRoomBtn.disabled = true;
-    showMessage("Checking room...");
+    setBusy(true);
+
+    hideMessage();
+
+    showMessage("Checking room and joining...", "success");
+
+    console.log("========== CHESS JOIN ==========");
+    console.log("Room code:", code);
+    console.log("User UID:", currentUser.uid);
+    console.log("Username:", currentUsername);
 
     try {
 
-        const roomRef = ref(
-            database,
-            `${ROOM_PATH}/${code}`
-        );
+        const roomRef = roomReference(code);
 
         const result = await runTransaction(
             roomRef,
             (room) => {
 
+                console.log("Transaction received room:", room);
+
                 // Room does not exist.
-                if (room === null) {
+                if (!room) {
+
                     return;
+
                 }
 
-                // Game has already started.
+                // Do not join an active game.
                 if (room.status !== "waiting") {
+
                     return;
+
                 }
 
-                const players = room.players || {};
+                // Host data must exist.
+                if (!room.host || !room.players) {
 
-                // Player is already in this room.
-                // Allow them to reconnect.
+                    return;
+
+                }
+
+                const players = room.players;
+
+                // Reconnecting player.
                 if (players[currentUser.uid]) {
 
                     players[currentUser.uid].connected = true;
@@ -331,22 +421,29 @@ joinRoomBtn.addEventListener("click", async () => {
                     room.players = players;
 
                     return room;
+
                 }
 
-                // Do not allow more than two players.
+                // Only two players allowed.
                 if (Object.keys(players).length >= 2) {
+
                     return;
+
                 }
 
-                // Only allow Black to join an existing White player.
-                const whitePlayerExists = Object.values(players)
-                    .some(player => player.color === "white");
+                // Ensure a White player already exists.
+                const whiteExists = Object.values(players).some(
+                    player => player.color === "white"
+                );
 
-                if (!whitePlayerExists) {
+                if (!whiteExists) {
+
                     return;
+
                 }
 
-                players[currentUser.uid] = {
+                // Add Black player.
+                room.players[currentUser.uid] = {
 
                     uid: currentUser.uid,
 
@@ -354,11 +451,11 @@ joinRoomBtn.addEventListener("click", async () => {
 
                     color: "black",
 
-                    connected: true
+                    connected: true,
+
+                    joinedAt: Date.now()
 
                 };
-
-                room.players = players;
 
                 return room;
 
@@ -366,170 +463,160 @@ joinRoomBtn.addEventListener("click", async () => {
             { applyLocally: false }
         );
 
+        console.log("Transaction committed:", result.committed);
+        console.log("Transaction result:", result.snapshot.val());
+
         if (!result.committed) {
 
-            // Read the latest room data to identify the reason.
             const latestSnapshot = await get(roomRef);
 
             if (!latestSnapshot.exists()) {
-                showMessage("Room not found. Check the room code.");
-            } else {
 
-                const latestRoom = latestSnapshot.val();
-                const players = latestRoom.players || {};
+                throw new Error("Room not found. Check the code.");
 
-                if (latestRoom.status !== "waiting") {
-                    showMessage("This game has already started.");
-                } else if (players[currentUser.uid]) {
-                    // This should normally have committed.
-                    showMessage("Unable to reconnect. Please try again.");
-                } else if (Object.keys(players).length >= 2) {
-                    showMessage("This room is full.");
-                } else {
-                    showMessage("Unable to join this room. Please try again.");
-                }
             }
 
-            return;
+            const latestRoom = latestSnapshot.val();
+
+            const players = latestRoom.players || {};
+
+            if (latestRoom.status !== "waiting") {
+
+                throw new Error("This game has already started.");
+
+            }
+
+            if (players[currentUser.uid]) {
+
+                throw new Error("Unable to reconnect. Please try again.");
+
+            }
+
+            if (Object.keys(players).length >= 2) {
+
+                throw new Error("This room is full.");
+
+            }
+
+            throw new Error(
+                "The room could not be joined. Check the room data and try again."
+            );
+
         }
 
         currentRoomCode = code;
-        isHost = result.snapshot.val().host === currentUser.uid;
 
-        listenToRoom();
+        showMessage("Successfully joined the room!", "success");
+
+        listenToRoom(code);
 
     } catch (error) {
 
-        console.error("Join room error:", error);
+        console.error(
+            "JOIN ROOM ERROR:",
+            error.code,
+            error.message,
+            error
+        );
 
-        showMessage("Unable to join room. Check your connection and try again.");
+        showMessage(
+            error.message || "Unable to join the room."
+        );
 
     } finally {
 
-        joinRoomBtn.disabled = false;
+        setBusy(false);
 
     }
-
-});
-
-
-
-/* =========================
-   LISTEN TO ROOM
-========================= */
-
-function listenToRoom() {
-
-    if (roomListener) return;
-
-    const roomRef = ref(
-        database,
-        `${ROOM_PATH}/${currentRoomCode}`
-    );
-
-    roomListener = onValue(roomRef, (snapshot) => {
-
-        if (!snapshot.exists()) {
-
-            showMessage("This room no longer exists.");
-
-            setupCard.classList.remove("hidden");
-
-            roomCard.classList.add("hidden");
-
-            roomListener();
-
-            roomListener = null;
-
-            currentRoomCode = null;
-
-            return;
-
-        }
-
-        currentRoom = snapshot.val();
-
-        renderRoom();
-
-        // If another player already started the match,
-        // take this player to the game page.
-        if (currentRoom.status === "active") {
-
-            window.location.href =
-                `chess.html?room=${currentRoomCode}`;
-
-        }
-
-    }, (error) => {
-
-        console.error("Room listener error:", error);
-
-        showMessage("Unable to listen to room updates.");
-
-    });
 
 }
 
 
-/* =========================
+/* =====================================
+   LISTEN TO ROOM
+===================================== */
+
+function listenToRoom(code) {
+
+    stopRoomListener();
+
+    currentRoomCode = code;
+
+    const roomRef = roomReference(code);
+
+    roomUnsubscribe = onValue(
+        roomRef,
+
+        (snapshot) => {
+
+            if (!snapshot.exists()) {
+
+                stopRoomListener();
+
+                currentRoom = null;
+                currentRoomCode = null;
+
+                roomCard.classList.add("hidden");
+                setupCard.classList.remove("hidden");
+
+                showMessage("This room no longer exists.");
+
+                return;
+
+            }
+
+            currentRoom = snapshot.val();
+
+            renderRoom();
+
+            if (currentRoom.status === "active") {
+
+                window.location.href =
+                    `chess.html?room=${encodeURIComponent(code)}`;
+
+            }
+
+        },
+
+        (error) => {
+
+            console.error(
+                "ROOM LISTENER ERROR:",
+                error.code,
+                error.message
+            );
+
+            showMessage(
+                "Unable to receive room updates: " + error.message
+            );
+
+        }
+
+    );
+
+}
+
+
+/* =====================================
    RENDER ROOM
-========================= */
+===================================== */
 
 function renderRoom() {
 
-    if (!currentRoom) return;
+    if (!currentRoom || !currentUser) return;
 
     setupCard.classList.add("hidden");
-
     roomCard.classList.remove("hidden");
 
     roomCodeDisplay.textContent = currentRoomCode;
 
-    const players = currentRoom.players || {};
+    const players = Object.values(
+        currentRoom.players || {}
+    );
 
-    const playerArray = Object.values(players);
-
-    const count = playerArray.length;
+    const count = players.length;
 
     playerCount.textContent = `${count} / 2`;
-
-    // Host is determined by the room data.
-    isHost = currentRoom.host === currentUser.uid;
-
-    renderPlayers(playerArray);
-
-    if (count < 2) {
-
-        roomStatus.textContent = "Waiting for Black player...";
-
-    } else {
-
-        roomStatus.textContent = "Both players joined. Ready to play!";
-
-    }
-
-    startGameBtn.disabled = !isHost || count !== 2;
-
-    if (!isHost) {
-
-        startGameBtn.textContent = "WAITING FOR HOST";
-
-    } else {
-
-        startGameBtn.textContent = "START GAME";
-
-    }
-
-}
-
-
-/* =========================
-   RENDER PLAYERS
-========================= */
-
-function renderPlayers(players) {
-
-    playersList.innerHTML = "";
 
     const whitePlayer = players.find(
         player => player.color === "white"
@@ -539,22 +626,41 @@ function renderPlayers(players) {
         player => player.color === "black"
     );
 
-    addPlayerToList(whitePlayer, "white", "WHITE");
+    playersList.innerHTML = "";
+    renderPlayer(whitePlayer, "white", "WHITE");
+    renderPlayer(blackPlayer, "black", "BLACK");
 
-    addPlayerToList(blackPlayer, "black", "BLACK");
+    const host = currentRoom.host === currentUser.uid;
+
+    if (count < 2) {
+
+        roomStatus.textContent = "Waiting for the Black player...";
+
+    } else {
+
+        roomStatus.textContent = "Both players have joined!";
+
+    }
+
+    startGameBtn.disabled = !host || count !== 2 ||
+        currentRoom.status !== "waiting";
+
+    startGameBtn.textContent = host
+        ? "START GAME"
+        : "WAITING FOR HOST";
 
 }
 
 
-function addPlayerToList(player, color, label) {
+/* =====================================
+   RENDER PLAYER
+===================================== */
+
+function renderPlayer(player, color, label) {
 
     const item = document.createElement("div");
 
     item.className = "player";
-
-    if (player && player.uid === currentRoom.host) {
-        item.classList.add("host");
-    }
 
     const left = document.createElement("div");
 
@@ -571,7 +677,6 @@ function addPlayerToList(player, color, label) {
         : `${label} — Waiting...`;
 
     left.appendChild(disc);
-
     left.appendChild(name);
 
     item.appendChild(left);
@@ -593,24 +698,33 @@ function addPlayerToList(player, color, label) {
 }
 
 
-/* =========================
+/* =====================================
    START GAME
-========================= */
+===================================== */
 
-startGameBtn.addEventListener("click", async () => {
+startGameBtn.addEventListener("click", startGame);
+
+async function startGame() {
 
     if (!currentUser || !currentRoomCode || !currentRoom) {
+
         return;
+
+    }
+
+    if (currentRoom.host !== currentUser.uid) {
+
+        showMessage("Only the host can start the game.");
+
+        return;
+
     }
 
     startGameBtn.disabled = true;
 
     try {
 
-        const roomRef = ref(
-            database,
-            `${ROOM_PATH}/${currentRoomCode}`
-        );
+        const roomRef = roomReference(currentRoomCode);
 
         const result = await runTransaction(
             roomRef,
@@ -636,6 +750,8 @@ startGameBtn.addEventListener("click", async () => {
 
                 if (!hasWhite || !hasBlack) return;
 
+                const now = Date.now();
+
                 room.status = "active";
 
                 room.game = {
@@ -654,11 +770,13 @@ startGameBtn.addEventListener("click", async () => {
 
                     },
 
-                    startedAt: Date.now(),
+                    startedAt: now,
 
-                    lastMoveAt: Date.now(),
+                    lastMoveAt: now,
 
-                    result: null
+                    result: null,
+
+                    drawOffer: null
 
                 };
 
@@ -670,33 +788,36 @@ startGameBtn.addEventListener("click", async () => {
 
         if (!result.committed) {
 
-            showMessage("Unable to start. Check that both players are present.");
-
-            startGameBtn.disabled = false;
-
-            return;
+            throw new Error(
+                "Game could not start. Confirm that both players are present."
+            );
 
         }
 
         window.location.href =
-            `chess.html?room=${currentRoomCode}`;
+            `chess.html?room=${encodeURIComponent(currentRoomCode)}`;
 
     } catch (error) {
 
-        console.error("Start game error:", error);
+        console.error(
+            "START GAME ERROR:",
+            error.code,
+            error.message,
+            error
+        );
 
-        showMessage("Unable to start the game.");
+        showMessage(error.message || "Unable to start the game.");
 
         startGameBtn.disabled = false;
 
     }
 
-});
+}
 
 
-/* =========================
+/* =====================================
    COPY ROOM CODE
-========================= */
+===================================== */
 
 copyRoomCodeBtn.addEventListener("click", async () => {
 
@@ -716,24 +837,28 @@ copyRoomCodeBtn.addEventListener("click", async () => {
 
     } catch (error) {
 
-        console.error("Copy error:", error);
+        console.error("COPY ERROR:", error);
 
-        showMessage("Unable to copy room code.");
+        showMessage(
+            "Copy failed. Please select and copy the room code manually."
+        );
 
     }
 
 });
 
 
-/* =========================
+/* =====================================
    LEAVE ROOM
-========================= */
+===================================== */
 
 leaveRoomBtn.addEventListener("click", async () => {
 
-    if (!currentUser || !currentRoomCode) return;
+    if (!currentUser || !currentRoomCode || busy) return;
 
-    const confirmed = confirm("Are you sure you want to leave this room?");
+    const confirmed = confirm(
+        "Are you sure you want to leave this Chess room?"
+    );
 
     if (!confirmed) return;
 
@@ -741,10 +866,7 @@ leaveRoomBtn.addEventListener("click", async () => {
 
     try {
 
-        const roomRef = ref(
-            database,
-            `${ROOM_PATH}/${currentRoomCode}`
-        );
+        const roomRef = roomReference(currentRoomCode);
 
         const result = await runTransaction(
             roomRef,
@@ -756,14 +878,25 @@ leaveRoomBtn.addEventListener("click", async () => {
 
                 if (!players[currentUser.uid]) return room;
 
-                // If host leaves, remove the entire waiting room.
-                if (room.host === currentUser.uid) {
+                // Host leaving deletes a waiting room.
+                if (
+                    room.host === currentUser.uid &&
+                    room.status === "waiting"
+                ) {
+
                     return null;
+
                 }
 
-                delete players[currentUser.uid];
+                // A player leaving an active game is handled
+                // by the game module.
+                if (room.status === "active") {
 
-                room.players = players;
+                    return;
+
+                }
+
+                delete room.players[currentUser.uid];
 
                 return room;
 
@@ -772,18 +905,27 @@ leaveRoomBtn.addEventListener("click", async () => {
         );
 
         if (!result.committed) {
-            showMessage("Unable to leave the room.");
-            leaveRoomBtn.disabled = false;
-            return;
+
+            throw new Error(
+                "Unable to leave. An active game may already be running."
+            );
+
         }
+
+        stopRoomListener();
 
         window.location.href = "dashboard.html";
 
     } catch (error) {
 
-        console.error("Leave room error:", error);
+        console.error(
+            "LEAVE ROOM ERROR:",
+            error.code,
+            error.message,
+            error
+        );
 
-        showMessage("Unable to leave the room.");
+        showMessage(error.message || "Unable to leave the room.");
 
         leaveRoomBtn.disabled = false;
 
@@ -792,23 +934,26 @@ leaveRoomBtn.addEventListener("click", async () => {
 });
 
 
-/* =========================
+/* =====================================
    INPUT FORMATTING
-========================= */
+===================================== */
 
 roomCodeInput.addEventListener("input", () => {
 
-    roomCodeInput.value =
-        roomCodeInput.value
-            .toUpperCase()
-            .replace(/[^A-HJ-NP-Z2-9]/g, "")
-            .slice(0, 6);
+    roomCodeInput.value = roomCodeInput.value
+        .toUpperCase()
+        .replace(/[^A-HJ-NP-Z2-9]/g, "")
+        .slice(0, 6);
 
 });
 
 
-/* =========================
+/* =====================================
    INITIAL STATE
-========================= */
+===================================== */
 
 startGameBtn.disabled = true;
+
+roomCard.classList.add("hidden");
+
+hideMessage();

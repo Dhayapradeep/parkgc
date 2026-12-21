@@ -3,141 +3,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chess | Abusement Park</title>
+    <title>Chess Match | Abusement Park</title>
     <link rel="stylesheet" href="chess.css">
 </head>
+
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <div class="brand">ABUSEMENT PARK</div>
-
-        <div class="header-right">
-            <div class="room-info">
-                <span class="room-label">ROOM</span>
-                <button id="roomCodeDisplay" class="room-code" title="Copy room code">
-                    ------
-                </button>
-            </div>
-
-            <button id="leaveButton" class="exit-button">LEAVE</button>
-        </div>
+    <header class="topbar">
+        <a href="dashboard.html" class="back-link">← Dashboard</a>
+        <div class="brand">ABUSEMENT <span>PARK</span></div>
+        <button id="leaveButton" class="header-leave">LEAVE</button>
     </header>
 
-    <main>
-        <!-- HERO -->
-        <section class="hero">
-            <div class="game-icon">♟</div>
-            <p class="small-title">STRATEGY MODE</p>
-            <h1>CHESS</h1>
-            <p class="subtitle">Think ahead. Make your move. Checkmate.</p>
-        </section>
+    <main class="game-container">
 
-        <!-- LOADING / ERROR -->
         <section id="loadingCard" class="loading-card">
-            <div class="loading-icon">♟</div>
-            <h2>PREPARING THE BOARD</h2>
-            <p id="loadingText">Connecting to your chess room...</p>
+            <div class="loader"></div>
+            <h2>Loading Chess...</h2>
+            <p id="loadingText">Connecting to the room.</p>
         </section>
 
-        <!-- GAME CONTENT -->
-        <div id="gameContent" class="hidden">
+        <section id="gameContent" class="hidden">
 
-            <!-- PLAYERS + CLOCKS -->
-            <section class="players">
-                <div class="player-panel" id="blackPlayerPanel">
-                    <div class="player-disc black-disc">♚</div>
-                    <div class="player-info">
-                        <span class="player-color">BLACK</span>
-                        <strong id="blackPlayerName">Black player</strong>
-                        <span class="player-clock" id="blackTimer">10:00</span>
+            <div class="game-heading">
+                <div>
+                    <p class="eyebrow">MULTIPLAYER MATCH</p>
+                    <h1>CHESS</h1>
+                </div>
+
+                <div class="room-tag">
+                    ROOM <span id="roomCodeDisplay">------</span>
+                </div>
+            </div>
+
+            <div class="game-layout">
+
+                <!-- BOARD AREA -->
+
+                <section class="board-section">
+
+                    <!-- BLACK PLAYER -->
+
+                    <div id="blackPlayerPanel" class="player-panel">
+
+                        <div class="player-info">
+                            <div class="avatar black-avatar">♟</div>
+                            <div>
+                                <span class="player-color">BLACK</span>
+                                <h3 id="blackPlayerName">Waiting...</h3>
+                            </div>
+                        </div>
+
+                        <div id="blackTimer" class="timer">
+                            10:00
+                        </div>
+
                     </div>
-                    <span class="player-turn-indicator" aria-hidden="true"></span>
-                </div>
 
-                <div class="turn-area">
-                    <span class="turn-label">CURRENT TURN</span>
-                    <strong class="turn-text" id="turnText">WHITE</strong>
-                </div>
+                    <!-- TURN STATUS -->
 
-                <div class="player-panel" id="whitePlayerPanel">
-                    <div class="player-disc white-disc">♔</div>
-                    <div class="player-info">
-                        <span class="player-color">WHITE</span>
-                        <strong id="whitePlayerName">White player</strong>
-                        <span class="player-clock" id="whiteTimer">10:00</span>
+                    <div id="turnText" class="turn-text">
+                        White to move
                     </div>
-                    <span class="player-turn-indicator" aria-hidden="true"></span>
-                </div>
-            </section>
 
-            <!-- STATUS -->
-            <p id="gameStatus" class="game-status" aria-live="polite">
-                White to move.
+                    <!-- CHESSBOARD -->
+
+                    <div id="board" class="chessboard"></div>
+
+                    <!-- WHITE PLAYER -->
+
+                    <div id="whitePlayerPanel" class="player-panel">
+
+                        <div class="player-info">
+                            <div class="avatar white-avatar">♙</div>
+                            <div>
+                                <span class="player-color">WHITE</span>
+                                <h3 id="whitePlayerName">Waiting...</h3>
+                            </div>
+                        </div>
+
+                        <div id="whiteTimer" class="timer">
+                            10:00
+                        </div>
+
+                    </div>
+
+                    <div class="your-color">
+                        YOU ARE PLAYING AS
+                        <strong id="yourColor">WHITE</strong>
+                    </div>
+
+                </section>
+
+                <!-- GAME SIDEBAR -->
+
+                <aside class="game-sidebar">
+
+                    <section class="sidebar-card">
+
+                        <h2>Game Status</h2>
+
+                        <p id="gameStatus" class="game-status">
+                            Waiting for game...
+                        </p>
+
+                        <div class="stat-row">
+                            <span>Your Color</span>
+                            <strong id="playerColorLabel">WHITE</strong>
+                        </div>
+
+                        <div class="stat-row">
+                            <span>Total Moves</span>
+                            <strong id="moveCount">0</strong>
+                        </div>
+
+                    </section>
+
+                    <section class="sidebar-card">
+
+                        <h2>Move History</h2>
+
+                        <div id="moveHistory" class="move-history">
+                            <p class="empty-history">No moves yet.</p>
+                        </div>
+
+                    </section>
+
+                    <section class="sidebar-card action-card">
+
+                        <h2>Game Actions</h2>
+
+                        <button id="offerDrawButton" class="action-btn">
+                            OFFER DRAW
+                        </button>
+
+                        <button id="resignButton" class="action-btn danger-btn">
+                            RESIGN
+                        </button>
+
+                        <button id="dashboardButton" class="action-btn">
+                            DASHBOARD
+                        </button>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- GAME RESULT -->
+
+        <section id="resultCard" class="result-card hidden">
+
+            <div class="result-icon">♔</div>
+
+            <p class="eyebrow">MATCH COMPLETED</p>
+
+            <h2 id="resultTitle">Game Over</h2>
+
+            <p id="resultMessage">
+                The match has ended.
             </p>
 
-            <!-- BOARD -->
-            <section class="board-section">
-                <div class="board-top-label">
-                    <span>♜</span>
-                    <span>THE BATTLEFIELD</span>
-                    <span>♜</span>
-                </div>
+            <div id="resultDetails" class="result-details"></div>
 
-                <div class="board-wrapper">
-                    <div id="board" class="board" aria-label="Chess board">
-                        <!-- 64 squares are rendered by chess.js -->
-                    </div>
-                </div>
+            <button
+                id="resultDashboardButton"
+                class="primary-btn"
+            >
+                RETURN TO DASHBOARD
+            </button>
 
-                <div class="board-caption">
-                    <span id="playerColorLabel">YOU ARE PLAYING</span>
-                    <strong id="yourColor">—</strong>
-                </div>
-            </section>
+        </section>
 
-            <!-- MOVE HISTORY -->
-            <section class="move-history-card">
-                <div class="card-heading">
-                    <h2>MOVE HISTORY</h2>
-                    <span id="moveCount">0 MOVES</span>
-                </div>
-                <div id="moveHistory" class="move-history">
-                    <p class="empty-history">Moves will appear here.</p>
-                </div>
-            </section>
-
-            <!-- CONTROLS -->
-            <section class="controls">
-                <button id="offerDrawButton" class="control-button secondary-control">
-                    OFFER DRAW
-                </button>
-                <button id="resignButton" class="control-button danger-control">
-                    RESIGN
-                </button>
-                <button id="dashboardButton" class="control-button">
-                    DASHBOARD
-                </button>
-            </section>
-
-            <!-- RESULT -->
-            <section id="resultCard" class="result-card hidden">
-                <div class="result-icon">♛</div>
-                <p class="small-title">MATCH COMPLETE</p>
-                <h2 id="resultTitle">CHECKMATE</h2>
-                <p id="resultMessage">The game has ended.</p>
-                <p id="resultDetails" class="result-details"></p>
-
-                <div class="result-actions">
-                    <button id="resultDashboardButton" class="control-button">
-                        BACK TO DASHBOARD
-                    </button>
-                </div>
-            </section>
-
-        </div>
     </main>
 
     <script type="module" src="js/chess.js"></script>
+
 </body>
 </html>
