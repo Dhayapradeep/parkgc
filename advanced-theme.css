@@ -71,6 +71,7 @@
 html {
     color-scheme: dark;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -83,6 +84,14 @@ body {
         radial-gradient(circle at 50% 0%, rgba(216, 173, 75, 0.12) 0%, transparent 45%),
         radial-gradient(circle at 10% 40%, rgba(216, 173, 75, 0.04) 0%, transparent 30%),
         radial-gradient(circle at 90% 70%, rgba(216, 173, 75, 0.05) 0%, transparent 35%);
+    overflow-x: clip;
+}
+
+button,
+a,
+[role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* Luxury Custom Scrollbar */
@@ -404,4 +413,102 @@ header {
 /* Hidden Utility */
 .hidden {
     display: none !important;
+}
+
+/* ===================================================================
+   MOBILE & TOUCH SCROLL PERFORMANCE OPTIMIZATIONS
+   Eliminates GPU backdrop-blur thrashing, fixed-bg repaints,
+   and sticky-hover layout jank on phones & WebViews (60fps scroll).
+   =================================================================== */
+
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+    html {
+        scroll-behavior: auto !important;
+        overflow-x: clip;
+    }
+
+    body {
+        background-attachment: scroll !important;
+        overflow-x: clip;
+        overscroll-behavior-x: none;
+    }
+
+    /* Disable expensive per-frame backdrop blur across all cards, headers, buttons, overlays */
+    *,
+    *::before,
+    *::after {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    /* Crisp dark obsidian surfaces to preserve the luxury look without blur cost */
+    header,
+    .topbar {
+        background: rgba(8, 8, 12, 0.96) !important;
+        transform: translateZ(0);
+    }
+
+    .glass-card,
+    .game-card,
+    .setup-card,
+    .room-card,
+    .rules-card,
+    .sidebar-card,
+    .player-panel,
+    .result-card,
+    .loading-card,
+    .community-card,
+    .leaderboard-banner,
+    .modal-box,
+    .choice-modal,
+    .waiting-modal,
+    .recap-modal,
+    .gameover-modal {
+        background-color: rgba(16, 16, 22, 0.96);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48) !important;
+    }
+
+    /* Smooth native momentum scrolling for inner scroll lists */
+    .move-history,
+    .members-online,
+    .leaderboard-list,
+    .messages-list,
+    .guesses-list,
+    .chat-messages,
+    .used-words,
+    .scoreboard,
+    .players-list {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+    }
+
+    /* Keep tap feedback crisp without triggering sticky hover repaints during scroll */
+    .game-card:hover,
+    .glass-card:hover,
+    .setup-card:hover,
+    .room-card:hover,
+    .rules-card:hover,
+    .player-panel:hover,
+    .community-card:hover,
+    .leaderboard-banner:hover {
+        transform: none !important;
+    }
+
+    /* Avoid costly continuous drop-shadow & blur filters on mobile */
+    .game-icon,
+    .result-icon,
+    .background-logo {
+        filter: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

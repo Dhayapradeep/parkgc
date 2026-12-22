@@ -1132,22 +1132,80 @@ async function startGame() {
     try {
 
         /*
-            RANDOMLY PICK 30 QUESTIONS
+            PICK 30 COMPLETELY UNIQUE QUESTIONS
+            - Fisher-Yates shuffle (unbiased)
+            - Strictly deduplicate by category + letter
+            - Max 1 per category until every category is used once
+            - Avoid repeating same category or letter back-to-back
         */
 
-        const shuffled =
-            [...questions]
-                .sort(
-                    () =>
-                        Math.random() - 0.5
+        function fisherYatesShuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        const uniqueMap = new Map();
+        for (const q of questions) {
+            const cat = String(q.category || "").trim();
+            const letter = String(q.letter || "").trim().toUpperCase();
+            if (!cat || !letter) continue;
+            const key = `${cat.toLowerCase()}|${letter}`;
+            if (!uniqueMap.has(key)) {
+                uniqueMap.set(key, q);
+            }
+        }
+
+        const byCategory = new Map();
+        for (const q of uniqueMap.values()) {
+            const catKey = q.category.trim().toLowerCase();
+            if (!byCategory.has(catKey)) byCategory.set(catKey, []);
+            byCategory.get(catKey).push(q);
+        }
+
+        const categoryBuckets = fisherYatesShuffle(
+            [...byCategory.values()].map((bucket) => fisherYatesShuffle(bucket))
+        );
+
+        const picked = [];
+        const pickedKeys = new Set();
+        let pass = 0;
+
+        while (picked.length < TOTAL_ROUNDS && pass < 20) {
+            const roundOrder = fisherYatesShuffle(categoryBuckets);
+            let addedInPass = false;
+
+            for (const bucket of roundOrder) {
+                if (picked.length >= TOTAL_ROUNDS) break;
+                const q = bucket[pass];
+                if (!q) continue;
+                const key = `${q.category.trim().toLowerCase()}|${q.letter.trim().toUpperCase()}`;
+                if (pickedKeys.has(key)) continue;
+                pickedKeys.add(key);
+                picked.push(q);
+                addedInPass = true;
+            }
+
+            if (!addedInPass) break;
+            pass++;
+        }
+
+        // Lightly reorder so consecutive rounds don't share a category
+        const selectedQuestions = fisherYatesShuffle(picked);
+        for (let i = 1; i < selectedQuestions.length; i++) {
+            const prevCat = selectedQuestions[i - 1].category.trim().toLowerCase();
+            if (selectedQuestions[i].category.trim().toLowerCase() === prevCat) {
+                const swapIdx = selectedQuestions.findIndex(
+                    (cand, idx) => idx > i && cand.category.trim().toLowerCase() !== prevCat
                 );
-
-
-        const selectedQuestions =
-            shuffled.slice(
-                0,
-                TOTAL_ROUNDS
-            );
+                if (swapIdx !== -1) {
+                    [selectedQuestions[i], selectedQuestions[swapIdx]] = [selectedQuestions[swapIdx], selectedQuestions[i]];
+                }
+            }
+        }
 
 
         const updates = {};

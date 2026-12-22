@@ -13,6 +13,12 @@ import {
     database
 } from "../firebase.js";
 
+import {
+    startPresenceTracking,
+    isUserActiveNow,
+    formatLastSeen
+} from "./presence.js";
+
 
 /* =========================
    FIREBASE
@@ -72,6 +78,9 @@ const closePfp =
    AUTH CHECK
 ========================= */
 
+let latestMembers = [];
+let statusRefreshTimer = null;
+
 onAuthStateChanged(
     auth,
     function (user) {
@@ -85,6 +94,8 @@ onAuthStateChanged(
 
         }
 
+
+        startPresenceTracking(database, user.uid);
 
         loadMembers();
 
@@ -140,8 +151,35 @@ function loadMembers() {
                 snapshot.val();
 
 
-            const members =
+            latestMembers =
                 Object.entries(users);
+
+
+            renderMembersList();
+
+
+            if (!statusRefreshTimer) {
+                statusRefreshTimer = setInterval(renderMembersList, 30000);
+            }
+
+        }
+    );
+
+}
+
+
+function renderMembersList() {
+
+            membersList.innerHTML = "";
+
+            const members = [...latestMembers].sort((a, b) => {
+                const aActive = isUserActiveNow(a[1]);
+                const bActive = isUserActiveNow(b[1]);
+                if (aActive !== bActive) return aActive ? -1 : 1;
+                return (Number(b[1]?.lastSeen) || 0) - (Number(a[1]?.lastSeen) || 0);
+            });
+
+            const activeCount = members.filter(([, u]) => isUserActiveNow(u)).length;
 
 
             /* =========================
@@ -153,7 +191,7 @@ function loadMembers() {
 
 
             statusText.textContent =
-                `${members.length} MEMBERS`;
+                `${activeCount} ACTIVE • ${members.length} MEMBERS`;
 
 
             /* =========================
@@ -186,6 +224,11 @@ function loadMembers() {
                     const profilePicture =
                         user.profilePicture ||
                         null;
+
+                    const activeNow = isUserActiveNow(user);
+                    const activityLabel = activeNow
+                        ? "ACTIVE"
+                        : formatLastSeen(user.lastSeen);
 
 
                     /* =========================
@@ -297,22 +340,18 @@ function loadMembers() {
 
                     info.innerHTML = `
 
-                        <span
-                            class="member-name">
+                        <div class="member-name-row">
+                            <span class="member-name">
+                                ${escapeHTML(username)}
+                            </span>
+                            <span class="activity-pill ${activeNow ? "is-active" : "is-inactive"}">
+                                <span class="activity-dot"></span>
+                                ${escapeHTML(activityLabel)}
+                            </span>
+                        </div>
 
-                            ${escapeHTML(
-                                username
-                            )}
-
-                        </span>
-
-                        <span
-                            class="member-role">
-
-                            ${escapeHTML(
-                                role.toUpperCase()
-                            )}
-
+                        <span class="member-role">
+                            ${escapeHTML(role.toUpperCase())}
                         </span>
 
                     `;
@@ -367,9 +406,6 @@ function loadMembers() {
 
                 }
             );
-
-        }
-    );
 
 }
 
