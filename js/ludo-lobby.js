@@ -230,13 +230,34 @@ async function joinRoom() {
         );
 
         if (!res.committed) {
-            const snap = await get(roomRef(code));
-            if (!snap.exists()) throw new Error("Room not found. Check the code.");
-            const latest = snap.val();
-            if (latest.status !== "waiting") throw new Error("This game has already started.");
-            if (Object.keys(latest.players || {}).length >= MAX_PLAYERS) throw new Error("This room is full (4 / 4).");
-            throw new Error("Could not join the room. Please try again.");
-        }
+    const snap = await get(roomRef(code));
+
+    if (!snap.exists()) {
+        throw new Error("Room not found. Check the code.");
+    }
+
+    const latest = snap.val();
+
+    console.log("LUDO JOIN DEBUG:", latest);
+    console.log("ROOM STATUS:", latest.status);
+    console.log("ROOM PLAYERS:", latest.players);
+    console.log("PLAYER COUNT:", Object.keys(latest.players || {}).length);
+    console.log("CURRENT USER:", currentUser.uid);
+
+    if (latest.status !== "waiting") {
+        throw new Error("This game has already started.");
+    }
+
+    if (!latest.players) {
+        throw new Error("Room data error: players object is missing.");
+    }
+
+    if (Object.keys(latest.players).length >= MAX_PLAYERS) {
+        throw new Error("This room is full (4 / 4).");
+    }
+
+    throw new Error("Transaction was not committed. Check the console logs.");
+}
 
         currentRoomCode = code;
         showMessage("Joined the room!", "success");
