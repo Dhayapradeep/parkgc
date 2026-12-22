@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -24,6 +25,37 @@
     <title>Abusement Park</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <!-- NEW: Preview button styling -->
+    <style>
+    .welcome-buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .preview-button {
+        display: inline-block;
+        padding: 12px 20px;
+        border: 1px solid rgba(216, 173, 75, 0.25);
+        border-radius: 6px;
+        background: rgba(216, 173, 75, 0.07);
+        color: rgba(216, 173, 75, 0.65) !important;
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        transition: 0.25s ease;
+    }
+
+    .preview-button:hover {
+        background: rgba(216, 173, 75, 0.13);
+        border-color: rgba(216, 173, 75, 0.5);
+        color: #d8ad4b !important;
+    }
+</style>
 
 </head>
 
@@ -54,9 +86,17 @@
             Where the chaos never ends.
         </p>
 
-        <button id="enterParkButton">
-            ENTER THE PARK
-        </button>
+        <div class="welcome-buttons">
+
+    <button id="enterParkButton">
+        ENTER THE PARK
+    </button>
+
+    <a href="dashboard-preview.html" class="preview-button">
+        ENTER AS A NPC
+    </a>
+
+</div>
 
         <p class="invite-text">
             Members only
@@ -100,22 +140,11 @@
             "click",
             function () {
 
-                /*
-                    Check whether Firebase
-                    already has a logged-in
-                    user.
-                */
-
                 onAuthStateChanged(
                     auth,
                     function (user) {
 
                         if (user) {
-
-                            /*
-                                Existing logged-in
-                                member.
-                            */
 
                             window.location.href =
                                 "dashboard.html";
@@ -123,11 +152,6 @@
                         }
 
                         else {
-
-                            /*
-                                No active login.
-                                Go to login first.
-                            */
 
                             window.location.href =
                                 "login.html";

@@ -978,6 +978,381 @@ function updateTimer() {
 
 
 /* =========================
+   ANSWER NORMALIZATION &
+   HYBRID VALIDATION
+========================= */
+
+const VALIDATE_AI_URL =
+    "https://abusement-park.netlify.app/.netlify/functions/validate-answer";
+
+const CATEGORY_STRICT_PATTERNS = {
+    "animals": /\b(animal|mammal|bird|fish|reptile|amphibian|insect|arachnid|rodent|primate|feline|canine|marsupial|species of|genus of|wildlife|vertebrate|invertebrate|carnivore|herbivore|omnivore|dinosaur|beetle|spider|butterfly|shark|whale|dolphin|snake|lizard|turtle|frog|breed of dog|breed of cat)\b/i,
+    "sea creatures": /\b(marine|ocean|sea\s+(?:animal|creature|mammal|snail|slug|urchin|cucumber|horse|star|lion|turtle|snake|otter|sponge)|species of\s+(?:fish|shark|ray|crab|lobster|shrimp|whale|dolphin|octopus|squid|jellyfish|coral|seal)|cephalopod|crustacean|cetacean|pinniped|bivalve|mollus[ck]|reef fish)\b/i,
+    "fruits": /\b(edible fruit|species of fruit|citrus fruit|berry|tropical fruit|stone fruit|drupe|pome|melon|fruit of|cultivar of|edible berry)\b/i,
+    "vegetables": /\b(vegetable|root vegetable|leafy vegetable|edible root|edible tuber|edible stem|edible bulb|culinary vegetable|gourd|squash|brassica|legume|cultivar of cabbage)\b/i,
+    "food": /\b(dish|cuisine|meal|snack|dessert|cake|bread|pastry|soup|stew|salad|sauce|cheese|pasta|noodle|rice dish|curry|pizza|sandwich|confection|candy|chocolate|cookie|biscuit|pie|tart|meat|sausage|seafood|edible|beverage|drink|bread|porridge|flatbread)\b/i,
+    "flowers": /\b(flowering plant|species of flowering|flower|blossom|ornamental plant|perennial plant|genus of flowering|lily|rose|orchid|daisy|herbaceous perennial)\b/i,
+    "nature": /\b(natural phenomenon|river|mountain|forest|desert|ocean|sea|lake|waterfall|volcano|glacier|canyon|island|valley|meadow|tree|plant|mineral|rock|weather|storm|ecosystem|biome|geolog|meteorolog|landscape|landform)\b/i,
+    "countries": /\b(country in|sovereign state|nation in|republic in|kingdom in|island country|landlocked country|principality|emirate|sultanate|federation in)\b/i,
+    "cities": /\b(capital and largest city|capital of|city in|major city|municipality in|metropolis|largest city of|port city|coastal city|urban area)\b/i,
+    "actors": /\b(actor|actress|film actor|television actor|stage actor|comedian)\b/i,
+    "famous people": /\b(actor|actress|singer|musician|rapper|songwriter|athlete|footballer|cricketer|basketball player|tennis player|politician|president|prime minister|scientist|physicist|inventor|author|writer|artist|painter|director|entrepreneur|billionaire|activist|monarch|philosopher)\b/i,
+    "historical figures": /\b(emperor|king of|queen of|pharaoh|sultan|czar|tsar|monarch|general|commander|statesman|revolutionary|philosopher|scientist|inventor|explorer|president|ancient|century|ruler|conqueror|reformer|warrior|playwright|historian)\b/i,
+    "brands": /\b(brand|company|corporation|manufacturer|retailer|multinational|fashion house|clothing company|consumer electronics|trademark|footwear company|luxury goods|sportswear|automotive manufacturer)\b/i,
+    "car brands": /\b(automobile|automotive|car manufacturer|automaker|vehicle manufacturer|marque|motor company|sports car manufacturer|electric vehicle|motorcycle manufacturer)\b/i,
+    "food brands": /\b(food company|snack|beverage|soft drink|fast food|restaurant chain|coffeehouse|confectionery|chocolate|cereal|brewery|dairy|ice cream|bakery|food brand|condiment)\b/i,
+    "cartoon characters": /\b(fictional character|animated|cartoon|comic strip|comic book character|tv series character|television character|anime character|manga character|mascot)\b/i,
+    "disney characters": /\b(disney|pixar|walt disney)\b/i,
+    "mythological characters": /\b(mytholog|deity|god of|goddess of|titan|demigod|nymph|mythical creature|legendary figure|folklore|greek god|roman god|norse god|egyptian god|hindu deity|epic hero)\b/i,
+    "hollywood movies": /\b(film|movie)\b/i,
+    "tv shows": /\b(television series|tv series|sitcom|animated series|television drama|television show|web series|miniseries|soap opera|reality television|anime series)\b/i,
+    "video games": /\b(video game|arcade game|action game|role-playing game|rpg|platform game|shooter game|fighting game|strategy game|survival game|racing game|puzzle game|simulation game|sandbox game|multiplayer online)\b/i,
+    "languages": /\b(language|dialect|constructed language|sign language|official language|programming language|language family|mother tongue|spoken in)\b/i,
+    "professions": /\b(profession|occupation|job|career|person who|skilled worker|licensed|practitioner|specialist who|tradesperson|craftsperson|engineer|physician|doctor|nurse|teacher|lawyer|chef|pilot|architect|accountant|artist)\b/i,
+    "science": /\b(scientific|physics|chemistry|biology|astronomy|geology|chemical element|atomic|molecule|subatomic|biological|physical quantity|law of|theory of|unit of|organelle|cell|dna|rna|planet|galaxy|star|mineral|ecosystem|reaction|force)\b/i,
+    "sports": /\b(sport|athletic|olympic sport|team sport|ball game|combat sport|martial art|racquet sport|water sport|winter sport|track and field|racing sport|indoor game|bat-and-ball)\b/i,
+    "vehicles": /\b(vehicle|aircraft|airplane|watercraft|vessel|ship|boat|automobile|truck|bus|train|locomotive|motorcycle|bicycle|scooter|helicopter|submarine|spacecraft|rocket|wheeled|motorized transport|conveyance)\b/i,
+    "household items": /\b(household|kitchen utensil|home appliance|piece of furniture|cleaning tool|tableware|cookware|bedding|domestic|fixture|container used|utensil|lamp|furniture|cutlery)\b/i,
+    "objects": /\b(object|tool|device|instrument|implement|container|furniture|artifact|machine|hardware|apparatus|utensil|weapon|equipment|physical object)\b/i,
+    "wearables": /\b(clothing|garment|apparel|footwear|headgear|headwear|accessory|jewelry|jewellery|worn on|outerwear|underwear|shoe|boot|hat|shirt|trousers|dress|jacket|coat|watch)\b/i
+};
+
+const BLOCKED_GENERIC_ANSWERS = new Set([
+    "sex", "porn", "porno", "pornography", "nsfw", "xxx", "nude", "nudes",
+    "boob", "boobs", "dick", "cock", "pussy", "ass", "fuck", "shit", "bitch",
+    "game", "games", "video game", "video games", "movie", "movies", "film",
+    "show", "shows", "tv show", "animal", "animals", "fruit", "fruits",
+    "vegetable", "vegetables", "food", "foods", "brand", "brands", "car",
+    "cars", "city", "cities", "country", "countries", "actor", "actors",
+    "flower", "flowers", "nature", "object", "objects", "science", "sport",
+    "sports", "vehicle", "vehicles", "language", "languages", "person",
+    "people", "famous", "character", "cartoon", "disney", "item", "items",
+    "thing", "stuff", "something", "nothing", "test", "hello", "yes", "no",
+    "name", "word", "letter", "answer", "none", "idk", "ok", "okay"
+]);
+
+const DICTIONARY_PREFERRED_CATEGORIES = new Set([
+    "animals", "sea creatures", "fruits", "vegetables", "food",
+    "flowers", "professions", "sports", "vehicles", "household items",
+    "objects", "wearables", "languages"
+]);
+
+function stripDisambiguation(title) {
+    return normalizeAnswerText(String(title || "").replace(/\s*\([^)]*\)\s*/g, " "));
+}
+
+function getDisambiguation(title) {
+    const match = String(title || "").match(/\(([^)]+)\)/);
+    return match ? match[1].toLowerCase() : "";
+}
+
+function normalizeAnswerText(value) {
+    return String(value || "")
+        .trim()
+        .toLowerCase()
+        .replace(/['’]/g, "'")
+        .replace(/[^a-z0-9\s'-]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function getWordVariants(word) {
+    const clean = normalizeAnswerText(word);
+    const variants = new Set([clean]);
+
+    variants.add(clean.replace(/[-\s]+/g, " "));
+    variants.add(clean.replace(/[-\s]+/g, "-"));
+    variants.add(clean.replace(/[-\s]+/g, ""));
+
+    if (clean.endsWith("ies") && clean.length > 4) {
+        variants.add(clean.slice(0, -3) + "y");
+    } else if (clean.endsWith("es") && clean.length > 3) {
+        variants.add(clean.slice(0, -2));
+        variants.add(clean.slice(0, -1));
+    } else if (clean.endsWith("s") && clean.length > 3 && !clean.endsWith("ss")) {
+        variants.add(clean.slice(0, -1));
+    } else if (clean.length > 2) {
+        variants.add(clean + "s");
+        if (clean.endsWith("y") && !/[aeiou]y$/.test(clean)) {
+            variants.add(clean.slice(0, -1) + "ies");
+        }
+    }
+
+    return variants;
+}
+
+function isBankMatch(answer, bankAnswers) {
+    const playerVariants = getWordVariants(answer);
+    const playerNoSep = normalizeAnswerText(answer).replace(/[-\s]+/g, "");
+
+    for (const item of bankAnswers || []) {
+        const bankNorm = normalizeAnswerText(item);
+        if (!bankNorm) continue;
+
+        if (playerVariants.has(bankNorm)) return true;
+
+        const bankNoSep = bankNorm.replace(/[-\s]+/g, "");
+        if (bankNoSep && bankNoSep === playerNoSep) return true;
+
+        const bankVariants = getWordVariants(bankNorm);
+        for (const v of playerVariants) {
+            if (bankVariants.has(v)) return true;
+        }
+    }
+
+    return false;
+}
+
+function sanitizeFirebaseKey(key) {
+    return normalizeAnswerText(key).replace(/[.#$[\]/]/g, "_");
+}
+
+function isPlausibleAnswer(answer, requiredLetter) {
+    const clean = normalizeAnswerText(answer);
+    if (!clean || clean.length < 2) return false;
+    if (!clean.startsWith(requiredLetter)) return false;
+    if (!/[a-z]/.test(clean)) return false;
+    if (BLOCKED_GENERIC_ANSWERS.has(clean)) return false;
+    if (/^([a-z])\1+$/.test(clean.replace(/\s+/g, ""))) return false;
+    return true;
+}
+
+function getFirstSentence(text) {
+    const s = String(text || "").trim();
+    if (!s) return "";
+    const idx = s.search(/[.!?](\s|$)/);
+    return idx === -1 ? s.slice(0, 220) : s.slice(0, idx + 1);
+}
+
+function textMatchesCategory(text, categoryKey) {
+    const pattern = CATEGORY_STRICT_PATTERNS[categoryKey];
+    if (!pattern) return false;
+    return pattern.test(String(text || ""));
+}
+
+async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 3500) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+        const response = await fetch(url, {
+            ...options,
+            signal: controller.signal
+        });
+
+        if (!response.ok) {
+            return { ok: false, status: response.status, data: null };
+        }
+
+        const data = await response.json();
+        return { ok: true, status: response.status, data };
+    } catch (error) {
+        return { ok: false, status: 0, error };
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function checkDictionaryFallback(answer, categoryKey) {
+    if (categoryKey === "hollywood movies" || categoryKey === "tv shows" ||
+        categoryKey === "video games" || categoryKey === "disney characters" ||
+        categoryKey === "cartoon characters" || categoryKey === "actors" ||
+        categoryKey === "famous people" || categoryKey === "historical figures" ||
+        categoryKey === "brands" || categoryKey === "car brands" ||
+        categoryKey === "food brands" || categoryKey === "countries" ||
+        categoryKey === "cities") {
+        return { matched: false, networkOk: true };
+    }
+
+    const encoded = encodeURIComponent(answer);
+    const result = await fetchJsonWithTimeout(
+        `https://api.dictionaryapi.dev/api/v2/entries/en/${encoded}`,
+        {},
+        3200
+    );
+
+    if (result.status === 404) {
+        return { matched: false, networkOk: true };
+    }
+
+    if (!result.ok || !Array.isArray(result.data)) {
+        return { matched: false, networkOk: false };
+    }
+
+    const ansNorm = normalizeAnswerText(answer);
+
+    for (const entry of result.data) {
+        const headword = normalizeAnswerText(entry?.word || "");
+        if (headword !== ansNorm && !getWordVariants(ansNorm).has(headword)) {
+            continue;
+        }
+        for (const meaning of entry?.meanings || []) {
+            if (meaning?.partOfSpeech !== "noun") continue;
+            const firstDefs = (meaning?.definitions || [])
+                .slice(0, 3)
+                .map((d) => d?.definition || "")
+                .join(" ");
+            if (firstDefs && textMatchesCategory(firstDefs, categoryKey)) {
+                return { matched: true, networkOk: true };
+            }
+        }
+    }
+
+    return { matched: false, networkOk: true };
+}
+
+function isExactEntityTitle(pageTitle, answer) {
+    const base = stripDisambiguation(pageTitle).replace(/[-\s]+/g, "");
+    const ansNoSep = normalizeAnswerText(answer).replace(/[-\s]+/g, "");
+    if (!base || !ansNoSep) return false;
+    if (base === ansNoSep) return true;
+    // Allow singular/plural exact match only
+    const baseVariants = new Set([...getWordVariants(stripDisambiguation(pageTitle))].map((v) => v.replace(/[-\s]+/g, "")));
+    return baseVariants.has(ansNoSep);
+}
+
+function checkWikipediaPageStrict(page, answer, categoryKey) {
+    if (!page || page.type === "disambiguation") return false;
+    if (!isExactEntityTitle(page.title, answer)) return false;
+
+    const disambig = getDisambiguation(page.title);
+    const description = String(page.description || "");
+    const firstSentence = getFirstSentence(page.extract || "");
+
+    // Special strict check for Hollywood Movies (avoid matching random articles containing "movie")
+    if (categoryKey === "hollywood movies") {
+        const isFilmDesc = /\b(film|movie)\b/i.test(description) || /\bfilm\b/i.test(disambig) || /\bis a\s+(?:19\d{2}|20\d{2}).*\bfilm\b/i.test(firstSentence);
+        if (!isFilmDesc) return false;
+        return /\b(american|hollywood|united states|english-language|animated|feature|disney|pixar|marvel|dc|warner|universal|paramount|sony|columbia|dreamworks|20th century)\b/i.test(`${description} ${firstSentence}`);
+    }
+
+    // Special strict check for Disney Characters (must actually mention Disney/Pixar in description or opening sentence)
+    if (categoryKey === "disney characters") {
+        const hasCharacter = /\b(character|protagonist|antagonist|princess|villain|hero|dog|duck|mouse|cat|lion|fictional)\b/i.test(`${description} ${firstSentence}`);
+        const hasDisney = /\b(disney|pixar)\b/i.test(`${description} ${firstSentence}`);
+        return hasCharacter && hasDisney;
+    }
+
+    // Check Wikidata short description + opening sentence + disambiguation tag ONLY
+    const primaryContext = `${disambig} ${description} ${firstSentence}`;
+    return textMatchesCategory(primaryContext, categoryKey);
+}
+
+async function checkWikipediaFallback(answer, category, categoryKey) {
+    const encodedTitle = encodeURIComponent(answer.replace(/\s+/g, "_"));
+    let networkOk = false;
+
+    // 1. Direct summary lookup (strict exact title + Wikidata description + first sentence)
+    const summaryRes = await fetchJsonWithTimeout(
+        `https://en.wikipedia.org/api/rest_v1/page/summary/${encodedTitle}`,
+        {},
+        3200
+    );
+
+    if (summaryRes.ok && summaryRes.data) {
+        networkOk = true;
+        if (checkWikipediaPageStrict(summaryRes.data, answer, categoryKey)) {
+            return { matched: true, networkOk: true };
+        }
+    } else if (summaryRes.status === 404) {
+        networkOk = true;
+    }
+
+    // 2. Category-scoped search: ONLY inspect candidates whose base title strictly equals the answer
+    // (this stops "Sex in video games" from matching "sex"!)
+    const searchQuery = encodeURIComponent(`${answer} ${category}`);
+    const searchRes = await fetchJsonWithTimeout(
+        `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${searchQuery}&srlimit=5&format=json&origin=*`,
+        {},
+        3200
+    );
+
+    if (searchRes.ok && searchRes.data?.query?.search) {
+        networkOk = true;
+
+        const exactMatches = searchRes.data.query.search.filter((item) =>
+            isExactEntityTitle(item.title, answer)
+        ).slice(0, 2);
+
+        for (const item of exactMatches) {
+            const candidateTitle = encodeURIComponent(String(item.title).replace(/\s+/g, "_"));
+            const candSummary = await fetchJsonWithTimeout(
+                `https://en.wikipedia.org/api/rest_v1/page/summary/${candidateTitle}`,
+                {},
+                2800
+            );
+            if (candSummary.ok && checkWikipediaPageStrict(candSummary.data, answer, categoryKey)) {
+                return { matched: true, networkOk: true };
+            }
+        }
+    }
+
+    return { matched: false, networkOk };
+}
+
+async function validateAnswerOnline(category, requiredLetter, answer) {
+    const categoryKey = normalizeAnswerText(category);
+
+    if (BLOCKED_GENERIC_ANSWERS.has(normalizeAnswerText(answer))) {
+        return { status: "invalid", source: "blocklist" };
+    }
+
+    // Tier 2: Try Netlify AI validator first (with CORS + short timeout).
+    const aiRes = await fetchJsonWithTimeout(
+        VALIDATE_AI_URL,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                category,
+                requiredLetter,
+                playerAnswer: answer
+            })
+        },
+        3500
+    );
+
+    if (aiRes.ok && typeof aiRes.data?.correct === "boolean") {
+        return {
+            status: aiRes.data.correct ? "valid" : "invalid",
+            source: "ai"
+        };
+    }
+
+    // Tier 3: Strict CORS-enabled Dictionary + Wikipedia fallback
+    let anyNetworkOk = false;
+
+    if (DICTIONARY_PREFERRED_CATEGORIES.has(categoryKey) && !answer.includes(" ")) {
+        const dictCheck = await checkDictionaryFallback(answer, categoryKey);
+        if (dictCheck.networkOk) anyNetworkOk = true;
+        if (dictCheck.matched) {
+            return { status: "valid", source: "dictionary" };
+        }
+    }
+
+    const wikiCheck = await checkWikipediaFallback(answer, category, categoryKey);
+    if (wikiCheck.networkOk) anyNetworkOk = true;
+    if (wikiCheck.matched) {
+        return { status: "valid", source: "wikipedia" };
+    }
+
+    if (!DICTIONARY_PREFERRED_CATEGORIES.has(categoryKey) && !answer.includes(" ")) {
+        const dictCheck = await checkDictionaryFallback(answer, categoryKey);
+        if (dictCheck.networkOk) anyNetworkOk = true;
+        if (dictCheck.matched) {
+            return { status: "valid", source: "dictionary" };
+        }
+    }
+
+    if (!anyNetworkOk) {
+        return { status: "unavailable", source: "none" };
+    }
+
+    return { status: "invalid", source: "fallback" };
+}
+
+
+/* =========================
    SUBMIT ANSWER
 ========================= */
 
@@ -1015,9 +1390,9 @@ async function submitAnswer() {
 
 
     const answer =
-        answerInput.value
-            .trim()
-            .toLowerCase();
+        normalizeAnswerText(
+            answerInput.value
+        );
 
 
     if (!answer) {
@@ -1028,6 +1403,10 @@ async function submitAnswer() {
         return;
 
     }
+
+
+    const answerKey =
+        sanitizeFirebaseKey(answer);
 
 
     const roundIndex =
@@ -1058,6 +1437,7 @@ async function submitAnswer() {
             question.letter ||
             ""
         )
+        .trim()
         .toLowerCase();
 
 
@@ -1075,53 +1455,102 @@ async function submitAnswer() {
     }
 
 
-    /*
-       CHECK PREDEFINED ANSWERS
-    */
-
-    const validAnswers =
-        (
-            question.answers ||
-            []
-        )
-        .map(
-            function (item) {
-
-                return String(
-                    item
-                ).toLowerCase();
-
-            }
-        );
-
-
     if (
-        !validAnswers.includes(
-            answer
-        )
+        !isPlausibleAnswer(answer, requiredLetter)
     ) {
 
         answerStatus.textContent =
-            "INVALID ANSWER.";
+            "ENTER A VALID WORD.";
 
         return;
 
     }
 
 
+    /*
+       CHECK IF ALREADY USED BEFORE HITTING API
+    */
+
+    const existingRoundAnswers =
+        currentRoom.usedAnswers?.[roundIndex] || {};
+
+    if (
+        existingRoundAnswers[answerKey] ||
+        existingRoundAnswers[answer]
+    ) {
+
+        answerStatus.textContent =
+            "WORD ALREADY USED. TRY ANOTHER.";
+
+        return;
+
+    }
+
+
+    /*
+       TIER 1: CHECK QUESTION BANK (lwq.js)
+    */
+
+    const isKnownAnswer =
+        isBankMatch(
+            answer,
+            question.answers || []
+        );
+
+
     submitAnswerButton.disabled =
         true;
-
 
     answerInput.disabled =
         true;
 
-
-    answerStatus.textContent =
-        "CHECKING ANSWER...";
+    answerStatus.textContent = isKnownAnswer
+        ? "CHECKING ANSWER..."
+        : "VERIFYING ANSWER...";
 
 
     try {
+
+        /*
+           TIER 2 & 3: AI + DICTIONARY/WIKIPEDIA VALIDATION
+           FOR VALID ANSWERS NOT IN lwq.js
+        */
+
+        if (!isKnownAnswer) {
+
+            const validation =
+                await validateAnswerOnline(
+                    question.category,
+                    question.letter,
+                    answer
+                );
+
+            if (validation.status === "unavailable") {
+
+                answerInput.disabled = false;
+                submitAnswerButton.disabled = false;
+
+                answerStatus.textContent =
+                    "COULD NOT VERIFY RIGHT NOW. TRY AGAIN.";
+
+                return;
+
+            }
+
+            if (validation.status !== "valid") {
+
+                answerInput.disabled = false;
+                submitAnswerButton.disabled = false;
+
+                answerStatus.textContent =
+                    "INVALID ANSWER FOR THIS CATEGORY.";
+
+                return;
+
+            }
+
+        }
+
 
         const roomRef =
             ref(
@@ -1211,6 +1640,9 @@ async function submitAnswer() {
 
                     if (
                         roundAnswers[
+                            answerKey
+                        ] ||
+                        roundAnswers[
                             answer
                         ]
                     ) {
@@ -1287,7 +1719,7 @@ async function submitAnswer() {
                     room.usedAnswers[
                         activeRound
                     ][
-                        answer
+                        answerKey
                     ] =
                     {
                         uid:
@@ -1296,6 +1728,8 @@ async function submitAnswer() {
                         username:
                             player.username ||
                             "Player",
+
+                        word: answer,
 
                         timestamp:
                             now
@@ -1373,8 +1807,9 @@ async function submitAnswer() {
                 roundIndex;
 
 
-            answerStatus.textContent =
-                "✓ CORRECT! +1 POINT";
+            answerStatus.textContent = isKnownAnswer
+                ? "✓ CORRECT! +1 POINT"
+                : "✓ VERIFIED! +1 POINT";
 
 
             answerInput.disabled =
@@ -1395,6 +1830,11 @@ async function submitAnswer() {
 
 
             const used =
+                updatedRoom.usedAnswers?.[
+                    roundIndex
+                ]?.[
+                    answerKey
+                ] ||
                 updatedRoom.usedAnswers?.[
                     roundIndex
                 ]?.[
@@ -1530,7 +1970,7 @@ function renderUsedWords() {
             }
         )
         .forEach(
-            function ([word]) {
+            function ([word, data]) {
 
                 const element =
                     document.createElement(
@@ -1543,7 +1983,7 @@ function renderUsedWords() {
 
 
                 element.textContent =
-                    word;
+                    data?.word || word;
 
 
                 usedWords.appendChild(

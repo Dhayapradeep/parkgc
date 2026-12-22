@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludo Lobby | Abusement Park</title>
+    <link rel="stylesheet" href="ludo-lobby.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            ABUSEMENT PARK
+        </div>
+
+        <button id="backButton" class="back-button" type="button">
+            ← DASHBOARD
+        </button>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="game-icon">🎲</div>
+            <p class="small-title">CLASSIC BOARD</p>
+            <h1>LUDO</h1>
+            <p class="subtitle">
+                Roll the dice. Race all 4 tokens home. Up to 4 players battle for Chaos Points.
+            </p>
+        </section>
+
+        <div id="lobbyMessage" class="message hidden"></div>
+
+        <!-- ROOM SETUP -->
+
+        <section id="setupCard" class="setup-card">
+
+            <h2>🎲 ENTER THE GAME</h2>
+            <p>
+                Create a room or join a friend's room (2–4 players).
+            </p>
+
+            <button id="createRoomBtn" class="primary-button" type="button">
+                CREATE ROOM
+            </button>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <div class="join-area">
+                <input
+                    type="text"
+                    id="roomCodeInput"
+                    placeholder="ENTER ROOM CODE"
+                    maxlength="6"
+                    autocomplete="off"
+                >
+
+                <button id="joinRoomBtn" class="secondary-button" type="button">
+                    JOIN ROOM
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ROOM WAITING AREA -->
+
+        <section id="roomCard" class="room-card hidden">
+
+            <div class="room-header">
+                <div>
+                    <p class="room-label">ROOM CODE</p>
+                    <strong id="roomCodeDisplay" class="room-code">------</strong>
+                </div>
+
+                <button id="copyRoomCodeBtn" class="copy-button" type="button">
+                    📋 COPY
+                </button>
+            </div>
+
+            <div class="room-status">
+                <span id="roomStatus">WAITING FOR PLAYERS...</span>
+            </div>
+
+            <div class="players-section">
+                <div class="section-heading">
+                    <h2>👥 PLAYERS</h2>
+                    <span id="playerCount">0 / 4</span>
+                </div>
+
+                <div id="playersList" class="players-list"></div>
+            </div>
+
+            <div class="host-controls">
+                <button id="startGameBtn" class="primary-button" type="button" disabled>
+                    START GAME
+                </button>
+                <p id="hostHint" class="host-hint">
+                    Minimum 2 players required (up to 4 players).
+                </p>
+            </div>
+
+            <button id="leaveRoomBtn" class="leave-button" type="button">
+                LEAVE ROOM
+            </button>
+
+        </section>
+
+        <!-- RULES -->
+
+        <section class="rules-card">
+
+            <h2>HOW TO PLAY</h2>
+
+            <div class="rule">
+                <span>1</span>
+                <p>Supports 2 to 4 players: Red, Green, Yellow, and Blue.</p>
+            </div>
+
+            <div class="rule">
+                <span>2</span>
+                <p>Roll a <strong>6</strong> to bring a token out of base. Rolling a 6, capturing a rival, or reaching home earns an extra turn.</p>
+            </div>
+
+            <div class="rule">
+                <span>3</span>
+                <p>Star squares and starting squares are safe zones where tokens cannot be captured.</p>
+            </div>
+
+            <div class="rule">
+                <span>4</span>
+                <p>Roll the exact number needed to bring all 4 tokens to the center triangle.</p>
+            </div>
+
+            <div class="rule">
+                <span>5</span>
+                <p>Rewards: <strong>1st +3,000 CP</strong> • <strong>2nd +2,000 CP</strong> • <strong>3rd +1,000 CP</strong> • <strong>4th -500 CP</strong>.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/ludo-lobby.js"></script>
+
+</body>
+</html>

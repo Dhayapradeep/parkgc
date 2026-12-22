@@ -15,6 +15,11 @@ import {
     database
 } from "../firebase.js";
 
+import {
+    startPresenceTracking,
+    markUserOffline
+} from "./presence.js";
+
 
 /* =========================
    FIREBASE AUTH
@@ -72,6 +77,13 @@ const chaosCodeButton =
 
 const scribbleButton =
     document.getElementById("scribbleButton");
+
+document.getElementById("chessButton").addEventListener("click", () => {
+    window.location.href = "chess-lobby.html";
+});
+
+const ludoButton =
+    document.getElementById("ludoButton");
 
 const chaosGamblingButton =
     document.getElementById("chaosGamblingButton");
@@ -161,6 +173,9 @@ onAuthStateChanged(
 
         currentUserId =
             user.uid;
+
+
+        startPresenceTracking(database, user.uid);
 
 
         const currentUserRef =
@@ -800,6 +815,21 @@ if (scribbleButton) {
 }
 
 
+if (ludoButton) {
+
+    ludoButton.addEventListener(
+        "click",
+        function () {
+
+            window.location.href =
+                "ludo-lobby.html";
+
+        }
+    );
+
+}
+
+
 if (chaosGamblingButton) {
 
     chaosGamblingButton.addEventListener(
@@ -860,6 +890,8 @@ if (logoutButton) {
         async function () {
 
             try {
+
+                await markUserOffline(database, currentUserId);
 
                 await signOut(
                     auth

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludo Match | Abusement Park</title>
+    <link rel="stylesheet" href="ludo.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            ABUSEMENT PARK
+        </div>
+
+        <button id="headerDashboardButton" class="back-button" type="button">
+            ← DASHBOARD
+        </button>
+    </header>
+
+    <main class="game-container">
+
+        <section id="loadingCard" class="loading-card">
+            <div class="loader"></div>
+            <h2>Loading Ludo...</h2>
+            <p id="loadingText">Connecting to the room.</p>
+            <button id="errorDashboardButton" class="back-button hidden" type="button">
+                ← RETURN TO DASHBOARD
+            </button>
+        </section>
+
+        <section id="gameContent" class="hidden">
+
+            <div class="game-heading">
+                <div>
+                    <p class="eyebrow">CLASSIC BOARD</p>
+                    <h1>LUDO</h1>
+                </div>
+
+                <div class="room-tag">
+                    ROOM <span id="roomCodeDisplay">------</span>
+                </div>
+            </div>
+
+            <div class="game-layout">
+
+                <!-- BOARD SECTION -->
+
+                <section class="board-section">
+
+                    <div id="turnBanner" class="turn-banner">
+                        Waiting for game...
+                    </div>
+
+                    <div class="board-wrapper">
+                        <div id="ludoBoard" class="ludo-board"></div>
+                    </div>
+
+                    <p id="eventBanner" class="event-banner">
+                        Roll a 6 to unlock a token!
+                    </p>
+
+                </section>
+
+                <!-- SIDEBAR -->
+
+                <aside class="game-sidebar">
+
+                    <!-- DICE PANEL -->
+
+                    <section class="sidebar-card dice-card">
+                        <h2>Dice &amp; Turn</h2>
+
+                        <div class="dice-area">
+                            <div id="diceFace" class="dice-face" aria-label="Dice value">
+                                🎲
+                            </div>
+                            <button id="rollDiceButton" class="primary-button" type="button" disabled>
+                                ROLL DICE
+                            </button>
+                        </div>
+
+                        <p id="diceHint" class="dice-hint">
+                            Waiting for your turn...
+                        </p>
+                    </section>
+
+                    <!-- PLAYERS PANEL -->
+
+                    <section class="sidebar-card">
+                        <h2>Players</h2>
+                        <div id="playersStatus" class="players-status"></div>
+                    </section>
+
+                    <!-- ACTIONS PANEL -->
+
+                    <section class="sidebar-card action-card">
+                        <h2>Game Actions</h2>
+                        <div class="stakes-row">
+                            <span>Stakes</span>
+                            <strong>+3k / +2k / +1k / -500 CP</strong>
+                        </div>
+                        <button id="leaveButton" class="leave-button" type="button">
+                            LEAVE &amp; FORFEIT
+                        </button>
+                        <button id="dashboardButton" class="secondary-action-btn" type="button">
+                            ← DASHBOARD
+                        </button>
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- FINAL RESULT -->
+
+        <section id="resultCard" class="result-card hidden">
+
+            <div id="resultIcon" class="result-icon">🏆</div>
+            <p class="eyebrow">MATCH COMPLETED</p>
+            <h2 id="resultTitle">Game Over</h2>
+            <p id="resultSubtitle">Final Ludo Standings</p>
+
+            <div id="resultCpBadge" class="result-cp-badge">0 CP</div>
+            <p id="resultCpNote" class="result-cp-note">Updating Hall of Shame leaderboard...</p>
+
+            <div id="standingsList" class="standings-list"></div>
+
+            <div class="result-actions">
+                <button id="viewLeaderboardButton" class="primary-button" type="button">
+                    🏆 VIEW HALL OF SHAME
+                </button>
+                <button id="playAgainButton" class="secondary-button" type="button">
+                    🎲 BACK TO LUDO LOBBY
+                </button>
+                <button id="resultDashboardButton" class="secondary-button" type="button">
+                    ← RETURN TO DASHBOARD
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/ludo.js"></script>
+
+</body>
+</html>

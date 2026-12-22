@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Lobby | Abusement Park</title>
+    <link rel="stylesheet" href="chess-lobby.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            ABUSEMENT PARK
+        </div>
+
+        <button id="backButton" class="back-button" type="button">
+            ← DASHBOARD
+        </button>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="game-icon">♟️</div>
+            <p class="small-title">STRATEGY MODE</p>
+            <h1>CHESS</h1>
+            <p class="subtitle">
+                Challenge a friend. Make your moves. Checkmate for +5,000 CP.
+            </p>
+        </section>
+
+        <div id="lobbyMessage" class="message hidden"></div>
+
+        <!-- ROOM SETUP -->
+
+        <section id="setupCard" class="setup-card">
+
+            <h2>♟️ ENTER THE GAME</h2>
+            <p>
+                Create a room or join an existing game.
+            </p>
+
+            <button id="createRoomBtn" class="primary-button" type="button">
+                CREATE ROOM
+            </button>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <div class="join-area">
+                <input
+                    type="text"
+                    id="roomCodeInput"
+                    placeholder="ENTER ROOM CODE"
+                    maxlength="6"
+                    autocomplete="off"
+                >
+
+                <button id="joinRoomBtn" class="secondary-button" type="button">
+                    JOIN ROOM
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ROOM WAITING AREA -->
+
+        <section id="roomCard" class="room-card hidden">
+
+            <div class="room-header">
+                <div>
+                    <p class="room-label">ROOM CODE</p>
+                    <strong id="roomCodeDisplay" class="room-code">------</strong>
+                </div>
+
+                <button id="copyRoomCodeBtn" class="copy-button" type="button">
+                    📋 COPY
+                </button>
+            </div>
+
+            <div class="room-status">
+                <span id="roomStatus">WAITING FOR PLAYERS...</span>
+            </div>
+
+            <div class="players-section">
+                <div class="section-heading">
+                    <h2>👥 PLAYERS</h2>
+                    <span id="playerCount">0 / 2</span>
+                </div>
+
+                <div id="playersList" class="players-list">
+                    <div class="player">
+                        <div class="player-left">
+                            <div class="player-disc white"></div>
+                            <span>WHITE — Waiting...</span>
+                        </div>
+                    </div>
+
+                    <div class="player">
+                        <div class="player-left">
+                            <div class="player-disc black"></div>
+                            <span>BLACK — Waiting...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="host-controls">
+                <button id="startGameBtn" class="primary-button" type="button" disabled>
+                    START GAME
+                </button>
+            </div>
+
+            <button id="leaveRoomBtn" class="leave-button" type="button">
+                LEAVE ROOM
+            </button>
+
+        </section>
+
+        <!-- RULES -->
+
+        <section class="rules-card">
+
+            <h2>HOW TO PLAY</h2>
+
+            <div class="rule">
+                <span>1</span>
+                <p>Two players per room. Creator plays White, joining player plays Black.</p>
+            </div>
+
+            <div class="rule">
+                <span>2</span>
+                <p>Each player gets 10 minutes on the clock.</p>
+            </div>
+
+            <div class="rule">
+                <span>3</span>
+                <p>Standard chess rules apply, including castling, en passant, and promotion.</p>
+            </div>
+
+            <div class="rule">
+                <span>4</span>
+                <p>Winner earns <strong>+5,000 Chaos Points</strong>. Loser loses <strong>500 Chaos Points</strong>.</p>
+            </div>
+
+            <div class="rule">
+                <span>5</span>
+                <p>Draws award 0 Chaos Points to both players.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/chess-lobby.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Match | Abusement Park</title>
+    <link rel="stylesheet" href="chess.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            ABUSEMENT PARK
+        </div>
+
+        <button id="headerDashboardButton" class="back-button" type="button">
+            ← DASHBOARD
+        </button>
+    </header>
+
+    <main class="game-container">
+
+        <section id="loadingCard" class="loading-card">
+            <div class="loader"></div>
+            <h2>Loading Chess...</h2>
+            <p id="loadingText">Connecting to the room.</p>
+            <button id="errorDashboardButton" class="back-button hidden" type="button">
+                ← RETURN TO DASHBOARD
+            </button>
+        </section>
+
+        <section id="gameContent" class="hidden">
+
+            <div class="game-heading">
+                <div>
+                    <p class="eyebrow">STRATEGY MODE</p>
+                    <h1>CHESS</h1>
+                </div>
+
+                <div class="room-tag">
+                    ROOM <span id="roomCodeDisplay">------</span>
+                </div>
+            </div>
+
+            <div class="game-layout">
+
+                <!-- BOARD AREA -->
+
+                <section class="board-section">
+
+                    <!-- BLACK PLAYER -->
+
+                    <div id="blackPlayerPanel" class="player-panel">
+
+                        <div class="player-info">
+                            <div class="avatar black-avatar">♟</div>
+                            <div>
+                                <span class="player-color">BLACK</span>
+                                <h3 id="blackPlayerName">Waiting...</h3>
+                            </div>
+                        </div>
+
+                        <div id="blackTimer" class="timer">
+                            10:00
+                        </div>
+
+                    </div>
+
+                    <!-- TURN STATUS -->
+
+                    <div id="turnText" class="turn-text">
+                        White to move
+                    </div>
+
+                    <!-- CHESSBOARD -->
+
+                    <div class="board-wrapper">
+                        <div id="board" class="chessboard"></div>
+                    </div>
+
+                    <!-- WHITE PLAYER -->
+
+                    <div id="whitePlayerPanel" class="player-panel">
+
+                        <div class="player-info">
+                            <div class="avatar white-avatar">♙</div>
+                            <div>
+                                <span class="player-color">WHITE</span>
+                                <h3 id="whitePlayerName">Waiting...</h3>
+                            </div>
+                        </div>
+
+                        <div id="whiteTimer" class="timer">
+                            10:00
+                        </div>
+
+                    </div>
+
+                    <div class="your-color">
+                        YOU ARE PLAYING AS
+                        <strong id="yourColor">WHITE</strong>
+                    </div>
+
+                </section>
+
+                <!-- GAME SIDEBAR -->
+
+                <aside class="game-sidebar">
+
+                    <section class="sidebar-card">
+
+                        <h2>Game Status</h2>
+
+                        <p id="gameStatus" class="game-status">
+                            Waiting for game...
+                        </p>
+
+                        <div class="stat-row">
+                            <span>Your Color</span>
+                            <strong id="playerColorLabel">WHITE</strong>
+                        </div>
+
+                        <div class="stat-row">
+                            <span>Total Moves</span>
+                            <strong id="moveCount">0</strong>
+                        </div>
+
+                        <div class="stat-row">
+                            <span>Stakes</span>
+                            <strong class="stakes-label">+5,000 / -500 CP</strong>
+                        </div>
+
+                    </section>
+
+                    <section class="sidebar-card">
+
+                        <h2>Move History</h2>
+
+                        <div id="moveHistory" class="move-history">
+                            <p class="empty-history">No moves yet.</p>
+                        </div>
+
+                    </section>
+
+                    <section class="sidebar-card action-card">
+
+                        <h2>Game Actions</h2>
+
+                        <button id="offerDrawButton" class="action-btn" type="button">
+                            OFFER DRAW
+                        </button>
+
+                        <button id="resignButton" class="action-btn danger-btn-outline" type="button">
+                            RESIGN
+                        </button>
+
+                        <button id="leaveButton" class="action-btn danger-btn-outline" type="button">
+                            LEAVE GAME
+                        </button>
+
+                        <button id="dashboardButton" class="action-btn secondary-action-btn" type="button">
+                            ← DASHBOARD
+                        </button>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- GAME RESULT -->
+
+        <section id="resultCard" class="result-card hidden">
+
+            <div id="resultIcon" class="result-icon">♔</div>
+
+            <p class="eyebrow">MATCH COMPLETED</p>
+
+            <h2 id="resultTitle">Game Over</h2>
+
+            <p id="resultMessage">
+                The match has ended.
+            </p>
+
+            <div id="resultCpBadge" class="result-cp-badge">
+                0 CP
+            </div>
+
+            <p id="resultCpNote" class="result-cp-note">
+                Updating Hall of Shame leaderboard...
+            </p>
+
+            <div id="resultDetails" class="result-details"></div>
+
+            <div class="result-actions">
+                <button
+                    id="viewLeaderboardButton"
+                    class="primary-button"
+                    type="button"
+                >
+                    🏆 VIEW HALL OF SHAME
+                </button>
+
+                <button
+                    id="playAgainButton"
+                    class="secondary-button"
+                    type="button"
+                >
+                    ♟️ BACK TO CHESS LOBBY
+                </button>
+
+                <button
+                    id="resultDashboardButton"
+                    class="secondary-button"
+                    type="button"
+                >
+                    ← RETURN TO DASHBOARD
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/chess.js"></script>
+
+</body>
+</html>
