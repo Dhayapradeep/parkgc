@@ -348,14 +348,12 @@ roomCodeInput.addEventListener("keydown", (event) => {
 
 });
 
+
 async function joinRoom() {
 
     if (!currentUser) {
-
         showMessage("Authentication is still loading. Please wait.");
-
         return;
-
     }
 
     if (busy) return;
@@ -363,17 +361,12 @@ async function joinRoom() {
     const code = roomCodeInput.value.trim().toUpperCase();
 
     if (!isValidRoomCode(code)) {
-
         showMessage("Enter a valid six-character room code.");
-
         return;
-
     }
 
     setBusy(true);
-
     hideMessage();
-
     showMessage("Checking room and joining...", "success");
 
     console.log("========== CHESS JOIN ==========");
@@ -385,81 +378,84 @@ async function joinRoom() {
 
         const roomRef = roomReference(code);
 
+        // First, retrieve the existing room from Firebase.
+        const roomSnapshot = await get(roomRef);
+
+        if (!roomSnapshot.exists()) {
+            throw new Error("Room not found. Check the code.");
+        }
+
+        const initialRoom = roomSnapshot.val();
+
+        console.log("Room fetched successfully:", initialRoom);
+
+        if (initialRoom.status !== "waiting") {
+            throw new Error("This game has already started.");
+        }
+
+        let firstTransactionAttempt = true;
+
         const result = await runTransaction(
             roomRef,
             (room) => {
 
                 console.log("Transaction received room:", room);
 
-                // Room does not exist.
-                if (!room) {
-
-                    return;
-
+                // Firebase may initially supply null because
+                // this location is not in the local cache.
+                if (room === null && firstTransactionAttempt) {
+                    room = initialRoom;
                 }
 
-                // Do not join an active game.
+                firstTransactionAttempt = false;
+
+                // If the room is actually missing, abort.
+                if (room === null) {
+                    return;
+                }
+
                 if (room.status !== "waiting") {
-
                     return;
-
                 }
 
-                // Host data must exist.
                 if (!room.host || !room.players) {
-
                     return;
-
                 }
 
                 const players = room.players;
 
-                // Reconnecting player.
+                // Existing player reconnecting.
                 if (players[currentUser.uid]) {
 
                     players[currentUser.uid].connected = true;
 
-                    room.players = players;
-
                     return room;
-
                 }
 
-                // Only two players allowed.
+                // Maximum two players.
                 if (Object.keys(players).length >= 2) {
-
                     return;
-
                 }
 
-                // Ensure a White player already exists.
+                // White player must already exist.
                 const whiteExists = Object.values(players).some(
                     player => player.color === "white"
                 );
 
                 if (!whiteExists) {
-
                     return;
-
                 }
 
                 // Add Black player.
                 room.players[currentUser.uid] = {
-
                     uid: currentUser.uid,
-
                     username: currentUsername,
-
                     color: "black",
-
                     connected: true,
-
                     joinedAt: Date.now()
-
                 };
 
                 return room;
-
             },
             { applyLocally: false }
         );
@@ -472,37 +468,27 @@ async function joinRoom() {
             const latestSnapshot = await get(roomRef);
 
             if (!latestSnapshot.exists()) {
-
                 throw new Error("Room not found. Check the code.");
-
             }
 
             const latestRoom = latestSnapshot.val();
-
             const players = latestRoom.players || {};
 
             if (latestRoom.status !== "waiting") {
-
                 throw new Error("This game has already started.");
-
             }
 
             if (players[currentUser.uid]) {
-
-                throw new Error("Unable to reconnect. Please try again.");
-
+                throw new Error("You are already in this room. Please refresh.");
             }
 
             if (Object.keys(players).length >= 2) {
-
                 throw new Error("This room is full.");
-
             }
 
             throw new Error(
-                "The room could not be joined. Check the room data and try again."
+                "Joining failed. Please check the room data and try again."
             );
-
         }
 
         currentRoomCode = code;
@@ -513,12 +499,7 @@ async function joinRoom() {
 
     } catch (error) {
 
-        console.error(
-            "JOIN ROOM ERROR:",
-            error.code,
-            error.message,
-            error
-        );
+        console.error("JOIN ROOM ERROR:", error);
 
         showMessage(
             error.message || "Unable to join the room."
@@ -531,6 +512,7 @@ async function joinRoom() {
     }
 
 }
+
 
 
 /* =====================================
