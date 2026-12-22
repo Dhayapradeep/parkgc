@@ -201,31 +201,60 @@ async function joinRoom() {
         const res = await runTransaction(
             roomRef(code),
             (room) => {
-                if (!room || room.status !== "waiting" || !room.players) return;
+    console.log("TRANSACTION CALLBACK DATA:", room);
 
-                if (room.players[currentUser.uid]) {
-                    room.players[currentUser.uid].connected = true;
-                    return room;
-                }
+    if (!room) {
+        console.log("ABORTED: Room is null");
+        return;
+    }
 
-                const existing = Object.values(room.players);
-                if (existing.length >= MAX_PLAYERS) return;
+    if (room.status !== "waiting") {
+        console.log("ABORTED: Room is not waiting:", room.status);
+        return;
+    }
 
-                const usedColors = new Set(existing.map((p) => p.color));
-                const freeSeat = COLORS.findIndex((c) => !usedColors.has(c));
-                if (freeSeat === -1) return;
+    if (!room.players) {
+        console.log("ABORTED: Players object is missing");
+        return;
+    }
 
-                room.players[currentUser.uid] = {
-                    uid: currentUser.uid,
-                    username: currentUsername,
-                    color: COLORS[freeSeat],
-                    seat: freeSeat,
-                    connected: true,
-                    joinedAt: Date.now()
-                };
+    if (room.players[currentUser.uid]) {
+        console.log("PLAYER ALREADY EXISTS");
+        room.players[currentUser.uid].connected = true;
+        return room;
+    }
 
-                return room;
-            },
+    const existing = Object.values(room.players);
+    console.log("EXISTING PLAYERS:", existing);
+
+    if (existing.length >= MAX_PLAYERS) {
+        console.log("ABORTED: Room full");
+        return;
+    }
+
+    const usedColors = new Set(existing.map((p) => p.color));
+    const freeSeat = COLORS.findIndex((c) => !usedColors.has(c));
+
+    console.log("USED COLORS:", [...usedColors]);
+    console.log("FREE SEAT:", freeSeat);
+
+    if (freeSeat === -1) {
+        console.log("ABORTED: No free color");
+        return;
+    }
+
+    room.players[currentUser.uid] = {
+        uid: currentUser.uid,
+        username: currentUsername,
+        color: COLORS[freeSeat],
+        seat: freeSeat,
+        connected: true,
+        joinedAt: Date.now()
+    };
+
+    console.log("UPDATED ROOM:", room);
+    return room;
+},
             { applyLocally: false }
         );
 
