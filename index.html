@@ -29,12 +29,38 @@
     <!-- NEW: Preview button styling -->
     <style>
     .welcome-buttons {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-    }
+    display: flex;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.welcome-buttons .invite-text,
+.welcome-buttons .or-text {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.welcome-buttons .invite-text {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: rgba(216, 173, 75, 0.65) !important;
+    font-weight: bold;
+}
+
+.welcome-buttons .or-text {
+    margin: 12px 0;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome-buttons .preview-button {
+    margin-top: 0;
+}
 
     .preview-button {
         display: inline-block;
@@ -92,15 +118,19 @@
         ENTER THE PARK
     </button>
 
+    <p class="invite-text">
+        (Members only)
+    </p>
+
+    <p class="or-text">
+        OR
+    </p>
+
     <a href="dashboard-preview.html" class="preview-button">
         ENTER AS A NPC
     </a>
 
 </div>
-
-        <p class="invite-text">
-            Members only
-        </p>
 
     </main>
 
@@ -165,7 +195,7 @@
         );
 
     </script>
-
+<script type="module" src="js/back-button.bundle.js"></script>
 </body>
 
 </html>
