@@ -24,7 +24,7 @@ import {
 ========================= */
 
 const GAME_DURATION =
-    10 * 60 * 1000;
+    7 * 60 * 1000;
 
 const CLUE_INTERVAL =
     60 * 1000;
@@ -33,13 +33,13 @@ const MAX_CLUES =
     5;
 
 const GHOST_REWARD =
-    500;
+    1000;
 
 const JOKER_REWARD =
-    500;
+    1000;
 
 const FIGHTER_REWARD =
-    500;
+    1000;
 
 
 /* =========================

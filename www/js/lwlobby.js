@@ -1135,9 +1135,23 @@ async function startGame() {
             PICK 30 COMPLETELY UNIQUE QUESTIONS
             - Fisher-Yates shuffle (unbiased)
             - Strictly deduplicate by category + letter
+            - Avoid repeating recently played (category + letter) pairs across games
+              (389 unique prompts = up to ~12 full games without repeating a prompt!)
             - Max 1 per category until every category is used once
-            - Avoid repeating same category or letter back-to-back
+            - Avoid repeating same category back-to-back
         */
+
+        const RECENT_QUESTIONS_KEY = "lastWordRecentQuestions";
+        const MAX_RECENT_HISTORY = 330;
+
+        let recentKeys = [];
+        try {
+            const saved = JSON.parse(localStorage.getItem(RECENT_QUESTIONS_KEY) || "[]");
+            if (Array.isArray(saved)) recentKeys = saved;
+        } catch {
+            recentKeys = [];
+        }
+        const recentSet = new Set(recentKeys);
 
         function fisherYatesShuffle(arr) {
             const copy = [...arr];
@@ -1148,12 +1162,16 @@ async function startGame() {
             return copy;
         }
 
+        function questionKey(q) {
+            return `${String(q.category || "").trim().toLowerCase()}|${String(q.letter || "").trim().toUpperCase()}`;
+        }
+
         const uniqueMap = new Map();
         for (const q of questions) {
             const cat = String(q.category || "").trim();
             const letter = String(q.letter || "").trim().toUpperCase();
             if (!cat || !letter) continue;
-            const key = `${cat.toLowerCase()}|${letter}`;
+            const key = questionKey(q);
             if (!uniqueMap.has(key)) {
                 uniqueMap.set(key, q);
             }
@@ -1166,8 +1184,14 @@ async function startGame() {
             byCategory.get(catKey).push(q);
         }
 
+        // Put NOT-recently-played questions first inside each category bucket
+        // so fresh prompts are always prioritized across games.
         const categoryBuckets = fisherYatesShuffle(
-            [...byCategory.values()].map((bucket) => fisherYatesShuffle(bucket))
+            [...byCategory.values()].map((bucket) => {
+                const fresh = fisherYatesShuffle(bucket.filter((q) => !recentSet.has(questionKey(q))));
+                const old = fisherYatesShuffle(bucket.filter((q) => recentSet.has(questionKey(q))));
+                return [...fresh, ...old];
+            })
         );
 
         const picked = [];
@@ -1182,7 +1206,7 @@ async function startGame() {
                 if (picked.length >= TOTAL_ROUNDS) break;
                 const q = bucket[pass];
                 if (!q) continue;
-                const key = `${q.category.trim().toLowerCase()}|${q.letter.trim().toUpperCase()}`;
+                const key = questionKey(q);
                 if (pickedKeys.has(key)) continue;
                 pickedKeys.add(key);
                 picked.push(q);
@@ -1205,6 +1229,17 @@ async function startGame() {
                     [selectedQuestions[i], selectedQuestions[swapIdx]] = [selectedQuestions[swapIdx], selectedQuestions[i]];
                 }
             }
+        }
+
+        // Save newly chosen keys so the next games avoid repeating them
+        try {
+            const updatedRecent = [
+                ...recentKeys.filter((k) => !pickedKeys.has(k)),
+                ...pickedKeys
+            ].slice(-MAX_RECENT_HISTORY);
+            localStorage.setItem(RECENT_QUESTIONS_KEY, JSON.stringify(updatedRecent));
+        } catch {
+            // Ignore storage errors (e.g. private browsing quota)
         }
 
 

@@ -814,6 +814,21 @@ main {
 
 }
 
+.preview-footer {
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 30px;
+    border-top: 1px solid rgba(216, 173, 75, 0.15);
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.preview-footer span {
+    color: #d8ad4b;
+    font-weight: bold;
+}
+
 
 
 /* =========================

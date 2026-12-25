@@ -28,7 +28,7 @@ const ROOM_PATH = "chessRooms";
 
 const MATCH_TIME = 10 * 60 * 1000;
 
-const WINNER_CP_REWARD = 5000;
+const WINNER_CP_REWARD = 2000;
 const LOSER_CP_PENALTY = 500;
 
 const INITIAL_FEN =
