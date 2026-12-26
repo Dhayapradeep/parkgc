@@ -6,6 +6,17 @@ import { initializeApp } from
 import { getDatabase } from
     "https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js";
 
+// Firebase Auth (for site-wide automatic presence tracking)
+import {
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+
+import {
+    startPresenceTracking,
+    stopPresenceTracking
+} from "./js/presence.js";
+
 
 const firebaseConfig = {
 
@@ -37,6 +48,21 @@ const app =
 // Initialize Realtime Database
 const database =
     getDatabase(app);
+
+
+// Automatically keep user's online / lastSeen presence accurate across ALL pages
+try {
+    const auth = getAuth(app);
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            startPresenceTracking(database, user.uid);
+        } else {
+            stopPresenceTracking();
+        }
+    });
+} catch {
+    // Ignore if Auth isn't active on static pages
+}
 
 
 // Export

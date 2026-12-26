@@ -13,6 +13,12 @@ import {
     database
 } from "../firebase.js";
 
+import {
+    startPresenceTracking,
+    isUserActiveNow,
+    formatLastSeen
+} from "./presence.js";
+
 
 /* =========================
    FIREBASE AUTH
@@ -99,6 +105,9 @@ if (backButton) {
    CHECK AUTH
 ========================= */
 
+let latestUsers = [];
+let statusRefreshTimer = null;
+
 onAuthStateChanged(
     auth,
     function (currentUser) {
@@ -112,6 +121,8 @@ onAuthStateChanged(
 
         }
 
+
+        startPresenceTracking(database, currentUser.uid);
 
         loadLeaderboard(
             currentUser.uid
@@ -180,7 +191,7 @@ function loadLeaderboard(
                TO ARRAY
             ========================= */
 
-            const users =
+            latestUsers =
                 Object.entries(
                     usersObject
                 )
@@ -191,26 +202,30 @@ function loadLeaderboard(
 
                         return {
 
-    uid: uid,
+                            uid: uid,
 
-    username:
-        user.username ||
-        "Unknown",
+                            username:
+                                user.username ||
+                                "Unknown",
 
-    badge:
-        user.badge ||
-        "NEWBIE",
+                            badge:
+                                user.badge ||
+                                "NEWBIE",
 
-    profilePicture:
-        user.profilePicture ||
-        null,
+                            profilePicture:
+                                user.profilePicture ||
+                                null,
 
-    chaosPoints:
-        Number(
-            user.chaosPoints
-        ) || 0
+                            chaosPoints:
+                                Number(
+                                    user.chaosPoints
+                                ) || 0,
 
-};
+                            online: user.online === true,
+
+                            lastSeen: Number(user.lastSeen) || 0
+
+                        };
 
                     }
                 );
@@ -220,7 +235,7 @@ function loadLeaderboard(
                SORT BY CHAOS POINTS
             ========================= */
 
-            users.sort(
+            latestUsers.sort(
                 function (
                     a,
                     b
@@ -233,6 +248,27 @@ function loadLeaderboard(
 
                 }
             );
+
+            renderLeaderboardRows(currentUserId);
+
+            if (!statusRefreshTimer) {
+                statusRefreshTimer = setInterval(() => {
+                    renderLeaderboardRows(currentUserId);
+                }, 30000);
+            }
+
+        }
+    );
+
+}
+
+function renderLeaderboardRows(currentUserId) {
+
+            if (!leaderboardList) return;
+
+            leaderboardList.innerHTML = "";
+
+            const users = latestUsers;
 
 
             /* =========================
@@ -408,6 +444,11 @@ function loadLeaderboard(
    CREATE CONTENT
 ========================= */
 
+const activeNow = isUserActiveNow(user);
+const activityLabel = activeNow
+    ? "ACTIVE"
+    : formatLastSeen(user.lastSeen);
+
 item.innerHTML =
     `
     <div class="rank-number">
@@ -429,7 +470,7 @@ item.innerHTML =
 
         <div class="player-name">
 
-            ${user.username}
+            ${escapeHTML(user.username)}
 
             ${
                 user.uid ===
@@ -449,6 +490,12 @@ item.innerHTML =
                 user.badge
             )}
 
+        </div>
+
+
+        <div class="player-activity ${activeNow ? "is-active" : "is-inactive"}">
+            <span class="activity-dot"></span>
+            ${escapeHTML(activityLabel)}
         </div>
 
     </div>
@@ -542,9 +589,15 @@ else if (playerAvatar) {
                 }
             );
 
-        }
-    );
+}
 
+function escapeHTML(value) {
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 }
 
 

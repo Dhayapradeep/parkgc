@@ -226,7 +226,19 @@ header {
     width: 100%;
     max-width: 620px;
     margin: 0 auto;
+    display: flex;
+    flex-direction: column;
 }
+
+.board-section #blackPlayerPanel { order: 1; }
+.board-section #turnText         { order: 2; }
+.board-section .board-wrapper    { order: 3; }
+.board-section #whitePlayerPanel { order: 4; }
+.board-section .your-color       { order: 5; }
+
+/* When playing as Black, flip player panels so YOUR timer is always on the bottom */
+.board-section.flipped-perspective #whitePlayerPanel { order: 1; }
+.board-section.flipped-perspective #blackPlayerPanel { order: 4; }
 
 /* =========================================================
    PLAYER PANELS
