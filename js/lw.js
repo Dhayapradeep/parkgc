@@ -1014,7 +1014,57 @@ const CATEGORY_STRICT_PATTERNS = {
     "vehicles": /\b(vehicle|aircraft|airplane|watercraft|vessel|ship|boat|automobile|truck|bus|train|locomotive|motorcycle|bicycle|scooter|helicopter|submarine|spacecraft|rocket|wheeled|motorized transport|conveyance)\b/i,
     "household items": /\b(household|kitchen utensil|home appliance|piece of furniture|cleaning tool|tableware|cookware|bedding|domestic|fixture|container used|utensil|lamp|furniture|cutlery)\b/i,
     "objects": /\b(object|tool|device|instrument|implement|container|furniture|artifact|machine|hardware|apparatus|utensil|weapon|equipment|physical object)\b/i,
-    "wearables": /\b(clothing|garment|apparel|footwear|headgear|headwear|accessory|jewelry|jewellery|worn on|outerwear|underwear|shoe|boot|hat|shirt|trousers|dress|jacket|coat|watch)\b/i
+    "wearables": /\b(clothing|garment|apparel|footwear|headgear|headwear|accessory|jewelry|jewellery|worn on|outerwear|underwear|shoe|boot|hat|shirt|trousers|dress|jacket|coat|watch)\b/i,
+    "musical instruments": /\b(musical instrument|string instrument|woodwind|brass instrument|percussion instrument|keyboard instrument|wind instrument|instrument played|plucked|bowed)\b/i,
+    "superheroes": /\b(superhero|superheroine|marvel comics|dc comics|avengers|justice league|x-men|comic book character|fictional superhero)\b/i,
+    "anime": /\b(anime|manga|japanese animated|japanese television series|shōnen|shonen|seinen|studio ghibli|animated film|light novel)\b/i,
+    "drinks": /\b(drink|beverage|liquid|cocktail|mocktail|juice|tea|coffee|soft drink|soda|milkshake|smoothie|brewed|fermented|refreshment|alcoholic)\b/i,
+    "desserts": /\b(dessert|sweet|pastry|cake|pie|tart|pudding|ice cream|confection|custard|cookie|mousse|candy|sweet dish|baked good|frozen dessert)\b/i,
+    "birds": /\b(bird|avian|species of bird|passerine|raptor|waterfowl|seabird|songbird|flightless bird|owl|eagle|duck|parrot|penguin|flamingo)\b/i,
+    "trees": /\b(tree|deciduous|evergreen|conifer|species of tree|hardwood|palm tree|flowering tree|genus of trees|woody plant|forest tree)\b/i,
+    "board games": /\b(board game|tabletop game|strategy game|dice game|tile-based|abstract strategy|party game|family game|classic game)\b/i,
+    "school subjects": /\b(academic discipline|branch of|study of|field of study|subject|science of|mathematics|social science|humanities|language|curriculum)\b/i,
+    "body parts": /\b(anatomical|anatomy|body part|organ|limb|bone|joint|muscle|tissue|part of the body|human body|skeletal|sensory)\b/i,
+    "colors": /\b(color|colour|shade of|hue|tint|pigment|visible spectrum|primary color|secondary color|web color|color between)\b/i,
+    "books": /\b(novel|book|novella|written by|authored by|literary work|fantasy series|memoir|biography|poem|epic|children's book|bestseller)\b/i,
+    "capitals": /\b(capital and largest city|capital of|capital city|administrative capital|seat of government|national capital)\b/i,
+    "rivers": /\b(river|major river|longest river|tributary|flows through|waterway|drainage basin|estuary)\b/i,
+    "mountains": /\b(mountain|mountain range|highest peak|volcano|stratovolcano|summit|elevation|peak in|massif|mount\s)\b/i,
+    "spices and herbs": /\b(spice|herb|culinary herb|seasoning|flavoring|flavouring|aromatic|condiment|dried seed|bark|rhizome|pepper)\b/i,
+    "apps and websites": /\b(app|application|mobile app|website|web platform|social media|software|messaging service|streaming service|online platform|search engine|browser|marketplace|e-commerce)\b/i,
+    "programming languages": /\b(programming language|scripting language|markup language|query language|stylesheet language|compiled language|interpreted language|general-purpose programming|object-oriented|functional programming)\b/i,
+    "tech companies": /\b(technology company|software company|semiconductor|electronics company|multinational technology|internet company|hardware|telecommunications|cloud computing|computer company)\b/i,
+    "furniture": /\b(furniture|piece of furniture|seating|chair|table|bed|cabinet|sofa|desk|storage|wardrobe|stool|bench|upholstered)\b/i,
+    "kitchen items": /\b(kitchen|cookware|bakeware|utensil|cutlery|appliance|tableware|cooking|food preparation|kettle|pan|pot|knife|spoon|bowl|blender)\b/i,
+    "tools": /\b(tool|hand tool|power tool|cutting tool|carpentry|blacksmithing|gardening tool|measuring|fastener|wrench|hammer|saw|drill|pliers)\b/i,
+    "sports teams": /\b(football club|soccer club|basketball team|cricket team|franchise|baseball team|professional club|sports club|athletic club|premier league|nba|ipl|nfl|la liga)\b/i,
+    "cricketers": /\b(cricketer|cricket player|former cricketer|indian cricketer|australian cricketer|english cricketer|batsman|bowler|all-rounder|wicket-keeper)\b/i,
+    "footballers": /\b(footballer|soccer player|association football|forward|midfielder|defender|goalkeeper|striker|winger)\b/i,
+    "singers": /\b(singer|vocalist|songwriter|musician|rapper|recording artist|composer|pop star|playback singer|band)\b/i,
+    "festivals": /\b(festival|holiday|celebration|religious festival|cultural festival|observance|feast day|new year|harvest festival)\b/i,
+    "weather": /\b(weather|meteorolog|atmospheric|storm|precipitation|wind|cloud|cyclone|hurricane|tornado|rain|snow|fog|frost|climate)\b/i,
+    "planets and space": /\b(planet|dwarf planet|moon of|natural satellite|galaxy|star|nebula|asteroid|comet|constellation|astronomical|celestial|black hole|solar system|exoplanet|quasar|pulsar)\b/i,
+    "chemical elements": /\b(chemical element|atomic number|periodic table|noble gas|alkali metal|transition metal|halogen|metalloid|lanthanide|actinide|nonmetal|metal with)\b/i,
+    "dinosaurs": /\b(dinosaur|theropod|sauropod|ceratopsian|ornithischian|extinct genus|mesozoic|jurassic|cretaceous|pterosaur|triassic|fossil)\b/i,
+    "insects": /\b(insect|species of|beetle|butterfly|moth|ant|bee|wasp|fly|mosquito|grasshopper|cricket|cockroach|dragonfly|termite|bug|arthropod)\b/i,
+    "gemstones": /\b(gemstone|mineral|precious stone|semi-precious|crystal|variety of quartz|variety of corundum|variety of beryl|organic gem|diamond|ruby|emerald|sapphire|pearl)\b/i,
+    "currencies": /\b(currency|official currency|monetary unit|legal tender|banknote|iso 4217|coin|currency of)\b/i,
+    "snacks": /\b(snack|finger food|savory snack|sweet snack|crisps|chips|cracker|biscuit|cookie|popcorn|candy|nut|fried snack|confection)\b/i,
+    "fast food": /\b(fast food|sandwich|burger|pizza|taco|burrito|fried|wrap|kebab|nuggets|fries|hot dog|street food|takeaway|dish)\b/i,
+    "breakfast foods": /\b(breakfast|morning meal|cereal|pastry|pancake|waffle|bread|egg|porridge|flatbread|south indian|dish|baked)\b/i,
+    "accessories": /\b(accessory|fashion accessory|jewelry|jewellery|worn on|handbag|bag|wallet|watch|glasses|belt|scarf|hat|tie|ring|necklace|bracelet)\b/i,
+    "shoes and footwear": /\b(footwear|shoe|boot|sandal|slipper|sneaker|athletic shoe|heel|loafer|clog|trainer|worn on the foot)\b/i,
+    "modes of transport": /\b(vehicle|transport|transportation|aircraft|watercraft|vessel|rail|train|bus|car|ship|boat|bicycle|motorcycle|rocket|helicopter|transit)\b/i,
+    "toys": /\b(toy|plaything|doll|game|action figure|construction toy|building block|board game|puzzle|spinning|children's toy)\b/i,
+    "hobbies": /\b(hobby|pastime|recreational|craft|activity|sport|art form|leisure|practice of|collecting|gardening|cooking|baking|drawing|painting|writing)\b/i,
+    "emotions": /\b(emotion|feeling|mood|emotional state|mental state|state of mind|affect|sentiment)\b/i,
+    "villains": /\b(villain|supervillain|antagonist|fictional character|nemesis|evil|arch-enemy|dark lord|monster)\b/i,
+    "places in a city": /\b(building|facility|institution|place|public|store|shop|venue|establishment|center|centre|structure|park|market|station)\b/i,
+    "office supplies": /\b(stationery|office supply|office equipment|writing implement|paper|fastener|binder|folder|desk|cutting tool|adhesive|stapler|clip|pen|pencil)\b/i,
+    "candy and chocolates": /\b(candy|chocolate|confection|confectionery|sweet|bar|brand of chocolate|sugar|gummy|lollipop|caramel|chewing gum|snack)\b/i,
+    "cheese types": /\b(cheese|dairy|soft cheese|hard cheese|blue cheese|semi-soft|semi-hard|fresh cheese|aged cheese|milk|curd)\b/i,
+    "farm animals": /\b(livestock|domesticated|farm|mammal|poultry|bird|bovine|equine|porcine|ovine|caprine|breed of|animal)\b/i,
+    "indian foods": /\b(indian|dish|cuisine|bread|curry|flatbread|snack|sweet|dessert|street food|south indian|north indian|lentil|rice|fried|pastry|stew)\b/i
 };
 
 const BLOCKED_GENERIC_ANSWERS = new Set([
@@ -1034,8 +1084,150 @@ const BLOCKED_GENERIC_ANSWERS = new Set([
 const DICTIONARY_PREFERRED_CATEGORIES = new Set([
     "animals", "sea creatures", "fruits", "vegetables", "food",
     "flowers", "professions", "sports", "vehicles", "household items",
-    "objects", "wearables", "languages"
+    "objects", "wearables", "languages", "musical instruments", "drinks",
+    "desserts", "birds", "trees", "body parts", "colors", "furniture",
+    "kitchen items", "tools", "weather", "insects", "gemstones",
+    "currencies", "snacks", "accessories", "shoes and footwear",
+    "modes of transport", "toys", "hobbies", "emotions", "places in a city",
+    "office supplies", "farm animals", "spices and herbs", "chemical elements"
 ]);
+
+const PROTECTED_S_ENDINGS = new Set([
+    "bus", "gas", "glass", "grass", "chess", "tennis", "paris", "mars",
+    "venus", "iris", "lotus", "cactus", "octopus", "platypus", "albatross",
+    "walrus", "hippopotamus", "cosmos", "chaos", "atlas", "texas", "canvas",
+    "compass", "dress", "mattress", "hummus", "lapis", "ibis", "oasis",
+    "cypress", "moss", "bass", "swiss", "loss", "boss", "cross", "class",
+    "brass", "pass", "kiss", "miss", "mess", "less", "princess", "express",
+    "fitness", "happiness", "witness", "bonus", "focus", "virus", "radius",
+    "genius", "circus", "campus", "chorus", "citrus", "asparagus", "hibiscus",
+    "eucalyptus", "pegasus", "zeus", "aries", "pisces", "aquarius",
+    "shorts", "pants", "scissors", "glasses", "sunglasses", "headphones",
+    "binoculars", "jeans", "trousers", "pajamas", "leggings", "tights",
+    "earrings", "cufflinks", "bagpipes", "billiards", "darts", "aerobics",
+    "athletics", "gymnastics", "physics", "mathematics", "economics",
+    "ethics", "civics", "statistics", "electronics", "news", "series",
+    "species", "lens", "walrus", "rhinos"
+]);
+
+function getCanonicalStem(value) {
+    let s = normalizeAnswerText(value).replace(/[-\s]+/g, "");
+    if (!s || s.length <= 2) return s;
+
+    // Strip any bogus repeated plural endings iteratively (e.g., kiwises -> kiwis -> kiwi, kiwiss -> kiwi)
+    for (let pass = 0; pass < 3; pass++) {
+        if (s.length <= 3 || PROTECTED_S_ENDINGS.has(s)) break;
+
+        if (s.endsWith("ies") && s.length > 4 && !/[aeiou]ies$/.test(s)) {
+            s = s.slice(0, -3) + "y";
+            continue;
+        }
+        if (s.endsWith("sses") && s.length > 5) {
+            s = s.slice(0, -2);
+            continue;
+        }
+        if (/(ches|shes|xes|zes)$/.test(s) && s.length > 5) {
+            s = s.slice(0, -2);
+            continue;
+        }
+        if (s.endsWith("ses") && s.length > 4) {
+            const minusEs = s.slice(0, -2);
+            if (PROTECTED_S_ENDINGS.has(minusEs) || minusEs.endsWith("ss")) {
+                s = minusEs;
+            } else if (s.length > 5) {
+                // Blocks fake "-ses" plurals like "kiwises" -> "kiwi", "catses" -> "cat", "mangoses" -> "mango"
+                s = s.slice(0, -3);
+            } else {
+                s = s.slice(0, -1);
+            }
+            continue;
+        }
+        if (s.endsWith("oes") && s.length > 4) {
+            s = s.slice(0, -2);
+            continue;
+        }
+        if (s.endsWith("ss") && s.length > 3 && !PROTECTED_S_ENDINGS.has(s)) {
+            // Blocks "kiwiss" -> "kiwi" while preserving "glass", "dress", "chess", etc.
+            s = s.slice(0, -1);
+            continue;
+        }
+        if (s.endsWith("s") && s.length > 3 && !/(ss|us|is|os)$/.test(s)) {
+            s = s.slice(0, -1);
+            continue;
+        }
+        break;
+    }
+
+    return s;
+}
+
+function isSameWordDuplicate(candidate, existingWord) {
+    const a = normalizeAnswerText(candidate).replace(/[-\s]+/g, "");
+    const b = normalizeAnswerText(existingWord).replace(/[-\s]+/g, "");
+    if (!a || !b) return false;
+    if (a === b) return true;
+
+    const stemA = getCanonicalStem(a);
+    const stemB = getCanonicalStem(b);
+    if (stemA && stemB && stemA === stemB) return true;
+
+    // Direct fake-plural suffix check: catches kiwi / kiwis / kiwises / kiwiss / kiwies / kiwiseses
+    const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
+    if (shorter.length >= 3 && longer.startsWith(shorter)) {
+        const tail = longer.slice(shorter.length);
+        if (/^(?:s+|e?s+|(?:e?s){1,3})$/.test(tail)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function findDuplicateInRound(roundAnswers, candidateAnswer, candidateKey) {
+    if (!roundAnswers || typeof roundAnswers !== "object") return null;
+
+    if (roundAnswers[candidateKey] || roundAnswers[candidateAnswer]) {
+        return roundAnswers[candidateKey] || roundAnswers[candidateAnswer];
+    }
+
+    const candidateStem = getCanonicalStem(candidateAnswer);
+
+    for (const [key, entry] of Object.entries(roundAnswers)) {
+        if (!entry) continue;
+        const usedWord = typeof entry === "object" ? (entry.word || key) : key;
+        const usedStem = typeof entry === "object" && entry.stem ? entry.stem : getCanonicalStem(usedWord);
+
+        if (candidateStem && usedStem && candidateStem === usedStem) {
+            return entry;
+        }
+
+        if (isSameWordDuplicate(candidateAnswer, usedWord) || isSameWordDuplicate(candidateAnswer, key)) {
+            return entry;
+        }
+    }
+
+    return null;
+}
+
+function hasFakePluralSuffix(answer, bankAnswers) {
+    const ansNoSep = normalizeAnswerText(answer).replace(/[-\s]+/g, "");
+    if (!ansNoSep || ansNoSep.length < 4) return false;
+
+    for (const item of bankAnswers || []) {
+        const bankNoSep = normalizeAnswerText(item).replace(/[-\s]+/g, "");
+        if (!bankNoSep || ansNoSep === bankNoSep) continue;
+
+        if (ansNoSep.startsWith(bankNoSep)) {
+            const tail = ansNoSep.slice(bankNoSep.length);
+            // Reject fake double-plurals like "kiwises", "appleses", "kiwiss", "kiwies"
+            if (/^(?:ses|s{2,}|(?:es){2,}|(?:e?s){2,})$/.test(tail)) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
 
 function stripDisambiguation(title) {
     return normalizeAnswerText(String(title || "").replace(/\s*\([^)]*\)\s*/g, " "));
@@ -1081,22 +1273,46 @@ function getWordVariants(word) {
     return variants;
 }
 
+function getBankAllowedForms(bankWord) {
+    const clean = normalizeAnswerText(bankWord);
+    const noSep = clean.replace(/[-\s]+/g, "");
+    const forms = new Set([clean, noSep, clean.replace(/[-\s]+/g, " "), clean.replace(/[-\s]+/g, "-")]);
+
+    // Only allow ONE legitimate singular/plural form of the bank word
+    // (never allow kiwi -> kiwis -> kiwises!).
+    if (noSep.length > 2) {
+        if (noSep.endsWith("y") && !/[aeiou]y$/.test(noSep)) {
+            forms.add(noSep.slice(0, -1) + "ies");
+        } else if (/(s|x|z|ch|sh|o)$/.test(noSep) && !noSep.endsWith("ss")) {
+            forms.add(noSep + "es");
+            if (noSep.endsWith("o")) forms.add(noSep + "s");
+        } else if (noSep.endsWith("ss")) {
+            forms.add(noSep + "es");
+        } else if (!noSep.endsWith("s")) {
+            forms.add(noSep + "s");
+        }
+
+        // If bank entry itself is plural, allow its singular too
+        if (noSep.endsWith("ies") && noSep.length > 4) {
+            forms.add(noSep.slice(0, -3) + "y");
+        } else if (/(ches|shes|xes|zes|sses|oes)$/.test(noSep) && noSep.length > 4) {
+            forms.add(noSep.slice(0, -2));
+        } else if (noSep.endsWith("s") && noSep.length > 3 && !/(ss|us|is|os)$/.test(noSep)) {
+            forms.add(noSep.slice(0, -1));
+        }
+    }
+
+    return forms;
+}
+
 function isBankMatch(answer, bankAnswers) {
-    const playerVariants = getWordVariants(answer);
-    const playerNoSep = normalizeAnswerText(answer).replace(/[-\s]+/g, "");
+    const playerClean = normalizeAnswerText(answer);
+    const playerNoSep = playerClean.replace(/[-\s]+/g, "");
 
     for (const item of bankAnswers || []) {
-        const bankNorm = normalizeAnswerText(item);
-        if (!bankNorm) continue;
-
-        if (playerVariants.has(bankNorm)) return true;
-
-        const bankNoSep = bankNorm.replace(/[-\s]+/g, "");
-        if (bankNoSep && bankNoSep === playerNoSep) return true;
-
-        const bankVariants = getWordVariants(bankNorm);
-        for (const v of playerVariants) {
-            if (bankVariants.has(v)) return true;
+        const allowed = getBankAllowedForms(item);
+        if (allowed.has(playerClean) || allowed.has(playerNoSep)) {
+            return true;
         }
     }
 
@@ -1153,14 +1369,18 @@ async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 3500) {
     }
 }
 
+const WIKIPEDIA_ONLY_CATEGORIES = new Set([
+    "hollywood movies", "tv shows", "video games", "disney characters",
+    "cartoon characters", "actors", "famous people", "historical figures",
+    "brands", "car brands", "food brands", "countries", "cities",
+    "superheroes", "anime", "books", "capitals", "rivers", "mountains",
+    "apps and websites", "tech companies", "sports teams", "cricketers",
+    "footballers", "singers", "festivals", "villains", "candy and chocolates",
+    "programming languages", "indian foods", "board games"
+]);
+
 async function checkDictionaryFallback(answer, categoryKey) {
-    if (categoryKey === "hollywood movies" || categoryKey === "tv shows" ||
-        categoryKey === "video games" || categoryKey === "disney characters" ||
-        categoryKey === "cartoon characters" || categoryKey === "actors" ||
-        categoryKey === "famous people" || categoryKey === "historical figures" ||
-        categoryKey === "brands" || categoryKey === "car brands" ||
-        categoryKey === "food brands" || categoryKey === "countries" ||
-        categoryKey === "cities") {
+    if (WIKIPEDIA_ONLY_CATEGORIES.has(categoryKey)) {
         return { matched: false, networkOk: true };
     }
 
@@ -1468,19 +1688,31 @@ async function submitAnswer() {
 
 
     /*
-       CHECK IF ALREADY USED BEFORE HITTING API
+       CHECK IF ALREADY USED (INCLUDING PLURAL / FAKE -S / -SES / -ES VARIANTS)
+       e.g. kiwi, kiwis, kiwises, kiwiss all count as the SAME word!
     */
 
     const existingRoundAnswers =
         currentRoom.usedAnswers?.[roundIndex] || {};
 
     if (
-        existingRoundAnswers[answerKey] ||
-        existingRoundAnswers[answer]
+        findDuplicateInRound(existingRoundAnswers, answer, answerKey)
     ) {
 
         answerStatus.textContent =
             "WORD ALREADY USED. TRY ANOTHER.";
+
+        return;
+
+    }
+
+
+    if (
+        hasFakePluralSuffix(answer, question.answers || [])
+    ) {
+
+        answerStatus.textContent =
+            "INVALID WORD VARIATION. TRY ANOTHER.";
 
         return;
 
@@ -1635,16 +1867,11 @@ async function submitAnswer() {
 
 
                     /*
-                       ANSWER ALREADY USED
+                       ANSWER ALREADY USED (STRICT PLURAL / FAKE -S CHECK)
                     */
 
                     if (
-                        roundAnswers[
-                            answerKey
-                        ] ||
-                        roundAnswers[
-                            answer
-                        ]
+                        findDuplicateInRound(roundAnswers, answer, answerKey)
                     ) {
 
                         return room;
@@ -1730,6 +1957,8 @@ async function submitAnswer() {
                             "Player",
 
                         word: answer,
+
+                        stem: getCanonicalStem(answer),
 
                         timestamp:
                             now
@@ -1830,16 +2059,11 @@ async function submitAnswer() {
 
 
             const used =
-                updatedRoom.usedAnswers?.[
-                    roundIndex
-                ]?.[
+                findDuplicateInRound(
+                    updatedRoom.usedAnswers?.[roundIndex] || {},
+                    answer,
                     answerKey
-                ] ||
-                updatedRoom.usedAnswers?.[
-                    roundIndex
-                ]?.[
-                    answer
-                ];
+                );
 
 
             if (used) {

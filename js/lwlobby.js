@@ -1142,7 +1142,7 @@ async function startGame() {
         */
 
         const RECENT_QUESTIONS_KEY = "lastWordRecentQuestions";
-        const MAX_RECENT_HISTORY = 330;
+        const MAX_RECENT_HISTORY = 1080;
 
         let recentKeys = [];
         try {

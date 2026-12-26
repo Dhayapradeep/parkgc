@@ -1,5 +1,112 @@
 export const questions = [
     {
+        "category": "Accessories",
+        "letter": "A",
+        "answers": [
+            "anklet"
+        ]
+    },
+    {
+        "category": "Accessories",
+        "letter": "B",
+        "answers": [
+            "backpack",
+            "belt",
+            "bowtie",
+            "bracelet",
+            "brooch"
+        ]
+    },
+    {
+        "category": "Accessories",
+        "letter": "C",
+        "answers": [
+            "cap",
+            "chain",
+            "clutch",
+            "cufflinks"
+        ]
+    },
+    {
+        "category": "Accessories",
+        "letter": "E",
+        "answers": [
+            "earrings"
+        ]
+    },
+    {
+        "category": "Accessories",
+        "letter": "G",
+        "answers": [
+            "glasses",
+            "gloves"
+        ]
+    },
+    {
+        "category": "Accessories",
+        "letter": "H",
+        "answers": [
+            "hairband",
+            "handbag",
+            "hat",
+            "headband"
+        ]
+    },
+    {
+        "category": "Accessories",
+        "letter": "L",
+        "answers": [
+            "locket"
+        ]
+    },
+    {
+        "category": "Accessories",
+        "letter": "N",
+        "answers": [
+            "necklace"
+        ]
+    },
+    {
+        "category": "Accessories",
+        "letter": "P",
+        "answers": [
+            "purse"
+        ]
+    },
+    {
+        "category": "Accessories",
+        "letter": "R",
+        "answers": [
+            "ring"
+        ]
+    },
+    {
+        "category": "Accessories",
+        "letter": "S",
+        "answers": [
+            "scarf",
+            "shawl",
+            "sunglasses"
+        ]
+    },
+    {
+        "category": "Accessories",
+        "letter": "T",
+        "answers": [
+            "tiara",
+            "tie"
+        ]
+    },
+    {
+        "category": "Accessories",
+        "letter": "W",
+        "answers": [
+            "wallet",
+            "watch",
+            "wristband"
+        ]
+    },
+    {
         "category": "Actors",
         "letter": "A",
         "answers": [
@@ -743,6 +850,925 @@ export const questions = [
         ]
     },
     {
+        "category": "Anime",
+        "letter": "A",
+        "answers": [
+            "akira",
+            "assassination classroom",
+            "attack on titan"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "B",
+        "answers": [
+            "black clover",
+            "bleach",
+            "blue lock",
+            "boruto"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "C",
+        "answers": [
+            "chainsaw man",
+            "code geass",
+            "cowboy bebop"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "D",
+        "answers": [
+            "death note",
+            "demon slayer",
+            "dr stone",
+            "dragon ball",
+            "dragon ball z"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "F",
+        "answers": [
+            "fairy tail",
+            "fire force",
+            "fullmetal alchemist"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "G",
+        "answers": [
+            "gintama"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "H",
+        "answers": [
+            "haikyuu",
+            "hunter x hunter"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "J",
+        "answers": [
+            "jojo",
+            "jujutsu kaisen"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "M",
+        "answers": [
+            "mob psycho",
+            "my hero academia"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "N",
+        "answers": [
+            "naruto",
+            "neon genesis evangelion"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "O",
+        "answers": [
+            "one piece",
+            "one punch man",
+            "overlord"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "P",
+        "answers": [
+            "parasyte",
+            "psycho-pass"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "S",
+        "answers": [
+            "sailor moon",
+            "solo leveling",
+            "spy x family",
+            "steins gate",
+            "sword art online"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "T",
+        "answers": [
+            "tokyo ghoul",
+            "tokyo revengers",
+            "trigun"
+        ]
+    },
+    {
+        "category": "Anime",
+        "letter": "V",
+        "answers": [
+            "vinland saga"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "A",
+        "answers": [
+            "airbnb",
+            "amazon",
+            "apple music"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "B",
+        "answers": [
+            "bing"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "C",
+        "answers": [
+            "canva",
+            "chatgpt",
+            "chrome"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "D",
+        "answers": [
+            "discord",
+            "dropbox",
+            "duolingo"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "E",
+        "answers": [
+            "ebay",
+            "etsy"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "F",
+        "answers": [
+            "facebook",
+            "figma",
+            "flipkart"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "G",
+        "answers": [
+            "github",
+            "gmail",
+            "google",
+            "google maps"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "I",
+        "answers": [
+            "imdb",
+            "indeed",
+            "instagram"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "L",
+        "answers": [
+            "linkedin"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "M",
+        "answers": [
+            "maps",
+            "medium",
+            "messenger"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "N",
+        "answers": [
+            "netflix",
+            "notion"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "P",
+        "answers": [
+            "paypal",
+            "pinterest",
+            "prime video"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "Q",
+        "answers": [
+            "quora"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "R",
+        "answers": [
+            "reddit",
+            "roblox"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "S",
+        "answers": [
+            "shazam",
+            "shopify",
+            "signal",
+            "skype",
+            "slack",
+            "snapchat",
+            "spotify",
+            "steam",
+            "swiggy"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "T",
+        "answers": [
+            "telegram",
+            "tiktok",
+            "trello",
+            "tumblr",
+            "twitch",
+            "twitter"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "U",
+        "answers": [
+            "uber"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "V",
+        "answers": [
+            "vimeo"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "W",
+        "answers": [
+            "whatsapp",
+            "wikipedia"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "X",
+        "answers": [
+            "x"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "Y",
+        "answers": [
+            "yahoo",
+            "youtube"
+        ]
+    },
+    {
+        "category": "Apps and Websites",
+        "letter": "Z",
+        "answers": [
+            "zomato",
+            "zoom"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "A",
+        "answers": [
+            "albatross"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "B",
+        "answers": [
+            "blue jay",
+            "budgie"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "C",
+        "answers": [
+            "canary",
+            "cardinal",
+            "cockatoo",
+            "condor",
+            "crane",
+            "crow",
+            "cuckoo"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "D",
+        "answers": [
+            "dove",
+            "duck"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "E",
+        "answers": [
+            "eagle",
+            "egret",
+            "emu"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "F",
+        "answers": [
+            "falcon",
+            "finch",
+            "flamingo"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "G",
+        "answers": [
+            "goldfinch",
+            "goose",
+            "gull"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "H",
+        "answers": [
+            "hawk",
+            "heron",
+            "hornbill",
+            "hummingbird"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "K",
+        "answers": [
+            "kingfisher",
+            "kiwi",
+            "kookaburra"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "M",
+        "answers": [
+            "macaw",
+            "magpie",
+            "mockingbird",
+            "myna"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "N",
+        "answers": [
+            "nightingale"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "O",
+        "answers": [
+            "oriole",
+            "ostrich",
+            "owl"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "P",
+        "answers": [
+            "parakeet",
+            "parrot",
+            "partridge",
+            "peacock",
+            "pelican",
+            "penguin",
+            "pheasant",
+            "pigeon",
+            "puffin"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "Q",
+        "answers": [
+            "quail"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "R",
+        "answers": [
+            "raven",
+            "robin",
+            "rooster"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "S",
+        "answers": [
+            "seagull",
+            "sparrow",
+            "starling",
+            "stork",
+            "swallow",
+            "swan"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "T",
+        "answers": [
+            "toucan",
+            "turkey"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "V",
+        "answers": [
+            "vulture"
+        ]
+    },
+    {
+        "category": "Birds",
+        "letter": "W",
+        "answers": [
+            "woodpecker",
+            "wren"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "B",
+        "answers": [
+            "backgammon",
+            "battleship",
+            "blokus"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "C",
+        "answers": [
+            "carrom",
+            "catan",
+            "checkers",
+            "chess",
+            "clue",
+            "cluedo",
+            "connect four"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "D",
+        "answers": [
+            "dominoes"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "G",
+        "answers": [
+            "go",
+            "guess who"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "J",
+        "answers": [
+            "jenga"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "L",
+        "answers": [
+            "life",
+            "ludo"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "M",
+        "answers": [
+            "mahjong",
+            "mancala",
+            "monopoly"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "O",
+        "answers": [
+            "operation",
+            "othello"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "P",
+        "answers": [
+            "pictionary"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "R",
+        "answers": [
+            "risk",
+            "rummikub"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "S",
+        "answers": [
+            "scrabble",
+            "snakes and ladders",
+            "sorry"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "T",
+        "answers": [
+            "taboo",
+            "trivial pursuit"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "U",
+        "answers": [
+            "uno"
+        ]
+    },
+    {
+        "category": "Board Games",
+        "letter": "Y",
+        "answers": [
+            "yahtzee"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "A",
+        "answers": [
+            "ankle",
+            "arm",
+            "armpit"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "B",
+        "answers": [
+            "back",
+            "belly",
+            "brain"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "C",
+        "answers": [
+            "calf",
+            "cheek",
+            "chest",
+            "chin",
+            "collarbone"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "E",
+        "answers": [
+            "ear",
+            "elbow",
+            "eye",
+            "eyebrow",
+            "eyelash",
+            "eyelid"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "F",
+        "answers": [
+            "face",
+            "finger",
+            "fingernail",
+            "foot",
+            "forearm",
+            "forehead"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "H",
+        "answers": [
+            "hair",
+            "hand",
+            "head",
+            "heart",
+            "heel",
+            "hip"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "J",
+        "answers": [
+            "jaw"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "K",
+        "answers": [
+            "kidney",
+            "knee",
+            "knuckle"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "L",
+        "answers": [
+            "leg",
+            "lip",
+            "liver",
+            "lung"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "M",
+        "answers": [
+            "mouth",
+            "muscle"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "N",
+        "answers": [
+            "nail",
+            "neck",
+            "nose",
+            "nostril"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "P",
+        "answers": [
+            "palm"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "R",
+        "answers": [
+            "rib"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "S",
+        "answers": [
+            "shin",
+            "shoulder",
+            "skin",
+            "skull",
+            "spine",
+            "stomach"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "T",
+        "answers": [
+            "thigh",
+            "throat",
+            "thumb",
+            "toe",
+            "tongue",
+            "tooth"
+        ]
+    },
+    {
+        "category": "Body Parts",
+        "letter": "W",
+        "answers": [
+            "waist",
+            "wrist"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "A",
+        "answers": [
+            "alchemist",
+            "alice in wonderland",
+            "animal farm"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "B",
+        "answers": [
+            "brave new world"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "C",
+        "answers": [
+            "catch-22",
+            "charlottes web",
+            "chronicles of narnia"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "D",
+        "answers": [
+            "da vinci code",
+            "dracula",
+            "dune"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "E",
+        "answers": [
+            "emma"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "F",
+        "answers": [
+            "fahrenheit 451",
+            "frankenstein"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "G",
+        "answers": [
+            "gatsby",
+            "great expectations",
+            "gullivers travels"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "H",
+        "answers": [
+            "hamlet",
+            "harry potter",
+            "hobbit",
+            "hunger games"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "I",
+        "answers": [
+            "iliad",
+            "it"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "J",
+        "answers": [
+            "jane eyre",
+            "jungle book",
+            "jurassic park"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "L",
+        "answers": [
+            "life of pi",
+            "little prince",
+            "little women",
+            "lord of the rings"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "M",
+        "answers": [
+            "macbeth",
+            "matilda",
+            "moby dick"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "N",
+        "answers": [
+            "nineteen eighty-four",
+            "narnia"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "O",
+        "answers": [
+            "odyssey",
+            "oliver twist"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "P",
+        "answers": [
+            "percy jackson",
+            "pride and prejudice"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "S",
+        "answers": [
+            "sherlock holmes",
+            "shining"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "T",
+        "answers": [
+            "to kill a mockingbird",
+            "treasure island",
+            "twilight"
+        ]
+    },
+    {
+        "category": "Books",
+        "letter": "W",
+        "answers": [
+            "war and peace",
+            "wings of fire",
+            "wizard of oz"
+        ]
+    },
+    {
         "category": "Brands",
         "letter": "A",
         "answers": [
@@ -947,6 +1973,427 @@ export const questions = [
             "toyota",
             "twitch",
             "twitter"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "B",
+        "answers": [
+            "bacon",
+            "bagel",
+            "biscuit",
+            "burrito"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "C",
+        "answers": [
+            "cereal",
+            "croissant"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "D",
+        "answers": [
+            "donut",
+            "dosa"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "E",
+        "answers": [
+            "eggs"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "F",
+        "answers": [
+            "french toast"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "G",
+        "answers": [
+            "granola"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "H",
+        "answers": [
+            "hash browns"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "I",
+        "answers": [
+            "idli"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "M",
+        "answers": [
+            "muffin"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "O",
+        "answers": [
+            "oatmeal",
+            "omelette"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "P",
+        "answers": [
+            "pancake",
+            "paratha",
+            "poha",
+            "poori",
+            "porridge"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "S",
+        "answers": [
+            "sausage",
+            "smoothie"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "T",
+        "answers": [
+            "toast"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "U",
+        "answers": [
+            "upma"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "V",
+        "answers": [
+            "vada"
+        ]
+    },
+    {
+        "category": "Breakfast Foods",
+        "letter": "W",
+        "answers": [
+            "waffle"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "B",
+        "answers": [
+            "bounty",
+            "butterfinger"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "C",
+        "answers": [
+            "cadbury",
+            "caramel",
+            "cotton candy"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "D",
+        "answers": [
+            "dairy milk"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "F",
+        "answers": [
+            "ferrero rocher",
+            "five star"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "G",
+        "answers": [
+            "gummy bears"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "H",
+        "answers": [
+            "hersheys"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "J",
+        "answers": [
+            "jelly beans",
+            "jolly rancher"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "K",
+        "answers": [
+            "kinder",
+            "kitkat"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "L",
+        "answers": [
+            "lollipop"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "M",
+        "answers": [
+            "m&ms",
+            "mars",
+            "milky way",
+            "munch"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "O",
+        "answers": [
+            "oreo"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "P",
+        "answers": [
+            "perk"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "R",
+        "answers": [
+            "reeses"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "S",
+        "answers": [
+            "skittles",
+            "snickers",
+            "sour patch",
+            "starburst"
+        ]
+    },
+    {
+        "category": "Candy and Chocolates",
+        "letter": "T",
+        "answers": [
+            "tic tac",
+            "toblerone",
+            "twix"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "A",
+        "answers": [
+            "abu dhabi",
+            "abuja",
+            "accra",
+            "amsterdam",
+            "ankara",
+            "athens"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "B",
+        "answers": [
+            "baghdad",
+            "baku",
+            "bangkok",
+            "beijing",
+            "beirut",
+            "berlin",
+            "bern",
+            "bogota",
+            "brasilia",
+            "brussels",
+            "bucharest",
+            "budapest",
+            "buenos aires"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "C",
+        "answers": [
+            "cairo",
+            "canberra",
+            "caracas",
+            "colombo",
+            "copenhagen"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "D",
+        "answers": [
+            "damascus",
+            "delhi",
+            "dhaka",
+            "doha",
+            "dublin"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "H",
+        "answers": [
+            "hanoi",
+            "havana",
+            "helsinki"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "I",
+        "answers": [
+            "islamabad"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "J",
+        "answers": [
+            "jakarta",
+            "jerusalem"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "K",
+        "answers": [
+            "kabul",
+            "kathmandu",
+            "kuala lumpur",
+            "kuwait city",
+            "kyiv"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "L",
+        "answers": [
+            "lima",
+            "lisbon",
+            "london",
+            "luxembourg"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "M",
+        "answers": [
+            "madrid",
+            "manila",
+            "mexico city",
+            "moscow",
+            "muscat"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "N",
+        "answers": [
+            "nairobi",
+            "new delhi"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "O",
+        "answers": [
+            "oslo",
+            "ottawa"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "P",
+        "answers": [
+            "paris",
+            "prague",
+            "pretoria"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "R",
+        "answers": [
+            "reykjavik",
+            "riyadh",
+            "rome"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "S",
+        "answers": [
+            "santiago",
+            "seoul",
+            "singapore",
+            "sofia",
+            "stockholm"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "T",
+        "answers": [
+            "taipei",
+            "tehran",
+            "tokyo"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "V",
+        "answers": [
+            "vienna"
+        ]
+    },
+    {
+        "category": "Capitals",
+        "letter": "W",
+        "answers": [
+            "warsaw",
+            "washington",
+            "wellington"
         ]
     },
     {
@@ -1455,6 +2902,255 @@ export const questions = [
         ]
     },
     {
+        "category": "Cheese Types",
+        "letter": "A",
+        "answers": [
+            "american",
+            "asiago"
+        ]
+    },
+    {
+        "category": "Cheese Types",
+        "letter": "B",
+        "answers": [
+            "blue cheese",
+            "brie"
+        ]
+    },
+    {
+        "category": "Cheese Types",
+        "letter": "C",
+        "answers": [
+            "camembert",
+            "cheddar",
+            "colby",
+            "cottage cheese",
+            "cream cheese"
+        ]
+    },
+    {
+        "category": "Cheese Types",
+        "letter": "E",
+        "answers": [
+            "edam",
+            "emmental"
+        ]
+    },
+    {
+        "category": "Cheese Types",
+        "letter": "F",
+        "answers": [
+            "feta",
+            "fontina"
+        ]
+    },
+    {
+        "category": "Cheese Types",
+        "letter": "G",
+        "answers": [
+            "goat cheese",
+            "gorgonzola",
+            "gouda",
+            "gruyere"
+        ]
+    },
+    {
+        "category": "Cheese Types",
+        "letter": "H",
+        "answers": [
+            "halloumi",
+            "havarti"
+        ]
+    },
+    {
+        "category": "Cheese Types",
+        "letter": "M",
+        "answers": [
+            "manchego",
+            "mascarpone",
+            "monterey jack",
+            "mozzarella",
+            "muenster"
+        ]
+    },
+    {
+        "category": "Cheese Types",
+        "letter": "P",
+        "answers": [
+            "paneer",
+            "parmesan",
+            "pecorino",
+            "provolone"
+        ]
+    },
+    {
+        "category": "Cheese Types",
+        "letter": "R",
+        "answers": [
+            "ricotta",
+            "roquefort"
+        ]
+    },
+    {
+        "category": "Cheese Types",
+        "letter": "S",
+        "answers": [
+            "stilton",
+            "swiss"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "A",
+        "answers": [
+            "aluminum",
+            "argon",
+            "arsenic"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "B",
+        "answers": [
+            "barium",
+            "boron",
+            "bromine"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "C",
+        "answers": [
+            "calcium",
+            "carbon",
+            "chlorine",
+            "chromium",
+            "cobalt",
+            "copper"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "F",
+        "answers": [
+            "fluorine"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "G",
+        "answers": [
+            "gallium",
+            "gold"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "H",
+        "answers": [
+            "helium",
+            "hydrogen"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "I",
+        "answers": [
+            "iodine",
+            "iron"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "K",
+        "answers": [
+            "krypton"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "L",
+        "answers": [
+            "lead",
+            "lithium"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "M",
+        "answers": [
+            "magnesium",
+            "manganese",
+            "mercury"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "N",
+        "answers": [
+            "neon",
+            "nickel",
+            "nitrogen"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "O",
+        "answers": [
+            "oxygen"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "P",
+        "answers": [
+            "phosphorus",
+            "platinum",
+            "plutonium",
+            "potassium"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "R",
+        "answers": [
+            "radium",
+            "radon"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "S",
+        "answers": [
+            "silicon",
+            "silver",
+            "sodium",
+            "sulfur"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "T",
+        "answers": [
+            "tin",
+            "titanium"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "U",
+        "answers": [
+            "uranium"
+        ]
+    },
+    {
+        "category": "Chemical Elements",
+        "letter": "Z",
+        "answers": [
+            "zinc"
+        ]
+    },
+    {
         "category": "CITIES",
         "letter": "A",
         "answers": [
@@ -1709,6 +3405,184 @@ export const questions = [
         ]
     },
     {
+        "category": "Colors",
+        "letter": "A",
+        "answers": [
+            "amber",
+            "aqua",
+            "aquamarine",
+            "azure"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "B",
+        "answers": [
+            "beige",
+            "black",
+            "blue",
+            "bronze",
+            "brown",
+            "burgundy"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "C",
+        "answers": [
+            "charcoal",
+            "chocolate",
+            "cobalt",
+            "copper",
+            "coral",
+            "cream",
+            "crimson",
+            "cyan"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "E",
+        "answers": [
+            "emerald"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "F",
+        "answers": [
+            "fuchsia"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "G",
+        "answers": [
+            "gold",
+            "gray",
+            "green",
+            "grey"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "I",
+        "answers": [
+            "indigo",
+            "ivory"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "J",
+        "answers": [
+            "jade"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "K",
+        "answers": [
+            "khaki"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "L",
+        "answers": [
+            "lavender",
+            "lemon",
+            "lilac",
+            "lime"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "M",
+        "answers": [
+            "magenta",
+            "maroon",
+            "mauve",
+            "mint",
+            "mustard"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "N",
+        "answers": [
+            "navy"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "O",
+        "answers": [
+            "olive",
+            "orange",
+            "orchid"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "P",
+        "answers": [
+            "peach",
+            "pink",
+            "plum",
+            "purple"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "R",
+        "answers": [
+            "red",
+            "rose",
+            "ruby"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "S",
+        "answers": [
+            "sage",
+            "salmon",
+            "scarlet",
+            "silver"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "T",
+        "answers": [
+            "tan",
+            "teal",
+            "turquoise"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "V",
+        "answers": [
+            "violet"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "W",
+        "answers": [
+            "white"
+        ]
+    },
+    {
+        "category": "Colors",
+        "letter": "Y",
+        "answers": [
+            "yellow"
+        ]
+    },
+    {
         "category": "COUNTRIES",
         "letter": "A",
         "answers": [
@@ -1928,6 +3802,481 @@ export const questions = [
             "turkey",
             "turkmenistan",
             "tuvalu"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "A",
+        "answers": [
+            "ab de villiers",
+            "adam gilchrist",
+            "anil kumble",
+            "ashwin"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "B",
+        "answers": [
+            "ben stokes",
+            "brett lee",
+            "brian lara",
+            "bumrah"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "C",
+        "answers": [
+            "chris gayle"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "D",
+        "answers": [
+            "dale steyn",
+            "david warner",
+            "dhoni"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "G",
+        "answers": [
+            "gambhir",
+            "glenn maxwell"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "H",
+        "answers": [
+            "hardik pandya",
+            "harbhajan singh"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "J",
+        "answers": [
+            "jadeja",
+            "jasprit bumrah",
+            "joe root"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "K",
+        "answers": [
+            "kane williamson",
+            "kapil dev",
+            "kl rahul",
+            "kohli"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "M",
+        "answers": [
+            "mitchell starc",
+            "ms dhoni",
+            "murali"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "P",
+        "answers": [
+            "pat cummins",
+            "ponting"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "R",
+        "answers": [
+            "rahul dravid",
+            "rashid khan",
+            "ravindra jadeja",
+            "rohit sharma"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "S",
+        "answers": [
+            "sachin tendulkar",
+            "shane warne",
+            "shubman gill",
+            "steve smith",
+            "surya"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "V",
+        "answers": [
+            "virat kohli",
+            "virender sehwag"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "W",
+        "answers": [
+            "wasim akram"
+        ]
+    },
+    {
+        "category": "Cricketers",
+        "letter": "Y",
+        "answers": [
+            "yuvraj singh"
+        ]
+    },
+    {
+        "category": "Currencies",
+        "letter": "B",
+        "answers": [
+            "baht",
+            "bolivar"
+        ]
+    },
+    {
+        "category": "Currencies",
+        "letter": "D",
+        "answers": [
+            "dinar",
+            "dirham",
+            "dollar",
+            "dong"
+        ]
+    },
+    {
+        "category": "Currencies",
+        "letter": "E",
+        "answers": [
+            "euro"
+        ]
+    },
+    {
+        "category": "Currencies",
+        "letter": "F",
+        "answers": [
+            "franc"
+        ]
+    },
+    {
+        "category": "Currencies",
+        "letter": "K",
+        "answers": [
+            "krone",
+            "krona"
+        ]
+    },
+    {
+        "category": "Currencies",
+        "letter": "L",
+        "answers": [
+            "lira"
+        ]
+    },
+    {
+        "category": "Currencies",
+        "letter": "N",
+        "answers": [
+            "naira"
+        ]
+    },
+    {
+        "category": "Currencies",
+        "letter": "P",
+        "answers": [
+            "peso",
+            "pound"
+        ]
+    },
+    {
+        "category": "Currencies",
+        "letter": "R",
+        "answers": [
+            "rand",
+            "real",
+            "ruble",
+            "rupee",
+            "rupiah",
+            "riyal"
+        ]
+    },
+    {
+        "category": "Currencies",
+        "letter": "S",
+        "answers": [
+            "shekel",
+            "shilling"
+        ]
+    },
+    {
+        "category": "Currencies",
+        "letter": "W",
+        "answers": [
+            "won"
+        ]
+    },
+    {
+        "category": "Currencies",
+        "letter": "Y",
+        "answers": [
+            "yen",
+            "yuan"
+        ]
+    },
+    {
+        "category": "Currencies",
+        "letter": "Z",
+        "answers": [
+            "zloty"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "B",
+        "answers": [
+            "baklava",
+            "banana split",
+            "brownie",
+            "bread pudding"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "C",
+        "answers": [
+            "cake",
+            "cannoli",
+            "cheesecake",
+            "churro",
+            "cobbler",
+            "cookie",
+            "creme brulee",
+            "crepe",
+            "cupcake",
+            "custard"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "D",
+        "answers": [
+            "donut",
+            "doughnut"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "E",
+        "answers": [
+            "eclair"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "F",
+        "answers": [
+            "flan",
+            "fruit salad",
+            "fudge"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "G",
+        "answers": [
+            "gelato",
+            "gulab jamun"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "H",
+        "answers": [
+            "halwa"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "I",
+        "answers": [
+            "ice cream"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "J",
+        "answers": [
+            "jalebi",
+            "jelly"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "K",
+        "answers": [
+            "kheer",
+            "kulfi"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "L",
+        "answers": [
+            "laddu",
+            "lemon tart"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "M",
+        "answers": [
+            "macaron",
+            "milkshake",
+            "mousse",
+            "muffin"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "P",
+        "answers": [
+            "pancake",
+            "panna cotta",
+            "pastry",
+            "payasam",
+            "pie",
+            "popsicle",
+            "pudding"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "R",
+        "answers": [
+            "rasgulla",
+            "rasmalai",
+            "red velvet"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "S",
+        "answers": [
+            "shortcake",
+            "sorbet",
+            "souffle",
+            "sundae"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "T",
+        "answers": [
+            "tart",
+            "tiramisu",
+            "trifle",
+            "truffle"
+        ]
+    },
+    {
+        "category": "Desserts",
+        "letter": "W",
+        "answers": [
+            "waffle"
+        ]
+    },
+    {
+        "category": "Dinosaurs",
+        "letter": "A",
+        "answers": [
+            "allosaurus",
+            "ankylosaurus",
+            "apatosaurus"
+        ]
+    },
+    {
+        "category": "Dinosaurs",
+        "letter": "B",
+        "answers": [
+            "brachiosaurus",
+            "brontosaurus"
+        ]
+    },
+    {
+        "category": "Dinosaurs",
+        "letter": "C",
+        "answers": [
+            "carnotaurus"
+        ]
+    },
+    {
+        "category": "Dinosaurs",
+        "letter": "D",
+        "answers": [
+            "dilophosaurus",
+            "diplodocus"
+        ]
+    },
+    {
+        "category": "Dinosaurs",
+        "letter": "G",
+        "answers": [
+            "giganotosaurus"
+        ]
+    },
+    {
+        "category": "Dinosaurs",
+        "letter": "I",
+        "answers": [
+            "iguanodon"
+        ]
+    },
+    {
+        "category": "Dinosaurs",
+        "letter": "M",
+        "answers": [
+            "megalosaurus"
+        ]
+    },
+    {
+        "category": "Dinosaurs",
+        "letter": "P",
+        "answers": [
+            "parasaurolophus",
+            "pterodactyl"
+        ]
+    },
+    {
+        "category": "Dinosaurs",
+        "letter": "S",
+        "answers": [
+            "spinosaurus",
+            "stegosaurus"
+        ]
+    },
+    {
+        "category": "Dinosaurs",
+        "letter": "T",
+        "answers": [
+            "t-rex",
+            "triceratops",
+            "tyrannosaurus"
+        ]
+    },
+    {
+        "category": "Dinosaurs",
+        "letter": "V",
+        "answers": [
+            "velociraptor"
         ]
     },
     {
@@ -2222,6 +4571,285 @@ export const questions = [
             "tramp",
             "thumper",
             "tweedledee"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "A",
+        "answers": [
+            "americano",
+            "apple juice",
+            "apricot juice"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "B",
+        "answers": [
+            "bubble tea",
+            "buttermilk",
+            "black tea",
+            "bloody mary"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "C",
+        "answers": [
+            "cappuccino",
+            "chai",
+            "champagne",
+            "chocolate milk",
+            "cider",
+            "cocoa",
+            "coconut water",
+            "coffee",
+            "cola"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "E",
+        "answers": [
+            "eggnog",
+            "energy drink",
+            "espresso"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "F",
+        "answers": [
+            "fanta",
+            "frappe",
+            "fruit punch"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "G",
+        "answers": [
+            "gatorade",
+            "ginger ale",
+            "grape juice",
+            "green tea"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "H",
+        "answers": [
+            "herbal tea",
+            "horchata",
+            "hot chocolate"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "I",
+        "answers": [
+            "iced coffee",
+            "iced tea"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "L",
+        "answers": [
+            "lassi",
+            "latte",
+            "lemonade",
+            "lime juice"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "M",
+        "answers": [
+            "mango juice",
+            "matcha",
+            "milk",
+            "milkshake",
+            "mocha",
+            "mojito"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "O",
+        "answers": [
+            "orange juice"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "P",
+        "answers": [
+            "pepsi",
+            "pina colada",
+            "pineapple juice"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "R",
+        "answers": [
+            "root beer",
+            "rose milk"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "S",
+        "answers": [
+            "smoothie",
+            "soda",
+            "sprite",
+            "squash"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "T",
+        "answers": [
+            "tea",
+            "tonic water"
+        ]
+    },
+    {
+        "category": "Drinks",
+        "letter": "W",
+        "answers": [
+            "water",
+            "watermelon juice",
+            "wine"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "A",
+        "answers": [
+            "amazed",
+            "angry",
+            "anxious"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "B",
+        "answers": [
+            "bored",
+            "brave"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "C",
+        "answers": [
+            "calm",
+            "cheerful",
+            "confused",
+            "curious"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "E",
+        "answers": [
+            "ecstatic",
+            "embarrassed",
+            "excited"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "F",
+        "answers": [
+            "fearful",
+            "frustrated"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "G",
+        "answers": [
+            "grateful",
+            "guilty"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "H",
+        "answers": [
+            "happy",
+            "hopeful",
+            "hungry"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "J",
+        "answers": [
+            "jealous",
+            "joyful"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "L",
+        "answers": [
+            "lonely",
+            "loving"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "N",
+        "answers": [
+            "nervous",
+            "nostalgic"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "P",
+        "answers": [
+            "peaceful",
+            "proud"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "R",
+        "answers": [
+            "relaxed",
+            "relieved"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "S",
+        "answers": [
+            "sad",
+            "scared",
+            "shocked",
+            "shy",
+            "surprised"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "T",
+        "answers": [
+            "thankful",
+            "tired"
+        ]
+    },
+    {
+        "category": "Emotions",
+        "letter": "W",
+        "answers": [
+            "worried"
         ]
     },
     {
@@ -2780,6 +5408,336 @@ export const questions = [
             "tom cruise",
             "tom holland",
             "tupac"
+        ]
+    },
+    {
+        "category": "Farm Animals",
+        "letter": "A",
+        "answers": [
+            "alpaca"
+        ]
+    },
+    {
+        "category": "Farm Animals",
+        "letter": "B",
+        "answers": [
+            "bull"
+        ]
+    },
+    {
+        "category": "Farm Animals",
+        "letter": "C",
+        "answers": [
+            "calf",
+            "cat",
+            "chicken",
+            "cow"
+        ]
+    },
+    {
+        "category": "Farm Animals",
+        "letter": "D",
+        "answers": [
+            "dog",
+            "donkey",
+            "duck"
+        ]
+    },
+    {
+        "category": "Farm Animals",
+        "letter": "G",
+        "answers": [
+            "goat",
+            "goose",
+            "guinea fowl"
+        ]
+    },
+    {
+        "category": "Farm Animals",
+        "letter": "H",
+        "answers": [
+            "hen",
+            "horse"
+        ]
+    },
+    {
+        "category": "Farm Animals",
+        "letter": "L",
+        "answers": [
+            "lamb",
+            "llama"
+        ]
+    },
+    {
+        "category": "Farm Animals",
+        "letter": "M",
+        "answers": [
+            "mule"
+        ]
+    },
+    {
+        "category": "Farm Animals",
+        "letter": "O",
+        "answers": [
+            "ox"
+        ]
+    },
+    {
+        "category": "Farm Animals",
+        "letter": "P",
+        "answers": [
+            "pig",
+            "pony"
+        ]
+    },
+    {
+        "category": "Farm Animals",
+        "letter": "R",
+        "answers": [
+            "rabbit",
+            "rooster"
+        ]
+    },
+    {
+        "category": "Farm Animals",
+        "letter": "S",
+        "answers": [
+            "sheep"
+        ]
+    },
+    {
+        "category": "Farm Animals",
+        "letter": "T",
+        "answers": [
+            "turkey"
+        ]
+    },
+    {
+        "category": "Fast Food",
+        "letter": "B",
+        "answers": [
+            "burrito",
+            "burger"
+        ]
+    },
+    {
+        "category": "Fast Food",
+        "letter": "C",
+        "answers": [
+            "cheeseburger",
+            "chicken nuggets",
+            "chicken wings"
+        ]
+    },
+    {
+        "category": "Fast Food",
+        "letter": "F",
+        "answers": [
+            "falafel",
+            "fish and chips",
+            "french fries"
+        ]
+    },
+    {
+        "category": "Fast Food",
+        "letter": "G",
+        "answers": [
+            "gyro"
+        ]
+    },
+    {
+        "category": "Fast Food",
+        "letter": "H",
+        "answers": [
+            "hamburger",
+            "hot dog"
+        ]
+    },
+    {
+        "category": "Fast Food",
+        "letter": "K",
+        "answers": [
+            "kebab"
+        ]
+    },
+    {
+        "category": "Fast Food",
+        "letter": "N",
+        "answers": [
+            "nachos",
+            "noodles",
+            "nuggets"
+        ]
+    },
+    {
+        "category": "Fast Food",
+        "letter": "O",
+        "answers": [
+            "onion rings"
+        ]
+    },
+    {
+        "category": "Fast Food",
+        "letter": "P",
+        "answers": [
+            "panini",
+            "pizza",
+            "pretzel"
+        ]
+    },
+    {
+        "category": "Fast Food",
+        "letter": "Q",
+        "answers": [
+            "quesadilla"
+        ]
+    },
+    {
+        "category": "Fast Food",
+        "letter": "S",
+        "answers": [
+            "sandwich",
+            "shawarma",
+            "sub"
+        ]
+    },
+    {
+        "category": "Fast Food",
+        "letter": "T",
+        "answers": [
+            "taco",
+            "tender"
+        ]
+    },
+    {
+        "category": "Fast Food",
+        "letter": "W",
+        "answers": [
+            "wrap"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "C",
+        "answers": [
+            "christmas",
+            "chinese new year"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "D",
+        "answers": [
+            "diwali",
+            "dussehra"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "E",
+        "answers": [
+            "easter",
+            "eid"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "G",
+        "answers": [
+            "ganesh chaturthi",
+            "good friday"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "H",
+        "answers": [
+            "halloween",
+            "hanukkah",
+            "holi"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "J",
+        "answers": [
+            "janmashtami"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "K",
+        "answers": [
+            "karva chauth"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "L",
+        "answers": [
+            "lohri"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "M",
+        "answers": [
+            "makar sankranti",
+            "mardi gras"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "N",
+        "answers": [
+            "navratri",
+            "new year"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "O",
+        "answers": [
+            "oktoberfest",
+            "onam"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "P",
+        "answers": [
+            "pongal",
+            "passover"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "R",
+        "answers": [
+            "raksha bandhan",
+            "ramadan"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "T",
+        "answers": [
+            "thanksgiving"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "U",
+        "answers": [
+            "ugadi"
+        ]
+    },
+    {
+        "category": "Festivals",
+        "letter": "V",
+        "answers": [
+            "valentines day",
+            "vishu"
         ]
     },
     {
@@ -3701,6 +6659,153 @@ export const questions = [
         ]
     },
     {
+        "category": "Footballers",
+        "letter": "A",
+        "answers": [
+            "aguero",
+            "alisson"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "B",
+        "answers": [
+            "bale",
+            "beckham",
+            "bellingham",
+            "benzema",
+            "buffon"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "C",
+        "answers": [
+            "casillas",
+            "cristiano ronaldo"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "D",
+        "answers": [
+            "de bruyne",
+            "drogba"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "G",
+        "answers": [
+            "griezmann"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "H",
+        "answers": [
+            "haaland",
+            "hazard",
+            "henry"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "I",
+        "answers": [
+            "ibrahimovic",
+            "iniesta"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "K",
+        "answers": [
+            "kaka",
+            "kane",
+            "kante",
+            "kroos"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "L",
+        "answers": [
+            "lewandowski",
+            "lionel messi"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "M",
+        "answers": [
+            "maradona",
+            "mbappe",
+            "messi",
+            "modric"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "N",
+        "answers": [
+            "neuer",
+            "neymar"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "P",
+        "answers": [
+            "pele",
+            "pirlo",
+            "pogba"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "R",
+        "answers": [
+            "ramos",
+            "rashford",
+            "ronaldinho",
+            "ronaldo",
+            "rooney"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "S",
+        "answers": [
+            "salah",
+            "son",
+            "suarez"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "V",
+        "answers": [
+            "van dijk",
+            "vinicius jr"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "X",
+        "answers": [
+            "xavi"
+        ]
+    },
+    {
+        "category": "Footballers",
+        "letter": "Z",
+        "answers": [
+            "zidane",
+            "zlatan"
+        ]
+    },
+    {
         "category": "FRUITS",
         "letter": "A",
         "answers": [
@@ -3866,6 +6971,246 @@ export const questions = [
         "letter": "W",
         "answers": [
             "watermelon"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "A",
+        "answers": [
+            "armchair"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "B",
+        "answers": [
+            "barstool",
+            "bed",
+            "bench",
+            "bookcase",
+            "bookshelf",
+            "bunk bed"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "C",
+        "answers": [
+            "cabinet",
+            "chair",
+            "chest",
+            "coffee table",
+            "couch",
+            "crib",
+            "cupboard"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "D",
+        "answers": [
+            "desk",
+            "dining table",
+            "divan",
+            "dresser"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "F",
+        "answers": [
+            "footstool",
+            "futon"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "H",
+        "answers": [
+            "headboard"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "L",
+        "answers": [
+            "loveseat"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "M",
+        "answers": [
+            "mattress"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "N",
+        "answers": [
+            "nightstand"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "O",
+        "answers": [
+            "ottoman"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "R",
+        "answers": [
+            "recliner",
+            "rocking chair"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "S",
+        "answers": [
+            "shelf",
+            "sideboard",
+            "sofa",
+            "stool"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "T",
+        "answers": [
+            "table"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "V",
+        "answers": [
+            "vanity"
+        ]
+    },
+    {
+        "category": "Furniture",
+        "letter": "W",
+        "answers": [
+            "wardrobe"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "A",
+        "answers": [
+            "agate",
+            "amber",
+            "amethyst",
+            "aquamarine"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "C",
+        "answers": [
+            "citrine"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "D",
+        "answers": [
+            "diamond"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "E",
+        "answers": [
+            "emerald"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "G",
+        "answers": [
+            "garnet"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "J",
+        "answers": [
+            "jade",
+            "jasper"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "L",
+        "answers": [
+            "lapis lazuli"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "M",
+        "answers": [
+            "malachite",
+            "moonstone"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "O",
+        "answers": [
+            "onyx",
+            "opal"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "P",
+        "answers": [
+            "pearl",
+            "peridot"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "Q",
+        "answers": [
+            "quartz"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "R",
+        "answers": [
+            "ruby"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "S",
+        "answers": [
+            "sapphire",
+            "spinel"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "T",
+        "answers": [
+            "tanzanite",
+            "topaz",
+            "tourmaline",
+            "turquoise"
+        ]
+    },
+    {
+        "category": "Gemstones",
+        "letter": "Z",
+        "answers": [
+            "zircon"
         ]
     },
     {
@@ -4146,6 +7491,129 @@ export const questions = [
             "tutankhamun",
             "tesla",
             "tolstoy"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "B",
+        "answers": [
+            "baking",
+            "birdwatching"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "C",
+        "answers": [
+            "calligraphy",
+            "camping",
+            "chess",
+            "coding",
+            "collecting",
+            "cooking",
+            "crocheting",
+            "cycling"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "D",
+        "answers": [
+            "dancing",
+            "drawing"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "F",
+        "answers": [
+            "fishing"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "G",
+        "answers": [
+            "gaming",
+            "gardening"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "H",
+        "answers": [
+            "hiking"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "J",
+        "answers": [
+            "jogging",
+            "juggling"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "K",
+        "answers": [
+            "knitting"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "O",
+        "answers": [
+            "origami"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "P",
+        "answers": [
+            "painting",
+            "photography",
+            "pottery"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "R",
+        "answers": [
+            "reading",
+            "running"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "S",
+        "answers": [
+            "sewing",
+            "singing",
+            "sketching",
+            "swimming"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "T",
+        "answers": [
+            "traveling"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "W",
+        "answers": [
+            "woodworking",
+            "writing"
+        ]
+    },
+    {
+        "category": "Hobbies",
+        "letter": "Y",
+        "answers": [
+            "yoga"
         ]
     },
     {
@@ -4769,6 +8237,397 @@ export const questions = [
         ]
     },
     {
+        "category": "Indian Foods",
+        "letter": "B",
+        "answers": [
+            "bhature",
+            "biryani",
+            "butter chicken"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "C",
+        "answers": [
+            "chaat",
+            "chana masala",
+            "chapati",
+            "chutney"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "D",
+        "answers": [
+            "dal",
+            "dhokla",
+            "dosa"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "G",
+        "answers": [
+            "gulab jamun"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "H",
+        "answers": [
+            "halwa"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "I",
+        "answers": [
+            "idli"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "J",
+        "answers": [
+            "jalebi"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "K",
+        "answers": [
+            "kheer",
+            "khichdi",
+            "korma",
+            "kulfi"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "L",
+        "answers": [
+            "laddu",
+            "lassi"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "M",
+        "answers": [
+            "medu vada",
+            "momos"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "N",
+        "answers": [
+            "naan"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "P",
+        "answers": [
+            "pakora",
+            "palak paneer",
+            "pani puri",
+            "paratha",
+            "pav bhaji",
+            "poha",
+            "pongal",
+            "poori"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "R",
+        "answers": [
+            "raita",
+            "rajma",
+            "rasam",
+            "rasmalai",
+            "roti"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "S",
+        "answers": [
+            "sambar",
+            "samosa"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "T",
+        "answers": [
+            "tandoori chicken",
+            "tikka masala"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "U",
+        "answers": [
+            "upma",
+            "uttapam"
+        ]
+    },
+    {
+        "category": "Indian Foods",
+        "letter": "V",
+        "answers": [
+            "vada",
+            "vada pav"
+        ]
+    },
+    {
+        "category": "Insects",
+        "letter": "A",
+        "answers": [
+            "ant",
+            "aphid"
+        ]
+    },
+    {
+        "category": "Insects",
+        "letter": "B",
+        "answers": [
+            "bee",
+            "beetle",
+            "bumblebee",
+            "butterfly"
+        ]
+    },
+    {
+        "category": "Insects",
+        "letter": "C",
+        "answers": [
+            "caterpillar",
+            "cicada",
+            "cockroach",
+            "cricket"
+        ]
+    },
+    {
+        "category": "Insects",
+        "letter": "D",
+        "answers": [
+            "dragonfly"
+        ]
+    },
+    {
+        "category": "Insects",
+        "letter": "E",
+        "answers": [
+            "earwig"
+        ]
+    },
+    {
+        "category": "Insects",
+        "letter": "F",
+        "answers": [
+            "firefly",
+            "flea",
+            "fly"
+        ]
+    },
+    {
+        "category": "Insects",
+        "letter": "G",
+        "answers": [
+            "gnat",
+            "grasshopper"
+        ]
+    },
+    {
+        "category": "Insects",
+        "letter": "H",
+        "answers": [
+            "hornet"
+        ]
+    },
+    {
+        "category": "Insects",
+        "letter": "L",
+        "answers": [
+            "ladybug",
+            "locust",
+            "louse"
+        ]
+    },
+    {
+        "category": "Insects",
+        "letter": "M",
+        "answers": [
+            "mantis",
+            "mayfly",
+            "mosquito",
+            "moth"
+        ]
+    },
+    {
+        "category": "Insects",
+        "letter": "S",
+        "answers": [
+            "silverfish",
+            "stick insect"
+        ]
+    },
+    {
+        "category": "Insects",
+        "letter": "T",
+        "answers": [
+            "termite"
+        ]
+    },
+    {
+        "category": "Insects",
+        "letter": "W",
+        "answers": [
+            "wasp",
+            "weevil"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "A",
+        "answers": [
+            "apron"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "B",
+        "answers": [
+            "blender",
+            "bowl",
+            "bread knife"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "C",
+        "answers": [
+            "can opener",
+            "colander",
+            "cutting board",
+            "cup"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "F",
+        "answers": [
+            "fork",
+            "freezer",
+            "fridge",
+            "frying pan",
+            "funnel"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "G",
+        "answers": [
+            "grater",
+            "grill"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "J",
+        "answers": [
+            "jar",
+            "juicer"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "K",
+        "answers": [
+            "kettle",
+            "knife"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "L",
+        "answers": [
+            "ladle",
+            "lid"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "M",
+        "answers": [
+            "measuring cup",
+            "microwave",
+            "mixer",
+            "mug"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "O",
+        "answers": [
+            "oven"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "P",
+        "answers": [
+            "pan",
+            "peeler",
+            "pitcher",
+            "plate",
+            "pot",
+            "pressure cooker"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "R",
+        "answers": [
+            "rolling pin"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "S",
+        "answers": [
+            "saucepan",
+            "sieve",
+            "skillet",
+            "spatula",
+            "spoon",
+            "stove",
+            "strainer"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "T",
+        "answers": [
+            "teapot",
+            "timer",
+            "toaster",
+            "tongs",
+            "tray"
+        ]
+    },
+    {
+        "category": "Kitchen Items",
+        "letter": "W",
+        "answers": [
+            "whisk",
+            "wok"
+        ]
+    },
+    {
         "category": "Languages",
         "letter": "A",
         "answers": [
@@ -4975,6 +8834,413 @@ export const questions = [
             "thai",
             "tibetan",
             "turkish"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "A",
+        "answers": [
+            "airplane",
+            "ambulance"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "B",
+        "answers": [
+            "bicycle",
+            "boat",
+            "bus"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "C",
+        "answers": [
+            "cable car",
+            "canoe",
+            "car"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "F",
+        "answers": [
+            "ferry"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "G",
+        "answers": [
+            "glider",
+            "gondola"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "H",
+        "answers": [
+            "helicopter",
+            "hovercraft"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "J",
+        "answers": [
+            "jet",
+            "jet ski"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "K",
+        "answers": [
+            "kayak"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "M",
+        "answers": [
+            "metro",
+            "monorail",
+            "motorcycle"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "R",
+        "answers": [
+            "raft",
+            "rickshaw",
+            "rocket"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "S",
+        "answers": [
+            "scooter",
+            "ship",
+            "skateboard",
+            "submarine",
+            "subway"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "T",
+        "answers": [
+            "taxi",
+            "train",
+            "tram",
+            "truck"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "V",
+        "answers": [
+            "van"
+        ]
+    },
+    {
+        "category": "Modes of Transport",
+        "letter": "Y",
+        "answers": [
+            "yacht"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "A",
+        "answers": [
+            "aconcagua",
+            "alps",
+            "andes",
+            "annapurna"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "B",
+        "answers": [
+            "ben nevis",
+            "blue mountains"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "C",
+        "answers": [
+            "cascade",
+            "chimborazo"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "D",
+        "answers": [
+            "denali",
+            "dhaulagiri"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "E",
+        "answers": [
+            "elbrus",
+            "everest",
+            "etna"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "F",
+        "answers": [
+            "fuji"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "H",
+        "answers": [
+            "himalayas"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "K",
+        "answers": [
+            "k2",
+            "kanchenjunga",
+            "kilimanjaro"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "L",
+        "answers": [
+            "lhotse"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "M",
+        "answers": [
+            "makalu",
+            "matterhorn",
+            "mont blanc",
+            "mount fuji"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "N",
+        "answers": [
+            "nanda devi",
+            "nanga parbat"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "O",
+        "answers": [
+            "olympus"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "P",
+        "answers": [
+            "pyrenees"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "R",
+        "answers": [
+            "rainier",
+            "rockies"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "S",
+        "answers": [
+            "shasta",
+            "sierra nevada"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "T",
+        "answers": [
+            "table mountain"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "U",
+        "answers": [
+            "urals"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "V",
+        "answers": [
+            "vesuvius",
+            "vinson"
+        ]
+    },
+    {
+        "category": "Mountains",
+        "letter": "W",
+        "answers": [
+            "whitney"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "A",
+        "answers": [
+            "accordion",
+            "acoustic guitar",
+            "alto sax"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "B",
+        "answers": [
+            "bagpipes",
+            "banjo",
+            "bass",
+            "bassoon",
+            "bongos",
+            "bugle"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "C",
+        "answers": [
+            "cello",
+            "clarinet",
+            "conga",
+            "cornet",
+            "cymbals"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "D",
+        "answers": [
+            "didgeridoo",
+            "drums",
+            "dulcimer"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "F",
+        "answers": [
+            "fiddle",
+            "flute",
+            "french horn"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "G",
+        "answers": [
+            "glockenspiel",
+            "gong",
+            "guitar"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "H",
+        "answers": [
+            "harmonica",
+            "harp",
+            "harpsichord",
+            "horn"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "M",
+        "answers": [
+            "mandolin",
+            "maracas",
+            "marimba",
+            "melodica"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "O",
+        "answers": [
+            "oboe",
+            "ocarina",
+            "organ"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "P",
+        "answers": [
+            "piano",
+            "piccolo"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "S",
+        "answers": [
+            "saxophone",
+            "sitar",
+            "snare drum",
+            "synthesizer"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "T",
+        "answers": [
+            "tabla",
+            "tambourine",
+            "triangle",
+            "trombone",
+            "trumpet",
+            "tuba"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "U",
+        "answers": [
+            "ukulele"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "V",
+        "answers": [
+            "viola",
+            "violin"
+        ]
+    },
+    {
+        "category": "Musical Instruments",
+        "letter": "X",
+        "answers": [
+            "xylophone"
         ]
     },
     {
@@ -5827,6 +10093,350 @@ export const questions = [
         ]
     },
     {
+        "category": "Office Supplies",
+        "letter": "B",
+        "answers": [
+            "binder"
+        ]
+    },
+    {
+        "category": "Office Supplies",
+        "letter": "C",
+        "answers": [
+            "calculator",
+            "calendar",
+            "clipboard"
+        ]
+    },
+    {
+        "category": "Office Supplies",
+        "letter": "E",
+        "answers": [
+            "envelope",
+            "eraser"
+        ]
+    },
+    {
+        "category": "Office Supplies",
+        "letter": "F",
+        "answers": [
+            "folder"
+        ]
+    },
+    {
+        "category": "Office Supplies",
+        "letter": "G",
+        "answers": [
+            "glue"
+        ]
+    },
+    {
+        "category": "Office Supplies",
+        "letter": "H",
+        "answers": [
+            "highlighter"
+        ]
+    },
+    {
+        "category": "Office Supplies",
+        "letter": "M",
+        "answers": [
+            "marker"
+        ]
+    },
+    {
+        "category": "Office Supplies",
+        "letter": "N",
+        "answers": [
+            "notebook",
+            "notepad"
+        ]
+    },
+    {
+        "category": "Office Supplies",
+        "letter": "P",
+        "answers": [
+            "paper",
+            "paperclip",
+            "pen",
+            "pencil",
+            "post-it"
+        ]
+    },
+    {
+        "category": "Office Supplies",
+        "letter": "R",
+        "answers": [
+            "ruler"
+        ]
+    },
+    {
+        "category": "Office Supplies",
+        "letter": "S",
+        "answers": [
+            "scissors",
+            "sharpener",
+            "stapler",
+            "sticky notes"
+        ]
+    },
+    {
+        "category": "Office Supplies",
+        "letter": "T",
+        "answers": [
+            "tape",
+            "thumbtack"
+        ]
+    },
+    {
+        "category": "Places in a City",
+        "letter": "A",
+        "answers": [
+            "airport",
+            "aquarium",
+            "arcade"
+        ]
+    },
+    {
+        "category": "Places in a City",
+        "letter": "B",
+        "answers": [
+            "bakery",
+            "bank",
+            "bookstore",
+            "bridge"
+        ]
+    },
+    {
+        "category": "Places in a City",
+        "letter": "C",
+        "answers": [
+            "cafe",
+            "church",
+            "cinema",
+            "clinic"
+        ]
+    },
+    {
+        "category": "Places in a City",
+        "letter": "G",
+        "answers": [
+            "gallery",
+            "gym"
+        ]
+    },
+    {
+        "category": "Places in a City",
+        "letter": "H",
+        "answers": [
+            "hospital",
+            "hotel"
+        ]
+    },
+    {
+        "category": "Places in a City",
+        "letter": "L",
+        "answers": [
+            "library"
+        ]
+    },
+    {
+        "category": "Places in a City",
+        "letter": "M",
+        "answers": [
+            "mall",
+            "market",
+            "mosque",
+            "museum"
+        ]
+    },
+    {
+        "category": "Places in a City",
+        "letter": "P",
+        "answers": [
+            "park",
+            "pharmacy",
+            "playground",
+            "police station",
+            "post office"
+        ]
+    },
+    {
+        "category": "Places in a City",
+        "letter": "R",
+        "answers": [
+            "restaurant"
+        ]
+    },
+    {
+        "category": "Places in a City",
+        "letter": "S",
+        "answers": [
+            "school",
+            "stadium",
+            "station",
+            "supermarket"
+        ]
+    },
+    {
+        "category": "Places in a City",
+        "letter": "T",
+        "answers": [
+            "temple",
+            "theater"
+        ]
+    },
+    {
+        "category": "Places in a City",
+        "letter": "U",
+        "answers": [
+            "university"
+        ]
+    },
+    {
+        "category": "Places in a City",
+        "letter": "Z",
+        "answers": [
+            "zoo"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "A",
+        "answers": [
+            "andromeda",
+            "asteroid",
+            "astronaut"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "B",
+        "answers": [
+            "black hole"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "C",
+        "answers": [
+            "comet",
+            "constellation",
+            "cosmos"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "E",
+        "answers": [
+            "earth",
+            "eclipse"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "G",
+        "answers": [
+            "galaxy",
+            "ganymede"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "I",
+        "answers": [
+            "io"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "J",
+        "answers": [
+            "jupiter"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "K",
+        "answers": [
+            "kuiper belt"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "M",
+        "answers": [
+            "mars",
+            "mercury",
+            "meteor",
+            "milky way",
+            "moon"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "N",
+        "answers": [
+            "nebula",
+            "neptune",
+            "neutron star"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "O",
+        "answers": [
+            "orbit"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "P",
+        "answers": [
+            "pluto",
+            "pulsar"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "Q",
+        "answers": [
+            "quasar"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "S",
+        "answers": [
+            "satellite",
+            "saturn",
+            "star",
+            "sun",
+            "supernova"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "T",
+        "answers": [
+            "titan"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "U",
+        "answers": [
+            "uranus"
+        ]
+    },
+    {
+        "category": "Planets and Space",
+        "letter": "V",
+        "answers": [
+            "venus"
+        ]
+    },
+    {
         "category": "PROFESSIONS",
         "letter": "A",
         "answers": [
@@ -6134,6 +10744,442 @@ export const questions = [
             "trainer",
             "trucker",
             "tutor"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "A",
+        "answers": [
+            "ada",
+            "assembly"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "B",
+        "answers": [
+            "bash",
+            "basic"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "C",
+        "answers": [
+            "c",
+            "c++",
+            "c#",
+            "clojure",
+            "cobol",
+            "css"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "D",
+        "answers": [
+            "dart"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "E",
+        "answers": [
+            "elixir",
+            "erlang"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "F",
+        "answers": [
+            "fortran"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "G",
+        "answers": [
+            "go",
+            "golang",
+            "groovy"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "H",
+        "answers": [
+            "haskell",
+            "html"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "J",
+        "answers": [
+            "java",
+            "javascript",
+            "julia"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "K",
+        "answers": [
+            "kotlin"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "L",
+        "answers": [
+            "lisp",
+            "lua"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "M",
+        "answers": [
+            "matlab"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "O",
+        "answers": [
+            "objective-c",
+            "ocaml"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "P",
+        "answers": [
+            "pascal",
+            "perl",
+            "php",
+            "powershell",
+            "python"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "R",
+        "answers": [
+            "r",
+            "ruby",
+            "rust"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "S",
+        "answers": [
+            "scala",
+            "scheme",
+            "solidity",
+            "sql",
+            "swift"
+        ]
+    },
+    {
+        "category": "Programming Languages",
+        "letter": "T",
+        "answers": [
+            "typescript"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "A",
+        "answers": [
+            "amazon",
+            "amur"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "B",
+        "answers": [
+            "brahmaputra"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "C",
+        "answers": [
+            "colorado",
+            "columbia",
+            "congo"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "D",
+        "answers": [
+            "danube",
+            "dnieper"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "E",
+        "answers": [
+            "elbe",
+            "euphrates"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "G",
+        "answers": [
+            "ganga",
+            "ganges",
+            "godavari"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "H",
+        "answers": [
+            "hudson"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "I",
+        "answers": [
+            "indus",
+            "irrawaddy"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "J",
+        "answers": [
+            "jordan"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "K",
+        "answers": [
+            "kaveri",
+            "krishna"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "L",
+        "answers": [
+            "lena",
+            "loire"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "M",
+        "answers": [
+            "mackenzie",
+            "mekong",
+            "mississippi",
+            "missouri",
+            "murray"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "N",
+        "answers": [
+            "narmada",
+            "niger",
+            "nile"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "O",
+        "answers": [
+            "ob",
+            "ohio",
+            "orinoco"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "P",
+        "answers": [
+            "parana",
+            "potomac"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "R",
+        "answers": [
+            "rhine",
+            "rhone",
+            "rio grande"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "S",
+        "answers": [
+            "seine",
+            "shannon"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "T",
+        "answers": [
+            "thames",
+            "tiber",
+            "tigris"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "V",
+        "answers": [
+            "volga"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "Y",
+        "answers": [
+            "yamuna",
+            "yangtze",
+            "yellow river",
+            "yukon"
+        ]
+    },
+    {
+        "category": "Rivers",
+        "letter": "Z",
+        "answers": [
+            "zambezi"
+        ]
+    },
+    {
+        "category": "School Subjects",
+        "letter": "A",
+        "answers": [
+            "algebra",
+            "anatomy",
+            "art",
+            "astronomy"
+        ]
+    },
+    {
+        "category": "School Subjects",
+        "letter": "B",
+        "answers": [
+            "biology",
+            "botany",
+            "business studies"
+        ]
+    },
+    {
+        "category": "School Subjects",
+        "letter": "C",
+        "answers": [
+            "calculus",
+            "chemistry",
+            "civics",
+            "commerce",
+            "computer science"
+        ]
+    },
+    {
+        "category": "School Subjects",
+        "letter": "D",
+        "answers": [
+            "drama"
+        ]
+    },
+    {
+        "category": "School Subjects",
+        "letter": "E",
+        "answers": [
+            "economics",
+            "english",
+            "ethics"
+        ]
+    },
+    {
+        "category": "School Subjects",
+        "letter": "F",
+        "answers": [
+            "french"
+        ]
+    },
+    {
+        "category": "School Subjects",
+        "letter": "G",
+        "answers": [
+            "geography",
+            "geometry",
+            "german"
+        ]
+    },
+    {
+        "category": "School Subjects",
+        "letter": "H",
+        "answers": [
+            "health",
+            "hindi",
+            "history"
+        ]
+    },
+    {
+        "category": "School Subjects",
+        "letter": "L",
+        "answers": [
+            "latin",
+            "law",
+            "literature"
+        ]
+    },
+    {
+        "category": "School Subjects",
+        "letter": "M",
+        "answers": [
+            "math",
+            "mathematics",
+            "music"
+        ]
+    },
+    {
+        "category": "School Subjects",
+        "letter": "P",
+        "answers": [
+            "philosophy",
+            "physical education",
+            "physics",
+            "psychology"
+        ]
+    },
+    {
+        "category": "School Subjects",
+        "letter": "S",
+        "answers": [
+            "sanskrit",
+            "science",
+            "sociology",
+            "spanish",
+            "statistics"
+        ]
+    },
+    {
+        "category": "School Subjects",
+        "letter": "T",
+        "answers": [
+            "tamil",
+            "trigonometry"
         ]
     },
     {
@@ -6548,6 +11594,496 @@ export const questions = [
         ]
     },
     {
+        "category": "Shoes and Footwear",
+        "letter": "B",
+        "answers": [
+            "ballet flats",
+            "boot",
+            "boots",
+            "brogues"
+        ]
+    },
+    {
+        "category": "Shoes and Footwear",
+        "letter": "C",
+        "answers": [
+            "clogs",
+            "converse",
+            "crocs"
+        ]
+    },
+    {
+        "category": "Shoes and Footwear",
+        "letter": "F",
+        "answers": [
+            "flip flops",
+            "flats"
+        ]
+    },
+    {
+        "category": "Shoes and Footwear",
+        "letter": "H",
+        "answers": [
+            "heels",
+            "high tops"
+        ]
+    },
+    {
+        "category": "Shoes and Footwear",
+        "letter": "J",
+        "answers": [
+            "jordans"
+        ]
+    },
+    {
+        "category": "Shoes and Footwear",
+        "letter": "L",
+        "answers": [
+            "loafers"
+        ]
+    },
+    {
+        "category": "Shoes and Footwear",
+        "letter": "M",
+        "answers": [
+            "moccasins"
+        ]
+    },
+    {
+        "category": "Shoes and Footwear",
+        "letter": "O",
+        "answers": [
+            "oxfords"
+        ]
+    },
+    {
+        "category": "Shoes and Footwear",
+        "letter": "P",
+        "answers": [
+            "platforms",
+            "pumps"
+        ]
+    },
+    {
+        "category": "Shoes and Footwear",
+        "letter": "R",
+        "answers": [
+            "running shoes"
+        ]
+    },
+    {
+        "category": "Shoes and Footwear",
+        "letter": "S",
+        "answers": [
+            "sandals",
+            "slippers",
+            "sneakers",
+            "stilettos"
+        ]
+    },
+    {
+        "category": "Shoes and Footwear",
+        "letter": "T",
+        "answers": [
+            "trainers"
+        ]
+    },
+    {
+        "category": "Shoes and Footwear",
+        "letter": "W",
+        "answers": [
+            "wedges"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "A",
+        "answers": [
+            "adele",
+            "akon",
+            "anirudh",
+            "ar rahman",
+            "ariana grande",
+            "arijit singh"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "B",
+        "answers": [
+            "beyonce",
+            "billie eilish",
+            "bruno mars"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "C",
+        "answers": [
+            "camila cabello",
+            "charlie puth",
+            "coldplay"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "D",
+        "answers": [
+            "doja cat",
+            "drake",
+            "dua lipa"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "E",
+        "answers": [
+            "ed sheeran",
+            "elvis presley",
+            "eminem"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "H",
+        "answers": [
+            "harry styles",
+            "halsey"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "J",
+        "answers": [
+            "jennifer lopez",
+            "john legend",
+            "justin bieber"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "K",
+        "answers": [
+            "kanye west",
+            "katy perry"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "L",
+        "answers": [
+            "lady gaga",
+            "lana del rey"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "M",
+        "answers": [
+            "madonna",
+            "michael jackson",
+            "miley cyrus"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "N",
+        "answers": [
+            "nicki minaj"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "O",
+        "answers": [
+            "olivia rodrigo"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "P",
+        "answers": [
+            "post malone"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "R",
+        "answers": [
+            "rihanna"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "S",
+        "answers": [
+            "selena gomez",
+            "shakira",
+            "shawn mendes",
+            "shreya ghoshal",
+            "snoop dogg"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "T",
+        "answers": [
+            "taylor swift",
+            "the weeknd",
+            "travis scott"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "U",
+        "answers": [
+            "usher"
+        ]
+    },
+    {
+        "category": "Singers",
+        "letter": "Z",
+        "answers": [
+            "zayn"
+        ]
+    },
+    {
+        "category": "Snacks",
+        "letter": "B",
+        "answers": [
+            "biscuit",
+            "brownie"
+        ]
+    },
+    {
+        "category": "Snacks",
+        "letter": "C",
+        "answers": [
+            "cheese puffs",
+            "chips",
+            "chocolate",
+            "cookie",
+            "crackers",
+            "crisps"
+        ]
+    },
+    {
+        "category": "Snacks",
+        "letter": "D",
+        "answers": [
+            "donut",
+            "doritos"
+        ]
+    },
+    {
+        "category": "Snacks",
+        "letter": "F",
+        "answers": [
+            "fries"
+        ]
+    },
+    {
+        "category": "Snacks",
+        "letter": "G",
+        "answers": [
+            "granola bar",
+            "gummies"
+        ]
+    },
+    {
+        "category": "Snacks",
+        "letter": "J",
+        "answers": [
+            "jerky"
+        ]
+    },
+    {
+        "category": "Snacks",
+        "letter": "M",
+        "answers": [
+            "muffin",
+            "murukku"
+        ]
+    },
+    {
+        "category": "Snacks",
+        "letter": "N",
+        "answers": [
+            "nachos",
+            "nuts"
+        ]
+    },
+    {
+        "category": "Snacks",
+        "letter": "P",
+        "answers": [
+            "peanuts",
+            "popcorn",
+            "pretzel",
+            "pringles"
+        ]
+    },
+    {
+        "category": "Snacks",
+        "letter": "R",
+        "answers": [
+            "rice cake"
+        ]
+    },
+    {
+        "category": "Snacks",
+        "letter": "S",
+        "answers": [
+            "samosa",
+            "sandwich"
+        ]
+    },
+    {
+        "category": "Snacks",
+        "letter": "T",
+        "answers": [
+            "trail mix"
+        ]
+    },
+    {
+        "category": "Snacks",
+        "letter": "W",
+        "answers": [
+            "wafer"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "A",
+        "answers": [
+            "allspice",
+            "anise"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "B",
+        "answers": [
+            "basil",
+            "bay leaf",
+            "black pepper"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "C",
+        "answers": [
+            "caraway",
+            "cardamom",
+            "cayenne",
+            "chives",
+            "cilantro",
+            "cinnamon",
+            "clove",
+            "coriander",
+            "cumin",
+            "curry leaf"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "D",
+        "answers": [
+            "dill"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "F",
+        "answers": [
+            "fennel",
+            "fenugreek"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "G",
+        "answers": [
+            "garlic",
+            "ginger"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "L",
+        "answers": [
+            "lavender",
+            "lemongrass"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "M",
+        "answers": [
+            "mace",
+            "marjoram",
+            "mint",
+            "mustard"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "N",
+        "answers": [
+            "nutmeg"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "O",
+        "answers": [
+            "oregano"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "P",
+        "answers": [
+            "paprika",
+            "parsley",
+            "pepper",
+            "peppermint"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "R",
+        "answers": [
+            "rosemary"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "S",
+        "answers": [
+            "saffron",
+            "sage",
+            "star anise",
+            "sumac"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "T",
+        "answers": [
+            "tarragon",
+            "thyme",
+            "turmeric"
+        ]
+    },
+    {
+        "category": "Spices and Herbs",
+        "letter": "V",
+        "answers": [
+            "vanilla"
+        ]
+    },
+    {
         "category": "SPORTS",
         "letter": "A",
         "answers": [
@@ -6723,6 +12259,848 @@ export const questions = [
             "weightlifting",
             "windsurfing",
             "wrestling"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "A",
+        "answers": [
+            "ajax",
+            "arsenal",
+            "aston villa"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "B",
+        "answers": [
+            "barcelona",
+            "bayern munich",
+            "boston celtics"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "C",
+        "answers": [
+            "celtics",
+            "chelsea",
+            "chicago bulls",
+            "csk"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "D",
+        "answers": [
+            "dortmund"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "G",
+        "answers": [
+            "golden state warriors"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "I",
+        "answers": [
+            "inter milan"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "J",
+        "answers": [
+            "juventus"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "K",
+        "answers": [
+            "kkr"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "L",
+        "answers": [
+            "lakers",
+            "liverpool"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "M",
+        "answers": [
+            "manchester city",
+            "manchester united",
+            "miami heat",
+            "mumbai indians"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "N",
+        "answers": [
+            "napoli",
+            "new york yankees"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "P",
+        "answers": [
+            "psg"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "R",
+        "answers": [
+            "rcb",
+            "real madrid",
+            "roma"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "S",
+        "answers": [
+            "sevilla",
+            "sunrisers hyderabad"
+        ]
+    },
+    {
+        "category": "Sports Teams",
+        "letter": "T",
+        "answers": [
+            "tottenham"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "A",
+        "answers": [
+            "ant-man",
+            "aquaman",
+            "arrow"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "B",
+        "answers": [
+            "batgirl",
+            "batman",
+            "black panther",
+            "black widow",
+            "blade"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "C",
+        "answers": [
+            "captain america",
+            "captain marvel",
+            "catwoman",
+            "cyclops"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "D",
+        "answers": [
+            "daredevil",
+            "deadpool",
+            "doctor strange"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "F",
+        "answers": [
+            "falcon",
+            "flash"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "G",
+        "answers": [
+            "gamora",
+            "ghost rider",
+            "green arrow",
+            "green lantern",
+            "groot"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "H",
+        "answers": [
+            "hawkeye",
+            "hellboy",
+            "hulk"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "I",
+        "answers": [
+            "invisible woman",
+            "iron fist",
+            "iron man"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "J",
+        "answers": [
+            "jean grey",
+            "jessica jones"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "M",
+        "answers": [
+            "moon knight",
+            "ms marvel"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "N",
+        "answers": [
+            "nightcrawler",
+            "nightwing",
+            "nova"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "R",
+        "answers": [
+            "robin",
+            "rocket raccoon",
+            "rogue"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "S",
+        "answers": [
+            "scarlet witch",
+            "shazam",
+            "silver surfer",
+            "spider-man",
+            "star-lord",
+            "storm",
+            "supergirl",
+            "superman"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "T",
+        "answers": [
+            "thor",
+            "thing"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "V",
+        "answers": [
+            "vision"
+        ]
+    },
+    {
+        "category": "Superheroes",
+        "letter": "W",
+        "answers": [
+            "wasp",
+            "wolverine",
+            "wonder woman"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "A",
+        "answers": [
+            "adobe",
+            "airbnb",
+            "alibaba",
+            "alphabet",
+            "amazon",
+            "amd",
+            "apple",
+            "asus"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "B",
+        "answers": [
+            "baidu",
+            "bosch"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "C",
+        "answers": [
+            "canon",
+            "cisco"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "D",
+        "answers": [
+            "dell",
+            "dropbox"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "E",
+        "answers": [
+            "ebay",
+            "ericsson"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "G",
+        "answers": [
+            "garmin",
+            "google"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "H",
+        "answers": [
+            "hp",
+            "huawei"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "I",
+        "answers": [
+            "ibm",
+            "infosys",
+            "intel"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "L",
+        "answers": [
+            "lenovo",
+            "lg",
+            "logitech"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "M",
+        "answers": [
+            "meta",
+            "micron",
+            "microsoft",
+            "motorola"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "N",
+        "answers": [
+            "netflix",
+            "nokia",
+            "nvidia"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "O",
+        "answers": [
+            "oneplus",
+            "openai",
+            "oracle"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "P",
+        "answers": [
+            "panasonic",
+            "paypal",
+            "philips"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "Q",
+        "answers": [
+            "qualcomm"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "R",
+        "answers": [
+            "realme",
+            "redmi"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "S",
+        "answers": [
+            "salesforce",
+            "samsung",
+            "sandisk",
+            "shopify",
+            "siemens",
+            "sony",
+            "spotify",
+            "stripe"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "T",
+        "answers": [
+            "tcs",
+            "tesla",
+            "toshiba",
+            "tsmc"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "U",
+        "answers": [
+            "uber"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "V",
+        "answers": [
+            "vivo"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "W",
+        "answers": [
+            "wipro"
+        ]
+    },
+    {
+        "category": "Tech Companies",
+        "letter": "X",
+        "answers": [
+            "xiaomi",
+            "xerox"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "A",
+        "answers": [
+            "anvil",
+            "auger",
+            "axe"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "C",
+        "answers": [
+            "caliper",
+            "chisel",
+            "clamp",
+            "crowbar"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "D",
+        "answers": [
+            "drill"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "F",
+        "answers": [
+            "file"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "H",
+        "answers": [
+            "hacksaw",
+            "hammer",
+            "hoe"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "L",
+        "answers": [
+            "ladder",
+            "lathe",
+            "level"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "M",
+        "answers": [
+            "mallet"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "N",
+        "answers": [
+            "nail gun"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "P",
+        "answers": [
+            "pickaxe",
+            "plane",
+            "pliers"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "R",
+        "answers": [
+            "rake",
+            "ratchet"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "S",
+        "answers": [
+            "sander",
+            "saw",
+            "screwdriver",
+            "shears",
+            "shovel",
+            "sledgehammer",
+            "spanner"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "T",
+        "answers": [
+            "tape measure",
+            "trowel"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "V",
+        "answers": [
+            "vise"
+        ]
+    },
+    {
+        "category": "Tools",
+        "letter": "W",
+        "answers": [
+            "wheelbarrow",
+            "wrench"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "A",
+        "answers": [
+            "action figure"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "B",
+        "answers": [
+            "ball",
+            "barbie",
+            "blocks",
+            "board game"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "D",
+        "answers": [
+            "doll",
+            "dollhouse",
+            "drone"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "F",
+        "answers": [
+            "fidget spinner",
+            "frisbee"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "G",
+        "answers": [
+            "glider"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "H",
+        "answers": [
+            "hot wheels",
+            "hula hoop"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "J",
+        "answers": [
+            "jacks"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "K",
+        "answers": [
+            "kaleidoscope",
+            "kite"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "L",
+        "answers": [
+            "lego"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "M",
+        "answers": [
+            "marbles"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "P",
+        "answers": [
+            "play-doh",
+            "puzzle"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "R",
+        "answers": [
+            "rc car",
+            "rocking horse",
+            "rubiks cube"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "S",
+        "answers": [
+            "skateboard",
+            "slinky",
+            "slime",
+            "stuffed animal"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "T",
+        "answers": [
+            "teddy bear",
+            "top",
+            "train set",
+            "tricycle"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "W",
+        "answers": [
+            "water gun"
+        ]
+    },
+    {
+        "category": "Toys",
+        "letter": "Y",
+        "answers": [
+            "yo-yo"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "A",
+        "answers": [
+            "acacia",
+            "alder",
+            "almond",
+            "apple tree",
+            "ash",
+            "aspen"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "B",
+        "answers": [
+            "bamboo",
+            "banyan",
+            "baobab",
+            "beech",
+            "birch",
+            "bonsai"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "C",
+        "answers": [
+            "cedar",
+            "cherry blossom",
+            "chestnut",
+            "coconut",
+            "cypress"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "E",
+        "answers": [
+            "ebony",
+            "elm",
+            "eucalyptus"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "F",
+        "answers": [
+            "fig",
+            "fir"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "H",
+        "answers": [
+            "hawthorn",
+            "hazel",
+            "hemlock",
+            "hickory"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "J",
+        "answers": [
+            "jacaranda",
+            "juniper"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "M",
+        "answers": [
+            "magnolia",
+            "mahogany",
+            "mango tree",
+            "maple",
+            "mulberry"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "N",
+        "answers": [
+            "neem"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "O",
+        "answers": [
+            "oak",
+            "olive"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "P",
+        "answers": [
+            "palm",
+            "peepal",
+            "pine",
+            "plum",
+            "poplar"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "R",
+        "answers": [
+            "redwood",
+            "rosewood",
+            "rubber tree"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "S",
+        "answers": [
+            "sandalwood",
+            "sequoia",
+            "spruce",
+            "sycamore"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "T",
+        "answers": [
+            "tamarind",
+            "teak"
+        ]
+    },
+    {
+        "category": "Trees",
+        "letter": "W",
+        "answers": [
+            "walnut",
+            "willow"
         ]
     },
     {
@@ -7924,6 +14302,141 @@ export const questions = [
         ]
     },
     {
+        "category": "Villains",
+        "letter": "B",
+        "answers": [
+            "bane",
+            "bowser"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "C",
+        "answers": [
+            "captain hook",
+            "cruella",
+            "cruella de vil"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "D",
+        "answers": [
+            "darth vader",
+            "dr doom",
+            "dracula"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "F",
+        "answers": [
+            "frieza"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "G",
+        "answers": [
+            "ganondorf",
+            "green goblin"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "H",
+        "answers": [
+            "hades",
+            "hannibal"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "J",
+        "answers": [
+            "jafar",
+            "joker"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "K",
+        "answers": [
+            "kylo ren"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "L",
+        "answers": [
+            "lex luthor",
+            "loki"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "M",
+        "answers": [
+            "magneto",
+            "maleficent",
+            "megatron"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "O",
+        "answers": [
+            "orochimaru"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "P",
+        "answers": [
+            "pennywise",
+            "poison ivy"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "R",
+        "answers": [
+            "riddler"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "S",
+        "answers": [
+            "sauron",
+            "scar",
+            "shredder"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "T",
+        "answers": [
+            "thanos"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "U",
+        "answers": [
+            "ultron",
+            "ursula"
+        ]
+    },
+    {
+        "category": "Villains",
+        "letter": "V",
+        "answers": [
+            "venom",
+            "voldemort"
+        ]
+    },
+    {
         "category": "WEARABLES",
         "letter": "B",
         "answers": [
@@ -8089,6 +14602,116 @@ export const questions = [
             "watch",
             "wetsuit",
             "wristband"
+        ]
+    },
+    {
+        "category": "Weather",
+        "letter": "B",
+        "answers": [
+            "blizzard",
+            "breeze"
+        ]
+    },
+    {
+        "category": "Weather",
+        "letter": "C",
+        "answers": [
+            "cloud",
+            "cyclone"
+        ]
+    },
+    {
+        "category": "Weather",
+        "letter": "D",
+        "answers": [
+            "drizzle",
+            "drought"
+        ]
+    },
+    {
+        "category": "Weather",
+        "letter": "F",
+        "answers": [
+            "flood",
+            "fog",
+            "frost"
+        ]
+    },
+    {
+        "category": "Weather",
+        "letter": "G",
+        "answers": [
+            "gale"
+        ]
+    },
+    {
+        "category": "Weather",
+        "letter": "H",
+        "answers": [
+            "hail",
+            "heatwave",
+            "humidity",
+            "hurricane"
+        ]
+    },
+    {
+        "category": "Weather",
+        "letter": "I",
+        "answers": [
+            "ice"
+        ]
+    },
+    {
+        "category": "Weather",
+        "letter": "L",
+        "answers": [
+            "lightning"
+        ]
+    },
+    {
+        "category": "Weather",
+        "letter": "M",
+        "answers": [
+            "mist",
+            "monsoon"
+        ]
+    },
+    {
+        "category": "Weather",
+        "letter": "R",
+        "answers": [
+            "rain",
+            "rainbow"
+        ]
+    },
+    {
+        "category": "Weather",
+        "letter": "S",
+        "answers": [
+            "sleet",
+            "smog",
+            "snow",
+            "snowstorm",
+            "storm",
+            "sunshine"
+        ]
+    },
+    {
+        "category": "Weather",
+        "letter": "T",
+        "answers": [
+            "thunder",
+            "thunderstorm",
+            "tornado",
+            "tsunami",
+            "typhoon"
+        ]
+    },
+    {
+        "category": "Weather",
+        "letter": "W",
+        "answers": [
+            "wind"
         ]
     }
 ];
