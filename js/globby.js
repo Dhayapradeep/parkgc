@@ -904,24 +904,29 @@ async function startGame() {
                 playerIds
             );
 
+        // Independently shuffle anonymous player numbers (Player 01, Player 02, ...)
+        const shuffledNumbers = shuffle(
+            playerIds.map((_, i) => i + 1)
+        );
 
         const updates = {};
 
+        assignments.forEach(
+            function (assignment, index) {
 
-        playerIds.forEach(
-            function (uid, index) {
+                const uid = assignment.uid;
 
                 updates[
                     `players/${uid}/role`
                 ] =
-                    assignments[index].role;
+                    assignment.role;
 
 
                 updates[
                     `players/${uid}/anonymousName`
                 ] =
                     `Player ${String(
-                        index + 1
+                        shuffledNumbers[index]
                     ).padStart(
                         2,
                         "0"
@@ -1027,6 +1032,19 @@ function createRoleAssignments(
     shuffle(
         shuffled
     );
+
+    // Avoid picking the exact same Ghost two games in a row when possible
+    const LAST_GHOST_KEY = "ghostHunterLastGhostUid";
+    try {
+        const lastGhostUid = localStorage.getItem(LAST_GHOST_KEY);
+        if (lastGhostUid && shuffled.length > 1 && shuffled[0] === lastGhostUid) {
+            const swapIdx = 1 + Math.floor(Math.random() * (shuffled.length - 1));
+            [shuffled[0], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[0]];
+        }
+        localStorage.setItem(LAST_GHOST_KEY, shuffled[0]);
+    } catch {
+        // Ignore storage errors
+    }
 
 
     const assignments =

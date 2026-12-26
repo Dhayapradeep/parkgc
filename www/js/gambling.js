@@ -338,7 +338,7 @@ const outcomes = [
     {
         title: "CHAOS RAIN",
         description:
-            "You gained 1,500 CP. Claim it quickly or Ema will take it and buy lipstick for herself",
+            "You gained 1,500 CP. Claim it quickly or Ema will take it and buy lipstick",
         type: "add",
         value: 1500,
         icon: "🌧️",
@@ -348,7 +348,7 @@ const outcomes = [
     {
         title: "HALF GONE",
         description:
-            "You lost 50% of your CP because Momo ate Biryani with it",
+            "Momo ate biryani with 50% of your CP",
         type: "percentSubtract",
         value: 50,
         icon: "💀",
@@ -358,7 +358,7 @@ const outcomes = [
     {
         title: "BREAK EVEN",
         description:
-            "Your 500 CP roll cost was refunded cz you're just seenzoning.",
+            "You're just seenzoning, so you got nothing",
         type: "refund",
         value: 500,
         icon: "😐",
@@ -383,7 +383,7 @@ const outcomes = [
     {
         title: "CHAOS DAMAGE",
         description:
-            "You lost 75% of your CP for fake compliment.",
+            "Kirmada took 75% of your CP to spend it for his Ayesha. OMG but which Ayesha? Find out soon!",
         type: "percentSubtract",
         value: 75,
         icon: "🔥",
@@ -393,7 +393,7 @@ const outcomes = [
     {
         title: "DOUBLE CHAOS",
         description:
-            "Pranav ran out of cigarettes. Your Chaos Points doubled!",
+            "Pranav have enough cigarettes. so your CP doubled",
         type: "double",
         icon: "👑",
         weight: 4
@@ -407,7 +407,7 @@ const outcomes = [
     {
         title: "MEGA JACKPOT",
         description:
-            " Niko studied today. You gained 5,000 CP!",
+            " Ayesha AAsia didn't talk about marvel today, so free 5000 CP",
         type: "add",
         value: 5000,
         icon: "⚡",
@@ -417,7 +417,7 @@ const outcomes = [
     {
         title: "TRIPLE CHAOS",
         description:
-            "Ayesha left GC for 999th time. Your Chaos Points tripled!",
+            "Ayesha left GC for 3rd time. So your Chaos Points tripled!",
         type: "triple",
         icon: "🔥",
         weight: 1
@@ -464,7 +464,7 @@ const outcomes = [
     {
         title: "MYSTERY GIFT",
         description:
-            "Avi lost his 2,000 CP. Take it and run!",
+            "Avi left his 2,000 CP. Take it and run!",
         type: "add",
         value: 2000,
         icon: "🎁",
@@ -514,7 +514,7 @@ const outcomes = [
     {
         title: "ABSOLUTE UNIT",
         description:
-            "You gained 10,000 CP. WHAT?!",
+            "You gained 10,000 CP. WHAT?! YOU GOT THE LEGENDARY SPIN OF THE GAME!",
         type: "add",
         value: 10000,
         icon: "🗿",

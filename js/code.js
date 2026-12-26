@@ -37,9 +37,9 @@ const BREAK_DURATION = 5 * 1000;
 
 
 const TOP_REWARDS = {
-    1: 500,
-    2: 250,
-    3: 100
+    1: 2000,
+    2: 1000,
+    3: 500
 };
 
 

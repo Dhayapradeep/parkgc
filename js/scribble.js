@@ -12,6 +12,8 @@ import {
 
     onChildAdded,
 
+    onChildRemoved,
+
     push,
 
     runTransaction,
@@ -40,376 +42,11 @@ import {
 
 } from "../firebase.js";
 
+import {
 
+    pickThreeScribbleWords
 
-/* =========================================================
-
-   WORD BANK (350+ Curated Fun Words across Difficulties)
-
-   ========================================================= */
-
-const WORD_BANK = {
-
-    // =====================================================
-    // EASY — 100 WORDS
-    // Simple objects, animals, food, nature and body parts
-    // =====================================================
-
-    easy: [
-
-        "apple",
-        "banana",
-        "cat",
-        "dog",
-        "sun",
-        "moon",
-        "star",
-        "tree",
-        "car",
-        "boat",
-
-        "fish",
-        "bird",
-        "hat",
-        "shoe",
-        "house",
-        "clock",
-        "book",
-        "door",
-        "eye",
-        "smile",
-
-        "ball",
-        "cake",
-        "cup",
-        "bed",
-        "chair",
-        "table",
-        "fork",
-        "spoon",
-        "duck",
-        "frog",
-
-        "egg",
-        "milk",
-        "pizza",
-        "cookie",
-        "cloud",
-        "rain",
-        "snow",
-        "heart",
-        "flower",
-        "leaf",
-
-        "key",
-        "ring",
-        "sock",
-        "shirt",
-        "pants",
-        "box",
-        "bell",
-        "drum",
-        "flag",
-        "kite",
-
-        "baby",
-        "hand",
-        "nose",
-        "ear",
-        "foot",
-        "bone",
-        "coin",
-        "road",
-        "ship",
-        "tent",
-
-        "bus",
-        "train",
-        "plane",
-        "sword",
-        "crown",
-        "lamp",
-        "soap",
-        "brush",
-        "pencil",
-        "pen",
-
-        "orange",
-        "watermelon",
-        "grapes",
-        "carrot",
-        "tomato",
-        "mushroom",
-        "ice",
-        "fire",
-        "rainbow",
-        "cloud",
-
-        "house",
-        "treehouse",
-        "bicycle",
-        "motorcycle",
-        "truck",
-        "taxi",
-        "rocket",
-        "balloon",
-        "umbrella",
-        "camera",
-
-        "phone",
-        "gift",
-        "candle",
-        "guitar",
-        "drumstick",
-        "starfish",
-        "butterfly",
-        "snail",
-        "bee",
-        "turtle"
-
-    ],
-
-
-    // =====================================================
-    // MEDIUM — 100 WORDS
-    // More detailed objects, animals, people and activities
-    // =====================================================
-
-    medium: [
-
-        "guitar",
-        "rocket",
-        "castle",
-        "bridge",
-        "camera",
-        "spider",
-        "monkey",
-        "turtle",
-        "rabbit",
-        "lion",
-
-        "tiger",
-        "panda",
-        "elephant",
-        "giraffe",
-        "dolphin",
-        "whale",
-        "octopus",
-        "penguin",
-        "kangaroo",
-        "koala",
-
-        "volcano",
-        "island",
-        "desert",
-        "forest",
-        "mountain",
-        "rainbow",
-        "tornado",
-        "anchor",
-        "compass",
-        "shield",
-
-        "helmet",
-        "trophy",
-        "medal",
-        "ticket",
-        "laptop",
-        "phone",
-        "robot",
-        "alien",
-        "ghost",
-        "wizard",
-
-        "pirate",
-        "ninja",
-        "cowboy",
-        "doctor",
-        "chef",
-        "artist",
-        "clown",
-        "zombie",
-        "vampire",
-        "dragon",
-
-        "sandwich",
-        "burger",
-        "popcorn",
-        "pancake",
-        "waffle",
-        "ice cream",
-        "donut",
-        "sushi",
-        "taco",
-        "burrito",
-
-        "keyboard",
-        "speaker",
-        "battery",
-        "candle",
-        "balloon",
-        "fireworks",
-        "telescope",
-        "microscope",
-        "ladder",
-        "umbrella",
-
-        "skateboard",
-        "surfboard",
-        "parachute",
-        "fishing rod",
-        "shopping cart",
-        "mailbox",
-        "traffic light",
-        "stop sign",
-        "street lamp",
-        "campfire",
-
-        "snowman",
-        "sandcastle",
-        "lighthouse",
-        "windmill",
-        "waterfall",
-        "tent",
-        "fountain",
-        "swimming pool",
-        "treehouse",
-        "playground",
-
-        "basketball",
-        "football",
-        "tennis racket",
-        "baseball bat",
-        "bowling ball",
-        "golf club",
-        "skateboard",
-        "roller skates",
-        "drum set",
-        "microphone"
-
-    ],
-
-
-    // =====================================================
-    // HARD — 100 WORDS
-    // Detailed objects, phrases and scenes
-    // =====================================================
-
-    hard: [
-
-        "rollercoaster",
-        "ferris wheel",
-        "carousel",
-        "haunted house",
-        "cotton candy",
-        "bumper cars",
-
-        "labyrinth",
-        "black hole",
-        "supernova",
-        "satellite",
-        "submarine",
-        "hovercraft",
-        "monorail",
-
-        "time machine",
-        "teleporter",
-        "treasure chest",
-        "booby trap",
-        "catapult",
-        "trebuchet",
-
-        "constellation",
-        "hieroglyph",
-        "chameleon",
-        "platypus",
-        "armadillo",
-        "porcupine",
-        "jellyfish",
-
-        "carnival",
-        "fire hydrant",
-        "wind turbine",
-        "waterfall",
-        "quicksand",
-        "avalanche",
-        "meteorite",
-
-        "abusement park",
-        "straightjacket",
-
-        "tightrope",
-        "trapeze",
-        "unicycle",
-        "stilts",
-        "fire eater",
-
-        "jack-o-lantern",
-        "scarecrow",
-        "pinata",
-        "boomerang",
-        "kaleidoscope",
-        "hourglass",
-        "pendulum",
-
-        "pirate ship",
-        "desert island",
-        "treasure map",
-        "secret tunnel",
-        "hidden treasure",
-        "space station",
-        "alien spaceship",
-        "lunar eclipse",
-        "solar eclipse",
-        "shooting star",
-
-        "camping tent",
-        "haunted castle",
-        "snow mountain",
-        "tropical island",
-        "underwater city",
-        "coral reef",
-        "shipwreck",
-        "lighthouse keeper",
-        "hot air balloon",
-        "paragliding",
-
-        "ice skating",
-        "rock climbing",
-        "mountain climbing",
-        "horse riding",
-        "surfing",
-        "scuba diving",
-        "skydiving",
-        "fishing boat",
-        "beach volleyball",
-        "snowball fight",
-
-        "birthday party",
-        "wedding cake",
-        "Christmas tree",
-        "Halloween party",
-        "school bus",
-        "traffic jam",
-        "construction site",
-        "train station",
-        "airport runway",
-        "city skyline",
-
-        "farm house",
-        "windy beach",
-        "rainy day",
-        "snowy village",
-        "desert oasis",
-        "jungle temple",
-        "medieval castle",
-        "space rocket",
-        "robot factory",
-        "underwater submarine"
-
-    ]
-
-};
+} from "./scribble-words.js";
 
 
 
@@ -495,6 +132,8 @@ const toolBucket = document.getElementById("toolBucket");
 
 const toolEraser = document.getElementById("toolEraser");
 
+const toolUndo = document.getElementById("toolUndo");
+
 const toolClear = document.getElementById("toolClear");
 
 
@@ -538,6 +177,14 @@ let currentColor = "#000000";
 let currentSize = 7;
 
 let activeStrokePoints = [];
+
+let activeStrokeGroupId = null;
+
+let renderedStrokes = [];
+
+let undoBusy = false;
+
+let replayRafId = null;
 
 
 
@@ -1011,6 +658,8 @@ function renderRoomState(room) {
 
     }
 
+    updateUndoButtonState();
+
 
 
     // Input state
@@ -1133,7 +782,11 @@ function renderChoosingView(room, isDrawer) {
 
     if (lastRenderedState !== "choosing") {
 
+        renderedStrokes = [];
+
         clearLocalCanvas();
+
+        updateUndoButtonState();
 
         lastRenderedState = "choosing";
 
@@ -1907,7 +1560,13 @@ async function advanceToNextTurn() {
 
     const nextDrawerId = playerOrder[nextIndex] || playerOrder[0];
 
-    const newWordChoices = generateThreeWords();
+    const existingUsed = Array.isArray(room.usedWords)
+        ? room.usedWords
+        : (room.usedWords && typeof room.usedWords === "object" ? Object.values(room.usedWords) : []);
+
+    const newWordChoices = generateThreeWords(existingUsed);
+
+    const updatedUsedWords = [...new Set([...existingUsed, ...newWordChoices])];
 
     const choiceDeadline = Date.now() + 15000;
 
@@ -1926,6 +1585,8 @@ async function advanceToNextTurn() {
         playerOrder: playerOrder,
 
         wordChoices: newWordChoices,
+
+        usedWords: updatedUsedWords,
 
         choiceDeadline: choiceDeadline,
 
@@ -2179,6 +1840,8 @@ if (returnLobbyButton) {
 
                     wordChoices: null,
 
+                    usedWords: null,
+
                     choiceDeadline: null,
 
                     strokes: null,
@@ -2303,11 +1966,15 @@ paintCanvas.addEventListener("pointerdown", (e) => {
 
     if (currentTool === "bucket") {
 
+        const groupId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
         floodFill(pos.x, pos.y, currentColor);
 
         syncStroke({
 
             type: "fill",
+
+            groupId,
 
             x: pos.x,
 
@@ -2324,6 +1991,8 @@ paintCanvas.addEventListener("pointerdown", (e) => {
 
 
     isDrawing = true;
+
+    activeStrokeGroupId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
     activeStrokePoints = [pos.x, pos.y];
 
@@ -2363,6 +2032,8 @@ paintCanvas.addEventListener("pointermove", (e) => {
 
             type: "stroke",
 
+            groupId: activeStrokeGroupId,
+
             tool: currentTool,
 
             color: currentTool === "eraser" ? "#ffffff" : currentColor,
@@ -2395,6 +2066,8 @@ function endStroke() {
 
             type: "stroke",
 
+            groupId: activeStrokeGroupId,
+
             tool: currentTool,
 
             color: currentTool === "eraser" ? "#ffffff" : currentColor,
@@ -2408,6 +2081,8 @@ function endStroke() {
     }
 
     activeStrokePoints = [];
+
+    activeStrokeGroupId = null;
 
 }
 
@@ -2691,6 +2366,118 @@ async function syncStroke(strokeData) {
 
 
 
+function applyStrokeOperation(stroke) {
+
+    if (!stroke) return;
+
+    if (stroke.type === "clear") {
+
+        clearLocalCanvas();
+
+    } else if (stroke.type === "fill") {
+
+        floodFill(stroke.x, stroke.y, stroke.color);
+
+    } else if (stroke.type === "stroke") {
+
+        drawFullStroke(stroke.points, stroke.color, stroke.size);
+
+    }
+
+}
+
+
+
+function scheduleReplayCanvas() {
+
+    if (replayRafId) return;
+
+    replayRafId = requestAnimationFrame(() => {
+
+        replayRafId = null;
+
+        clearLocalCanvas();
+
+        for (const item of renderedStrokes) {
+
+            applyStrokeOperation(item.data);
+
+        }
+
+    });
+
+}
+
+
+
+function updateUndoButtonState() {
+
+    if (!toolUndo) return;
+
+    toolUndo.disabled = !isCurrentDrawer() || renderedStrokes.length === 0 || undoBusy;
+
+}
+
+
+
+async function undoLastAction() {
+
+    if (!isCurrentDrawer() || undoBusy || renderedStrokes.length === 0 || !currentRoomCode) return;
+
+    undoBusy = true;
+
+    updateUndoButtonState();
+
+    try {
+
+        const last = renderedStrokes[renderedStrokes.length - 1];
+
+        const targetGroupId = last?.data?.groupId;
+
+        const updates = {};
+
+        if (targetGroupId) {
+
+            for (const item of renderedStrokes) {
+
+                if (item.data?.groupId === targetGroupId) {
+
+                    updates[item.key] = null;
+
+                }
+
+            }
+
+        } else if (last?.key) {
+
+            updates[last.key] = null;
+
+        }
+
+        const keys = Object.keys(updates);
+
+        if (keys.length > 0) {
+
+            await update(ref(database, `scribbleRooms/${currentRoomCode}/strokes`), updates);
+
+        }
+
+    } catch (e) {
+
+        console.error("Failed to undo stroke:", e);
+
+    } finally {
+
+        undoBusy = false;
+
+        updateUndoButtonState();
+
+    }
+
+}
+
+
+
 function listenToStrokes() {
 
     const strokesRef = ref(database, `scribbleRooms/${currentRoomCode}/strokes`);
@@ -2699,23 +2486,37 @@ function listenToStrokes() {
 
     onChildAdded(strokesRef, (snapshot) => {
 
+        const key = snapshot.key;
+
         const stroke = snapshot.val();
 
-        if (!stroke) return;
+        if (!stroke || !key) return;
+
+        renderedStrokes.push({ key, data: stroke });
+
+        applyStrokeOperation(stroke);
+
+        updateUndoButtonState();
+
+    });
 
 
 
-        if (stroke.type === "clear") {
+    onChildRemoved(strokesRef, (snapshot) => {
 
-            clearLocalCanvas();
+        const removedKey = snapshot.key;
 
-        } else if (stroke.type === "fill") {
+        if (!removedKey) return;
 
-            floodFill(stroke.x, stroke.y, stroke.color);
+        const beforeLen = renderedStrokes.length;
 
-        } else if (stroke.type === "stroke") {
+        renderedStrokes = renderedStrokes.filter((item) => item.key !== removedKey);
 
-            drawFullStroke(stroke.points, stroke.color, stroke.size);
+        if (renderedStrokes.length !== beforeLen) {
+
+            scheduleReplayCanvas();
+
+            updateUndoButtonState();
 
         }
 
@@ -2755,15 +2556,47 @@ if (toolBucket) {
 
 
 
+if (toolUndo) {
+
+    toolUndo.addEventListener("click", undoLastAction);
+
+}
+
+
+
+document.addEventListener("keydown", (e) => {
+
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z") {
+
+        const active = document.activeElement;
+
+        if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA")) return;
+
+        if (isCurrentDrawer()) {
+
+            e.preventDefault();
+
+            undoLastAction();
+
+        }
+
+    }
+
+});
+
+
+
 if (toolClear) {
 
     toolClear.addEventListener("click", async () => {
 
         if (!isCurrentDrawer()) return;
 
+        const groupId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
         clearLocalCanvas();
 
-        await syncStroke({ type: "clear" });
+        await syncStroke({ type: "clear", groupId });
 
     });
 
@@ -3091,23 +2924,9 @@ function renderPlayerLeaderboard(room) {
 
 ========================================================= */
 
-function generateThreeWords() {
+function generateThreeWords(usedInGame = []) {
 
-    const easyWord = getRandomWord(WORD_BANK.easy);
-
-    const medWord = getRandomWord(WORD_BANK.medium);
-
-    const hardWord = getRandomWord(WORD_BANK.hard);
-
-    return [easyWord, medWord, hardWord];
-
-}
-
-
-
-function getRandomWord(list) {
-
-    return list[Math.floor(Math.random() * list.length)];
+    return pickThreeScribbleWords(usedInGame);
 
 }
 

@@ -17,6 +17,10 @@ import {
     database
 } from "../firebase.js";
 
+import {
+    pickThreeScribbleWords
+} from "./scribble-words.js";
+
 /* =========================
    FIREBASE AUTH
 ========================= */
@@ -482,64 +486,7 @@ if (startGameButton) {
             const playerIds = players.map(p => p.id);
 
 
-            const WORD_SAMPLE = {
-
-                easy: [
-                    "apple",
-                    "banana",
-                    "cat",
-                    "dog",
-                    "sun",
-                    "moon",
-                    "star",
-                    "tree",
-                    "car",
-                    "boat",
-                    "fish",
-                    "clock",
-                    "cake",
-                    "duck",
-                    "cloud"
-                ],
-
-                medium: [
-                    "guitar",
-                    "rocket",
-                    "castle",
-                    "bridge",
-                    "camera",
-                    "spider",
-                    "monkey",
-                    "turtle",
-                    "robot",
-                    "alien",
-                    "ghost",
-                    "wizard",
-                    "dragon",
-                    "pizza"
-                ],
-
-                hard: [
-                    "rollercoaster",
-                    "ferris wheel",
-                    "labyrinth",
-                    "black hole",
-                    "supernova",
-                    "submarine",
-                    "time machine",
-                    "treasure chest",
-                    "kaleidoscope"
-                ]
-            };
-
-
-            const pickRandomWord = (arr) =>
-                arr[Math.floor(Math.random() * arr.length)];
-
-
-            const c1 = pickRandomWord(WORD_SAMPLE.easy);
-            const c2 = pickRandomWord(WORD_SAMPLE.medium);
-            const c3 = pickRandomWord(WORD_SAMPLE.hard);
+            const firstWordChoices = pickThreeScribbleWords([]);
 
 
             const updates = {
@@ -559,11 +506,9 @@ if (startGameButton) {
 
                 playerOrder: playerIds,
 
-                wordChoices: [
-                    c1,
-                    c2,
-                    c3
-                ],
+                wordChoices: firstWordChoices,
+
+                usedWords: firstWordChoices,
 
                 choiceDeadline:
                     Date.now() + 15000,
