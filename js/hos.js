@@ -1,5 +1,6 @@
 import {
     ref,
+    get,
     onValue
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js";
 
@@ -106,7 +107,9 @@ if (backButton) {
 ========================= */
 
 let latestUsers = [];
+let latestPresence = {};
 let statusRefreshTimer = null;
+let presenceListenerStarted = false;
 
 onAuthStateChanged(
     auth,
@@ -136,7 +139,7 @@ onAuthStateChanged(
    LOAD LEADERBOARD
 ========================= */
 
-function loadLeaderboard(
+async function loadLeaderboard(
     currentUserId
 ) {
 
@@ -147,119 +150,88 @@ function loadLeaderboard(
         );
 
 
-    onValue(
-        usersRef,
-        function (snapshot) {
+    try {
+        // One-time read of /users so heartbeats never re-download all profile pictures!
+        const snapshot = await get(usersRef);
 
-            if (!leaderboardList) {
-
-                return;
-
-            }
-
-
-            leaderboardList.innerHTML =
-                "";
-
-
-            /* =========================
-               NO USERS
-            ========================= */
-
-            if (!snapshot.exists()) {
-
-                leaderboardList.innerHTML =
-                    `
-                    <div class="empty-message">
-                        NO MEMBERS HAVE ENTERED
-                        THE CHAOS YET.
-                    </div>
-                    `;
-
-
-                return;
-
-            }
-
-
-            const usersObject =
-                snapshot.val();
-
-
-            /* =========================
-               CONVERT FIREBASE OBJECT
-               TO ARRAY
-            ========================= */
-
-            latestUsers =
-                Object.entries(
-                    usersObject
-                )
-                .map(
-                    function (
-                        [uid, user]
-                    ) {
-
-                        return {
-
-                            uid: uid,
-
-                            username:
-                                user.username ||
-                                "Unknown",
-
-                            badge:
-                                user.badge ||
-                                "NEWBIE",
-
-                            profilePicture:
-                                user.profilePicture ||
-                                null,
-
-                            chaosPoints:
-                                Number(
-                                    user.chaosPoints
-                                ) || 0,
-
-                            online: user.online === true,
-
-                            lastSeen: Number(user.lastSeen) || 0
-
-                        };
-
-                    }
-                );
-
-
-            /* =========================
-               SORT BY CHAOS POINTS
-            ========================= */
-
-            latestUsers.sort(
-                function (
-                    a,
-                    b
-                ) {
-
-                    return (
-                        b.chaosPoints -
-                        a.chaosPoints
-                    );
-
-                }
-            );
-
-            renderLeaderboardRows(currentUserId);
-
-            if (!statusRefreshTimer) {
-                statusRefreshTimer = setInterval(() => {
-                    renderLeaderboardRows(currentUserId);
-                }, 30000);
-            }
-
+        if (!leaderboardList) {
+            return;
         }
-    );
 
+        leaderboardList.innerHTML = "";
+
+        if (!snapshot.exists()) {
+            leaderboardList.innerHTML = `
+                <div class="empty-message">
+                    NO MEMBERS HAVE ENTERED
+                    THE CHAOS YET.
+                </div>
+            `;
+            return;
+        }
+
+        const usersObject = snapshot.val();
+
+        latestUsers = Object.entries(usersObject).map(function ([uid, user]) {
+            return {
+                uid: uid,
+                username: user.username || "Unknown",
+                badge: user.badge || "NEWBIE",
+                profilePicture: user.profilePicture || null,
+                chaosPoints: Number(user.chaosPoints) || 0,
+                online: user.online === true,
+                lastSeen: Number(user.lastSeen) || 0
+            };
+        });
+
+        latestUsers.sort(function (a, b) {
+            return b.chaosPoints - a.chaosPoints;
+        });
+
+        renderLeaderboardRows(currentUserId);
+
+        // Live listener ONLY on tiny top-level /presence (~40 bytes/user)
+        if (!presenceListenerStarted) {
+            presenceListenerStarted = true;
+            onValue(ref(database, "presence"), (snap) => {
+                latestPresence = snap.exists() ? snap.val() : {};
+                updateLeaderboardActivityBadges();
+            });
+        }
+
+        if (!statusRefreshTimer) {
+            statusRefreshTimer = setInterval(updateLeaderboardActivityBadges, 30000);
+        }
+    } catch (err) {
+        console.error("Failed to load leaderboard:", err);
+        if (leaderboardList) {
+            leaderboardList.innerHTML = `
+                <div class="empty-message">
+                    UNABLE TO LOAD LEADERBOARD RIGHT NOW.
+                </div>
+            `;
+        }
+    }
+
+}
+
+function getEffectivePresence(uid, user) {
+    const p = latestPresence?.[uid];
+    if (p) return p;
+    return { online: user?.online === true, lastSeen: Number(user?.lastSeen) || 0 };
+}
+
+function updateLeaderboardActivityBadges() {
+    if (!leaderboardList) return;
+    latestUsers.forEach((user) => {
+        const el = leaderboardList.querySelector(`.player-activity[data-uid="${user.uid}"]`);
+        if (!el) return;
+        const pres = getEffectivePresence(user.uid, user);
+        const activeNow = isUserActiveNow(pres);
+        const label = activeNow ? "ACTIVE" : formatLastSeen(pres.lastSeen);
+        el.className = `player-activity ${activeNow ? "is-active" : "is-inactive"}`;
+        el.innerHTML = `<span class="activity-dot"></span>${escapeHTML(label)}`;
+    });
 }
 
 function renderLeaderboardRows(currentUserId) {
@@ -444,10 +416,11 @@ function renderLeaderboardRows(currentUserId) {
    CREATE CONTENT
 ========================= */
 
-const activeNow = isUserActiveNow(user);
+const pres = getEffectivePresence(user.uid, user);
+const activeNow = isUserActiveNow(pres);
 const activityLabel = activeNow
     ? "ACTIVE"
-    : formatLastSeen(user.lastSeen);
+    : formatLastSeen(pres.lastSeen);
 
 item.innerHTML =
     `
@@ -493,7 +466,7 @@ item.innerHTML =
         </div>
 
 
-        <div class="player-activity ${activeNow ? "is-active" : "is-inactive"}">
+        <div class="player-activity ${activeNow ? "is-active" : "is-inactive"}" data-uid="${user.uid}">
             <span class="activity-dot"></span>
             ${escapeHTML(activityLabel)}
         </div>

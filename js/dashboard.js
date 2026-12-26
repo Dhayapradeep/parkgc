@@ -1,5 +1,6 @@
 import {
     ref,
+    get,
     onValue,
     runTransaction
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js";
@@ -637,8 +638,9 @@ if (activeMembersList) {
         );
 
 
-    onValue(
-        usersRef,
+    // One-time read instead of live listener so heartbeat/CP updates never
+    // re-download every member's profile picture!
+    get(usersRef).then(
         function (snapshot) {
 
             activeMembersList.innerHTML =
@@ -732,7 +734,9 @@ if (activeMembersList) {
             );
 
         }
-    );
+    ).catch(function (err) {
+        console.error("Failed to load 24/7 members:", err);
+    });
 
 }
 

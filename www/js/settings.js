@@ -242,41 +242,29 @@ profileInput.addEventListener(
         try {
 
             profileMessage.textContent =
-                "Uploading...";
+                "Optimizing & uploading...";
 
 
-            const reader =
-                new FileReader();
+            const imageData =
+                await compressProfileImage(file, 200, 0.72);
 
 
-            reader.onload =
-                async function () {
-
-                    const imageData =
-                        reader.result;
-
-
-                    await set(
-                        ref(
-                            database,
-                            `users/${currentUser.uid}/profilePicture`
-                        ),
-                        imageData
-                    );
+            await set(
+                ref(
+                    database,
+                    `users/${currentUser.uid}/profilePicture`
+                ),
+                imageData
+            );
 
 
-                    showProfilePicture(
-                        imageData
-                    );
+            showProfilePicture(
+                imageData
+            );
 
 
-                    profileMessage.textContent =
-                        "Profile picture added ✓";
-
-                };
-
-
-            reader.readAsDataURL(file);
+            profileMessage.textContent =
+                "Profile picture added ✓";
 
         }
 
@@ -295,6 +283,47 @@ profileInput.addEventListener(
 
     }
 );
+
+function compressProfileImage(file, maxSize = 200, quality = 0.72) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image file."));
+        reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Could not decode image."));
+            img.onload = () => {
+                let width = img.naturalWidth || img.width;
+                let height = img.naturalHeight || img.height;
+
+                if (width > maxSize || height > maxSize) {
+                    if (width >= height) {
+                        height = Math.max(1, Math.round((height * maxSize) / width));
+                        width = maxSize;
+                    } else {
+                        width = Math.max(1, Math.round((width * maxSize) / height));
+                        height = maxSize;
+                    }
+                }
+
+                const canvas = document.createElement("canvas");
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext("2d");
+                if (!ctx) {
+                    reject(new Error("Canvas unavailable."));
+                    return;
+                }
+                ctx.fillStyle = "#111116";
+                ctx.fillRect(0, 0, width, height);
+                ctx.drawImage(img, 0, 0, width, height);
+
+                resolve(canvas.toDataURL("image/jpeg", quality));
+            };
+            img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
 
 
 /* =========================

@@ -34,10 +34,16 @@ export function getServerNowMs() {
     return Date.now() + serverTimeOffsetMs;
 }
 
+/**
+ * IMPORTANT (bandwidth fix):
+ * Presence is stored at top-level `presence/{uid}` — NOT inside `users/{uid}`!
+ * That way heartbeats are ~40 bytes and NEVER trigger re-downloads of
+ * multi-MB profile pictures inside `/users`.
+ */
 function writeOnlineNow(isOnline = true) {
     if (!activeDatabase || !activeUid) return;
-    const userRef = ref(activeDatabase, `users/${activeUid}`);
-    update(userRef, {
+    const presenceRef = ref(activeDatabase, `presence/${activeUid}`);
+    update(presenceRef, {
         online: isOnline,
         lastSeen: serverTimestamp()
     }).catch(() => {});
@@ -48,7 +54,6 @@ function handleVisibilityChange() {
     if (document.visibilityState === "visible") {
         writeOnlineNow(true);
     } else if (document.visibilityState === "hidden") {
-        // Stamp lastSeen immediately when switching apps/tabs on mobile
         writeOnlineNow(false);
     }
 }
@@ -65,8 +70,8 @@ function handlePageHide() {
 
 /**
  * Tracks a signed-in user's real-time online status and lastSeen timestamp
- * under `users/{uid}/online` and `users/{uid}/lastSeen` with Firebase server
- * time sync, visibility/focus updates, and onDisconnect fallback.
+ * under `presence/{uid}` with server time sync, visibility/focus hooks,
+ * and onDisconnect fallback.
  */
 export function startPresenceTracking(database, uid) {
     if (!database || !uid) return;
@@ -81,8 +86,8 @@ export function startPresenceTracking(database, uid) {
     activeDatabase = database;
 
     const connectedRef = ref(database, ".info/connected");
-    const onlineRef = ref(database, `users/${uid}/online`);
-    const lastSeenRef = ref(database, `users/${uid}/lastSeen`);
+    const onlineRef = ref(database, `presence/${uid}/online`);
+    const lastSeenRef = ref(database, `presence/${uid}/lastSeen`);
 
     unsubscribeConnected = onValue(connectedRef, (snap) => {
         if (snap.val() !== true) return;
@@ -107,11 +112,11 @@ export function startPresenceTracking(database, uid) {
         listenersAttached = true;
     }
 
-    // Tight 30s heartbeat keeps active players fresh without heavy traffic
+    // Gentle 2-minute heartbeat (only while tab is visible) — tiny ~40B write on /presence/{uid}
     heartbeatTimer = setInterval(() => {
         if (document.visibilityState !== "visible") return;
         writeOnlineNow(true);
-    }, 30000);
+    }, 120000);
 }
 
 export function stopPresenceTracking() {
@@ -138,22 +143,21 @@ export async function markUserOffline(database, uid) {
     if (!database || !uid) return;
     stopPresenceTracking();
     try {
-        await set(ref(database, `users/${uid}/online`), false);
-        await set(ref(database, `users/${uid}/lastSeen`), serverTimestamp());
+        await set(ref(database, `presence/${uid}/online`), false);
+        await set(ref(database, `presence/${uid}/lastSeen`), serverTimestamp());
     } catch (err) {
         console.warn("Failed to mark offline:", err?.message || err);
     }
 }
 
-// 2-minute staleness threshold (heartbeat fires every 30s when visible)
-const ONLINE_STALE_MS = 2 * 60 * 1000;
+// 3.5-minute staleness threshold (matches 2-minute visible heartbeat with buffer)
+const ONLINE_STALE_MS = 3.5 * 60 * 1000;
 
-export function isUserActiveNow(user) {
-    if (!user || user.online !== true) return false;
-    const last = Number(user.lastSeen || 0);
+export function isUserActiveNow(status) {
+    if (!status || status.online !== true) return false;
+    const last = Number(status.lastSeen || 0);
     if (!last) return false;
-    const diff = getServerNowMs() - last;
-    return diff < ONLINE_STALE_MS;
+    return getServerNowMs() - last < ONLINE_STALE_MS;
 }
 
 export function formatLastSeen(timestamp) {

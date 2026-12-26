@@ -5,6 +5,7 @@ import {
 
 import {
     ref,
+    get,
     onValue
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js";
 
@@ -79,7 +80,9 @@ const closePfp =
 ========================= */
 
 let latestMembers = [];
+let latestPresence = {};
 let statusRefreshTimer = null;
+let presenceListenerStarted = false;
 
 onAuthStateChanged(
     auth,
@@ -107,7 +110,7 @@ onAuthStateChanged(
    LOAD MEMBERS
 ========================= */
 
-function loadMembers() {
+async function loadMembers() {
 
     const usersRef =
         ref(
@@ -115,56 +118,52 @@ function loadMembers() {
             "users"
         );
 
+    try {
+        // One-time read of /users (avoids re-downloading all base64 avatars on every heartbeat!)
+        const snapshot = await get(usersRef);
 
-    onValue(
-        usersRef,
-        function (snapshot) {
-
-            membersList.innerHTML =
-                "";
-
-
-            if (!snapshot.exists()) {
-
-                memberCount.textContent =
-                    "0";
-
-
-                statusText.textContent =
-                    "NO MEMBERS";
-
-
-                membersList.innerHTML = `
-
-                    <div class="empty">
-                        No members found.
-                    </div>
-
-                `;
-
-                return;
-
-            }
-
-
-            const users =
-                snapshot.val();
-
-
-            latestMembers =
-                Object.entries(users);
-
-
-            renderMembersList();
-
-
-            if (!statusRefreshTimer) {
-                statusRefreshTimer = setInterval(renderMembersList, 30000);
-            }
-
+        if (!snapshot.exists()) {
+            memberCount.textContent = "0";
+            statusText.textContent = "NO MEMBERS";
+            membersList.innerHTML = `
+                <div class="empty">
+                    No members found.
+                </div>
+            `;
+            return;
         }
-    );
 
+        const users = snapshot.val();
+        latestMembers = Object.entries(users);
+        renderMembersList();
+
+        // Live listener ONLY on tiny top-level /presence (~40 bytes/user)
+        if (!presenceListenerStarted) {
+            presenceListenerStarted = true;
+            onValue(ref(database, "presence"), (snap) => {
+                latestPresence = snap.exists() ? snap.val() : {};
+                renderMembersList();
+            });
+        }
+
+        if (!statusRefreshTimer) {
+            statusRefreshTimer = setInterval(renderMembersList, 30000);
+        }
+    } catch (err) {
+        console.error("Failed to load members:", err);
+        membersList.innerHTML = `
+            <div class="empty">
+                Unable to load members right now.
+            </div>
+        `;
+    }
+
+}
+
+function getEffectivePresence(uid, user) {
+    const p = latestPresence?.[uid];
+    if (p) return p;
+    return { online: user?.online === true, lastSeen: Number(user?.lastSeen) || 0 };
 }
 
 
@@ -173,13 +172,15 @@ function renderMembersList() {
             membersList.innerHTML = "";
 
             const members = [...latestMembers].sort((a, b) => {
-                const aActive = isUserActiveNow(a[1]);
-                const bActive = isUserActiveNow(b[1]);
+                const aPres = getEffectivePresence(a[0], a[1]);
+                const bPres = getEffectivePresence(b[0], b[1]);
+                const aActive = isUserActiveNow(aPres);
+                const bActive = isUserActiveNow(bPres);
                 if (aActive !== bActive) return aActive ? -1 : 1;
-                return (Number(b[1]?.lastSeen) || 0) - (Number(a[1]?.lastSeen) || 0);
+                return (Number(bPres?.lastSeen) || 0) - (Number(aPres?.lastSeen) || 0);
             });
 
-            const activeCount = members.filter(([, u]) => isUserActiveNow(u)).length;
+            const activeCount = members.filter(([uid, u]) => isUserActiveNow(getEffectivePresence(uid, u))).length;
 
 
             /* =========================
@@ -225,10 +226,11 @@ function renderMembersList() {
                         user.profilePicture ||
                         null;
 
-                    const activeNow = isUserActiveNow(user);
+                    const pres = getEffectivePresence(uid, user);
+                    const activeNow = isUserActiveNow(pres);
                     const activityLabel = activeNow
                         ? "ACTIVE"
-                        : formatLastSeen(user.lastSeen);
+                        : formatLastSeen(pres.lastSeen);
 
 
                     /* =========================
