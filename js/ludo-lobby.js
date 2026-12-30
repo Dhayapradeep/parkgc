@@ -219,9 +219,12 @@ createRoomBtn.addEventListener("click", async () => {
 
 joinRoomBtn.addEventListener("click", joinRoom);
 
+
 async function joinRoom() {
     if (!currentUser || busy) return;
+
     const code = roomCodeInput.value.trim().toUpperCase();
+
     if (!isValidRoomCode(code)) {
         showMessage("Enter a valid 6-character room code.");
         return;
@@ -231,26 +234,71 @@ async function joinRoom() {
     showMessage("Joining room...", "success");
 
     try {
+        // First, fetch the existing room
+        const initialSnap = await get(roomRef(code));
+
+        if (!initialSnap.exists()) {
+            throw new Error("Room not found. Check the code.");
+        }
+
+        const initialRoom = initialSnap.val();
+
+        if (initialRoom.status !== "waiting") {
+            throw new Error("This game has already started.");
+        }
+
+        if (!initialRoom.players) {
+            throw new Error("Room player data is missing.");
+        }
+
+        // Run transaction
         const res = await runTransaction(
             roomRef(code),
             (room) => {
-                if (!room || room.status !== "waiting" || !room.players) return;
 
-                if (room.players[currentUser.uid]) {
-                    room.players[currentUser.uid].connected = true;
-                    return room;
+                // Fallback to the room fetched above
+                const baseRoom = room || initialRoom;
+
+                if (
+                    !baseRoom ||
+                    baseRoom.status !== "waiting" ||
+                    !baseRoom.players
+                ) {
+                    return;
                 }
 
-                const roomMax = getRoomMaxPlayers(room);
+                const players = { ...baseRoom.players };
+
+                // Reconnect existing player
+                if (players[currentUser.uid]) {
+                    players[currentUser.uid] = {
+                        ...players[currentUser.uid],
+                        connected: true
+                    };
+
+                    return {
+                        ...baseRoom,
+                        players
+                    };
+                }
+
+                const roomMax = getRoomMaxPlayers(baseRoom);
                 const roomColors = ALL_COLORS.slice(0, roomMax);
-                const existing = Object.values(room.players);
+                const existing = Object.values(players);
+
                 if (existing.length >= roomMax) return;
 
-                const usedColors = new Set(existing.map((p) => p.color));
-                const freeSeat = roomColors.findIndex((c) => !usedColors.has(c));
+                const usedColors = new Set(
+                    existing.map((p) => p.color)
+                );
+
+                const freeSeat = roomColors.findIndex(
+                    (color) => !usedColors.has(color)
+                );
+
                 if (freeSeat === -1) return;
 
-                room.players[currentUser.uid] = {
+                players[currentUser.uid] = {
                     uid: currentUser.uid,
                     username: currentUsername,
                     color: roomColors[freeSeat],
@@ -259,31 +307,55 @@ async function joinRoom() {
                     joinedAt: Date.now()
                 };
 
-                return room;
+                return {
+                    ...baseRoom,
+                    players
+                };
             },
             { applyLocally: false }
         );
 
         if (!res.committed) {
             const snap = await get(roomRef(code));
-            if (!snap.exists()) throw new Error("Room not found. Check the code.");
+
+            if (!snap.exists()) {
+                throw new Error("Room no longer exists.");
+            }
+
             const latest = snap.val();
+            const latestPlayers = latest.players || {};
             const latestMax = getRoomMaxPlayers(latest);
-            if (latest.status !== "waiting") throw new Error("This game has already started.");
-            if (Object.keys(latest.players || {}).length >= latestMax) throw new Error(`This room is full (${latestMax} / ${latestMax}).`);
-            throw new Error("Could not join the room. Please try again.");
+
+            if (latest.status !== "waiting") {
+                throw new Error("This game has already started.");
+            }
+
+            if (Object.keys(latestPlayers).length >= latestMax) {
+                throw new Error(
+                    `This room is full (${latestMax}/${latestMax}).`
+                );
+            }
+
+            throw new Error(
+                "Firebase transaction was not committed. Check database permissions and room data."
+            );
         }
 
         currentRoomCode = code;
+
         showMessage("Joined the room!", "success");
+
         listenToRoom(code);
+
     } catch (err) {
         console.error("LUDO JOIN ERROR:", err);
         showMessage(err.message || "Unable to join room.");
+
     } finally {
         setBusy(false);
     }
 }
+
 
 function listenToRoom(code) {
     stopRoomListener();
