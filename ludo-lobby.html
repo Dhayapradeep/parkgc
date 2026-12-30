@@ -26,7 +26,7 @@
             <p class="small-title">CLASSIC BOARD</p>
             <h1>LUDO</h1>
             <p class="subtitle">
-                Roll the dice. Race all 4 tokens home. Up to 4 players battle for Chaos Points.
+                Roll the dice. Race all 4 tokens home. Up to 6 players battle for Chaos Points.
             </p>
         </section>
 
@@ -38,8 +38,17 @@
 
             <h2>🎲 ENTER THE GAME</h2>
             <p>
-                Create a room or join a friend's room (2–4 players).
+                Choose room size (4, 5, or 6 players) or join a friend's room.
             </p>
+
+            <div class="size-selector-wrap">
+                <span class="size-label">ROOM SIZE (HOST CHOICE)</span>
+                <div class="size-selector" role="group" aria-label="Select number of players">
+                    <button type="button" class="size-option active" data-size="4">4 PLAYERS<span>Classic</span></button>
+                    <button type="button" class="size-option" data-size="5">5 PLAYERS<span>Hex Board</span></button>
+                    <button type="button" class="size-option" data-size="6">6 PLAYERS<span>Hex Board</span></button>
+                </div>
+            </div>
 
             <button id="createRoomBtn" class="primary-button" type="button">
                 CREATE ROOM
@@ -98,7 +107,7 @@
                     START GAME
                 </button>
                 <p id="hostHint" class="host-hint">
-                    Minimum 2 players required (up to 4 players).
+                    Minimum 2 players required (up to 6 players).
                 </p>
             </div>
 
@@ -116,27 +125,27 @@
 
             <div class="rule">
                 <span>1</span>
-                <p>Supports 2 to 4 players: Red, Green, Yellow, and Blue.</p>
+                <p>Host picks <strong>4, 5, or 6 players</strong>: Red, Green, Yellow, Blue, Purple, and Orange (classic square for 4, hexagonal board for 5–6).</p>
             </div>
 
             <div class="rule">
                 <span>2</span>
-                <p>Roll a <strong>6</strong> to bring a token out of base. Rolling a 6, capturing a rival, or reaching home earns an extra turn.</p>
+                <p>Roll a <strong>6</strong> to bring a token out of base. Rolling a 6, capturing a single rival, or reaching home earns an extra turn.</p>
             </div>
 
             <div class="rule">
                 <span>3</span>
-                <p>Star squares and starting squares are safe zones where tokens cannot be captured.</p>
+                <p>Star squares, starting squares, and <strong>double-stacked same-color coins</strong> are safe — opponents must share a stacked square instead of capturing.</p>
             </div>
 
             <div class="rule">
                 <span>4</span>
-                <p>Roll the exact number needed to bring all 4 tokens to the center triangle.</p>
+                <p>Anyone can vote to kick any player (even the host). Majority removes them instantly with <strong>-500 CP</strong>: <strong>2+ votes (4p)</strong> • <strong>3+ votes (5p)</strong> • <strong>4+ votes (6p)</strong>.</p>
             </div>
 
             <div class="rule">
                 <span>5</span>
-                <p>Rewards: <strong>1st +3,000 CP</strong> • <strong>2nd +2,000 CP</strong> • <strong>3rd +1,000 CP</strong> • <strong>4th -500 CP</strong>.</p>
+                <p>Rewards: <strong>1st +3,000 CP</strong> • <strong>2nd +2,000 CP</strong> • <strong>3rd +1,000 CP</strong> • <strong>4th–6th -500 CP</strong>.</p>
             </div>
 
         </section>
@@ -144,6 +153,6 @@
     </main>
 
     <script type="module" src="js/ludo-lobby.js"></script>
-<script type="module" src="js/back-button.bundle.js"></script>
+
 </body>
 </html>

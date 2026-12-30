@@ -34,7 +34,7 @@
 
             <div class="game-heading">
                 <div>
-                    <p class="eyebrow">CLASSIC BOARD</p>
+                    <p id="boardEyebrow" class="eyebrow">CLASSIC BOARD</p>
                     <h1>LUDO</h1>
                 </div>
 
@@ -51,6 +51,10 @@
 
                     <div id="turnBanner" class="turn-banner">
                         Waiting for game...
+                    </div>
+
+                    <div id="kickedBanner" class="kicked-banner hidden">
+                        You were vote-kicked from this match (-500 CP). You can spectate or return to Dashboard.
                     </div>
 
                     <div class="board-wrapper">
@@ -91,6 +95,39 @@
                     <section class="sidebar-card">
                         <h2>Players</h2>
                         <div id="playersStatus" class="players-status"></div>
+                    </section>
+
+                    <!-- IN-GAME CHAT PANEL -->
+
+                    <section id="chatCard" class="sidebar-card chat-card">
+                        <h2>In-Game Chat</h2>
+                        <div id="chatMessages" class="chat-messages" aria-live="polite">
+                            <div class="chat-entry system">
+                                Chat with players in this match!
+                            </div>
+                        </div>
+                        <form id="chatForm" class="chat-form" autocomplete="off">
+                            <input
+                                type="text"
+                                id="chatInput"
+                                class="chat-input"
+                                placeholder="Type a message..."
+                                maxlength="200"
+                            >
+                            <button id="sendChatBtn" class="chat-send-btn" type="submit">
+                                SEND
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- VOTE TO KICK PANEL -->
+
+                    <section id="voteKickCard" class="sidebar-card vote-kick-card">
+                        <h2>Vote to Kick</h2>
+                        <p id="voteKickRuleHint" class="vote-hint">
+                            Anyone can vote to kick any player (including the host) for <strong>-500 CP</strong>.
+                        </p>
+                        <div id="voteKickList" class="vote-kick-list"></div>
                     </section>
 
                     <!-- ACTIONS PANEL -->
@@ -146,6 +183,6 @@
     </main>
 
     <script type="module" src="js/ludo.js"></script>
-<script type="module" src="js/back-button.bundle.js"></script>
+
 </body>
 </html>

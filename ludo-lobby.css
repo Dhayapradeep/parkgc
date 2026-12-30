@@ -208,7 +208,64 @@ main {
     color: rgba(255, 255, 255, 0.5);
     font-size: 11px;
     line-height: 1.6;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
+}
+
+/* BOARD SIZE SELECTOR */
+
+.size-selector-wrap {
+    margin-bottom: 18px;
+}
+
+.size-label {
+    display: block;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.size-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.size-option {
+    padding: 11px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    transition: background var(--trans-smooth), border-color var(--trans-smooth), color var(--trans-smooth), transform var(--trans-smooth);
+}
+
+.size-option span {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    opacity: 0.68;
+}
+
+.size-option:hover:not(:disabled) {
+    border-color: rgba(216, 173, 75, 0.55);
+    color: var(--gold-300);
+}
+
+.size-option.active {
+    border-color: var(--gold-400);
+    background: rgba(216, 173, 75, 0.14);
+    color: var(--gold-300);
+    box-shadow: 0 0 14px rgba(216, 173, 75, 0.18);
 }
 
 /* BUTTONS */
@@ -437,6 +494,8 @@ main {
 .color-dot.green { background: #43a047; }
 .color-dot.yellow { background: #fdd835; }
 .color-dot.blue { background: #1e88e5; }
+.color-dot.purple { background: #8e24aa; }
+.color-dot.orange { background: #ef6c00; }
 
 .host-badge {
     color: var(--gold-300);
